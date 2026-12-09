@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "awaiting-generated-video",
+  "status": "procedural-preview-delivered-native-video-outstanding",
   "formats": [
     "webm",
     "mp4"
@@ -18,5 +18,8 @@
     "bakery": "Subtle interior dolly, stable perspective",
     "ingredients": "Natural wheat wind, stable horizon",
     "finale": "Macro light and camera movement"
-  }
+  },
+  "motionManifest": "media/generated/motion.json",
+  "nativeVideoStatus": "provider-unavailable",
+  "proceduralMotionPolicy": "opt-in only; static homepage never requests video; do not describe as native generated footage"
 }

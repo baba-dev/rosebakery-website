@@ -28,6 +28,8 @@ jobs:
       - run: node scripts/validate-layers.mjs --complete
       - run: node scripts/validate-depth.mjs --complete
       - run: node scripts/prepare-effects.mjs --check
+      - run: node scripts/validate-plates.mjs
+      - run: node scripts/validate-motion.mjs --complete
       - run: npm run build
       - run: npm run validate:build
       - run: npx playwright install --with-deps chromium firefox webkit
