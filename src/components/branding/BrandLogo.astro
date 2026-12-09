@@ -1,0 +1,7 @@
+---
+import type { Locale } from '../../content/site';
+interface Props { locale:Locale }
+const {locale}=Astro.props;
+---
+<a class="brand-logo" href={locale==='ar'?'/ar/':'/'} aria-label={locale==='ar'?'روز بيكري — الرئيسية':'Rose Bakery — home'}><span>ROSE</span><small>BAKERY</small></a>
+<style>.brand-logo{display:grid;justify-items:center;line-height:1.1;text-decoration:none;direction:ltr;white-space:nowrap}.brand-logo span{font-family:var(--font-display-en);font-size:clamp(1.7rem,3.1vw,3.5rem);letter-spacing:.15em}.brand-logo small{font-family:var(--font-body-en);font-size:.7rem;letter-spacing:.3em}</style>
