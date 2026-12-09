@@ -1,0 +1,78 @@
+{
+  "hero-desktop": {
+    "kind": "model-inpainted-clean-plate",
+    "status": "reviewed-subject-free",
+    "model": "edgetools/lama",
+    "revision": "d3f22ee032d32d9a68ac06dd3da40aba1f831f1d",
+    "modelSha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+    "source": "/media/scenes/hero/desktop-1920.webp",
+    "sourceSha256": "a544cd834e3fc873d5ca8fdec4c49a3ce2622e46ebc4f6696f1b3676a094e19e",
+    "layerHashes": {
+      "croissant": "f487cfb1e80a5c5cfdb51d024c593137621e4252959ea912b0f1f05a3c33e634"
+    },
+    "width": 960,
+    "height": 466,
+    "maskFraction": 0.228697,
+    "plateSha256": "451a36f3051fa4e2f527c1992a36d857a0a1b677b475992523800493a0e2ac91",
+    "maskSha256": "1a5f0626331308195d2cec28d7ed20c51814448200e0f2fee8dfaf7c0639f515",
+    "bytes": 229216,
+    "outsideMask": "decoded source pixels preserved exactly",
+    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use.",
+    "scene": "hero",
+    "variant": "desktop",
+    "src": "/media/plates/hero/desktop.png",
+    "mask": "media/plate-masks/hero-desktop.png",
+    "review": "Subject and dominant cast shadow removed; residual particles or minor soft shadow acceptable for bounded displacement. Not client-approved final artwork."
+  },
+  "hero-rtl": {
+    "kind": "model-inpainted-clean-plate",
+    "status": "reviewed-subject-free",
+    "model": "edgetools/lama",
+    "revision": "d3f22ee032d32d9a68ac06dd3da40aba1f831f1d",
+    "modelSha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+    "source": "/media/scenes/hero/rtl-1920.webp",
+    "sourceSha256": "cbe240902696535493820e148272350c736f7cef87bc107f1b19fcf0dbfcbcdf",
+    "layerHashes": {
+      "croissant-rtl": "4a07c45b16b6253ced02af251fbc4308fbd70f503d019666d2a17bb76412fe6e"
+    },
+    "width": 960,
+    "height": 466,
+    "maskFraction": 0.163902,
+    "plateSha256": "2b7110f4dbee9f45bdc0d3658b2293f69ea36343e045dfb86bbb7193801ea974",
+    "maskSha256": "828aa0c257d743bac4c7e789a86e4bfa319c965f4eef743d18f7bbb1bdd14501",
+    "bytes": 259521,
+    "outsideMask": "decoded source pixels preserved exactly",
+    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use.",
+    "scene": "hero",
+    "variant": "rtl",
+    "src": "/media/plates/hero/rtl.png",
+    "mask": "media/plate-masks/hero-rtl.png",
+    "review": "Subject and dominant cast shadow removed; residual particles or minor soft shadow acceptable for bounded displacement. Not client-approved final artwork."
+  },
+  "pastry-desktop": {
+    "kind": "model-inpainted-clean-plate",
+    "status": "reviewed-subject-free",
+    "model": "edgetools/lama",
+    "revision": "d3f22ee032d32d9a68ac06dd3da40aba1f831f1d",
+    "modelSha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+    "source": "/media/scenes/pastry/desktop-1920.webp",
+    "sourceSha256": "8d93c2996c1c46e2e1e4590ffa4ab9c22fd4e6dd41e02c0e3245271c85429009",
+    "layerHashes": {
+      "danish": "6c9d9c325c1ee22572768c939192cd2a35993e3ac3ecd9441a05c85efd9822e3",
+      "blossoms": "cf0c93eb5f228a8e209edce6cd044d8b32b93eba5abad567a039f995da82e9fe"
+    },
+    "width": 960,
+    "height": 316,
+    "maskFraction": 0.493839,
+    "plateSha256": "ff9969e4ffca4975829d9dd53f2ff01c056473e91ee44fb26be61371847a486e",
+    "maskSha256": "974c9eb8dfab97c16caa4a670c4769830283e9097a8882f61e89b09b12e9e5ac",
+    "bytes": 334692,
+    "outsideMask": "decoded source pixels preserved exactly",
+    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use.",
+    "scene": "pastry",
+    "variant": "desktop",
+    "src": "/media/plates/pastry/desktop.png",
+    "mask": "media/plate-masks/pastry-desktop.png",
+    "review": "Subject and dominant cast shadow removed; residual particles or minor soft shadow acceptable for bounded displacement. Not client-approved final artwork."
+  }
+}
