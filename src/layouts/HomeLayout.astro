@@ -1,0 +1,15 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/home.css';
+import ArtisanHero from '../components/sections/ArtisanHero.astro';
+import BakingStory from '../components/sections/BakingStory.astro';
+import PastryInterlude from '../components/sections/PastryInterlude.astro';
+import BakeryExperience from '../components/sections/BakeryExperience.astro';
+import NaturalIngredients from '../components/sections/NaturalIngredients.astro';
+import HandcraftedFinale from '../components/sections/HandcraftedFinale.astro';
+import SiteFooter from '../components/footer/SiteFooter.astro';
+import {site,type Locale} from '../content/site';
+interface Props {locale:Locale}
+const {locale}=Astro.props;
+---
+<BaseLayout locale={locale} title={site.name[locale]}><main id="main"><ArtisanHero locale={locale}/><BakingStory locale={locale}/><PastryInterlude locale={locale}/><BakeryExperience locale={locale}/><NaturalIngredients locale={locale}/><HandcraftedFinale locale={locale}/></main><SiteFooter locale={locale}/></BaseLayout>

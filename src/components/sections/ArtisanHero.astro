@@ -1,0 +1,15 @@
+---
+import FullBleedSection from '../layout/FullBleedSection.astro';
+import TextStack from '../layout/TextStack.astro';
+import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
+import MediaStage from '../media/MediaStage.astro';
+import {media} from '../../content/media';
+import {homeCopy,type Locale} from '../../content/site';
+import WheatMotif from '../branding/WheatMotif.astro';
+import SignatureFlourish from '../branding/SignatureFlourish.astro';
+import BotanicalSprig from '../branding/BotanicalSprig.astro';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const c=homeCopy[locale];
+import SiteHeader from '../navigation/SiteHeader.astro';
+---
+<FullBleedSection id="artisan-hero" scene="hero" class="hero"><SiteHeader locale={locale}/><MediaStage class="hero-media"><ArtDirectedPicture media={media.hero} eager/></MediaStage><div class="hero-copy"><TextStack><h1 class="display" data-motion="heading">{c.hero[0]}<br/>{c.hero[1]}</h1><p class="eyebrow">{c.categories}</p><SignatureFlourish/></TextStack></div></FullBleedSection>
