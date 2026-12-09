@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "status": "awaiting-layer-artwork",
+  "layers": {
+    "hero": [
+      "silk-background",
+      "croissant-alpha",
+      "crumbs-alpha",
+      "marble-foreground",
+      "depth"
+    ],
+    "story": [
+      "flour-particle",
+      "depth"
+    ],
+    "pastry": [
+      "blossom-alpha",
+      "sugar-particle",
+      "depth"
+    ],
+    "bakery": [
+      "depth"
+    ],
+    "ingredients": [
+      "wheat-alpha",
+      "wind-displacement",
+      "depth"
+    ],
+    "finale": [
+      "depth"
+    ]
+  },
+  "formats": {
+    "color": [
+      "webp",
+      "png"
+    ],
+    "alpha": [
+      "webp",
+      "png"
+    ],
+    "depth": [
+      "png"
+    ],
+    "displacement": [
+      "png"
+    ]
+  },
+  "coordinateSystem": "normalized UV; top-left source metadata; scene runtime converts to renderer UV",
+  "rules": [
+    "No guessed depth maps presented as generated depth",
+    "Validate alpha for cutouts",
+    "No runtime remote URL",
+    "No shader dependency for static fallback",
+    "Source/derived provenance required"
+  ]
+}

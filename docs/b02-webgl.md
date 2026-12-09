@@ -1,0 +1,2 @@
+# Layer delivery contract
+Each scene can register optional independently generated transparent cutouts, measured/estimated depth maps with explicit provenance, displacement and foreground textures. Keep all optional assets local and versioned. No actual depth maps are claimed until generated or produced by a verified depth estimator. Static artwork is the baseline; later scenes progressively enhance it. Pixel dimensions, colour space, UV alignment, alpha handling and edge treatment must be reviewed alongside the exact poster.
