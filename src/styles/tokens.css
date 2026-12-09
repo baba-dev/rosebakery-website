@@ -1,0 +1,8 @@
+:root {
+ --forest: #111f15; --green: #1d3828; --ivory: #eddfca; --espresso: #39271d; --gold: #a88b59; --terracotta: #a46253; --flour: #f8f3ea;
+ --font-display: 'Cormorant Garamond', Georgia, serif; --font-body: 'Jost', system-ui, sans-serif;
+ --display-size: clamp(3rem, 8vw, 9rem); --section-size: clamp(2.375rem, 5vw, 5.5rem);
+ --gutter: clamp(1.25rem, 5vw, 6rem); --ease-reveal: cubic-bezier(.22,1,.36,1); --duration-reveal: 900ms;
+ --hero-ratio: 2 / 1; --arch-radius: 50% 50% 0 0;
+}
+@media(prefers-reduced-motion: reduce){:root{--duration-reveal: 0ms;}}
