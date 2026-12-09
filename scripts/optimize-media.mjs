@@ -42,7 +42,7 @@ for(const variant of ['desktop','mobile','rtl']){
   }
   finalWidth=width;finalHeight=height;
  }
- const w=formats.webp.at(-1),a=formats.avif.at(-1);
+ const w=formats.webp.at(-1);
  output[variant]={src:w.src,width:finalWidth,height:finalHeight,focalPoint:[50,50],srcset:formats.webp.map(x=>x.src+' '+x.width+'w').join(', '),avifSrcset:formats.avif.map(x=>x.src+' '+x.width+'w').join(', '),variants:formats};
 }
 const manifest=JSON.parse(readFileSync(manifestPath,'utf8'));manifest[scene.id]=output;writeFileSync(manifestPath,JSON.stringify(manifest,null,2)+'\n');console.log('Optimized '+scene.id);
