@@ -27,6 +27,7 @@ jobs:
       - run: node scripts/validate-media.mjs --complete
       - run: node scripts/validate-layers.mjs --complete
       - run: node scripts/validate-depth.mjs --complete
+      - run: node scripts/prepare-effects.mjs --check
       - run: npm run build
       - run: npm run validate:build
       - run: npx playwright install --with-deps chromium firefox webkit

@@ -1,0 +1,30 @@
+{
+  "flour": {
+    "src": "/media/effects/flour.png",
+    "width": 64,
+    "height": 64,
+    "bytes": 16516,
+    "kind": "procedural-alpha"
+  },
+  "sugar": {
+    "src": "/media/effects/sugar.png",
+    "width": 64,
+    "height": 64,
+    "bytes": 16516,
+    "kind": "procedural-alpha"
+  },
+  "crumb": {
+    "src": "/media/effects/crumb.png",
+    "width": 64,
+    "height": 64,
+    "bytes": 16516,
+    "kind": "procedural-alpha"
+  },
+  "wind-rg": {
+    "src": "/media/effects/wind-rg.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 65737,
+    "kind": "procedural-tileable-rg-displacement"
+  }
+}
