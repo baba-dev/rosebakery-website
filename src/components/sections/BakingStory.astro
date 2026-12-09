@@ -9,16 +9,16 @@ import BotanicalSprig from '../branding/BotanicalSprig.astro';
 import OrganicFrame from '../geometry/OrganicFrame.astro';
 interface Props {locale:Locale}
 const {locale}=Astro.props;const c=homeCopy[locale];
-const labels=locale==='ar'?{play:'شغّل مشهد الخَبز',pause:'أوقف مشهد الخَبز',loading:'جارٍ تحميل مشهد الخَبز',unavailable:'الحركة غير متاحة',playing:'مشهد الخَبز المتحرك يعمل',static:'الصورة الثابتة معروضة',suspended:'مشهد الخَبز متوقف مؤقتًا'}:{play:'Play the baking scene',pause:'Pause the baking scene',loading:'Loading the baking scene',unavailable:'Baking motion unavailable',playing:'Baking scene playing',static:'Still photograph displayed',suspended:'Baking scene temporarily paused'};
+const labels=locale==='ar'?{play:'شغّل مشهد الخَبز',cancel:'ألغِ التحميل',retry:'أعد تشغيل المشهد',pause:'أوقف مشهد الخَبز',loading:'جارٍ تحميل مشهد الخَبز',unavailable:'الحركة غير متاحة',playing:'مشهد الخَبز المتحرك يعمل',static:'الصورة الثابتة معروضة',suspended:'مشهد الخَبز متوقف مؤقتًا'}:{play:'Play the baking scene',cancel:'Cancel loading',retry:'Retry the baking scene',pause:'Pause the baking scene',loading:'Loading the baking scene',unavailable:'Baking motion unavailable',playing:'Baking scene playing',static:'Still photograph displayed',suspended:'Baking scene temporarily paused'};
 ---
 <FullBleedSection id="baking-story" scene="story" class="story">
  <OrganicFrame variant="arch" class="story-media"><ArtDirectedPicture media={media.story}/></OrganicFrame>
  <div class="story-copy"><TextStack><WheatMotif/><h2 class="editorial-heading" data-motion="heading">{c.story[0]}<br/>{c.story[1]}</h2><span class="editorial-rule" aria-hidden="true"></span>
  <div class="story-motion-controls">
-  <button type="button" class="story-motion-toggle" data-story-toggle hidden data-play={labels.play} data-pause={labels.pause} data-loading={labels.loading} data-unavailable={labels.unavailable} data-playing={labels.playing} data-static={labels.static} data-suspended={labels.suspended}>
+  <button type="button" class="story-motion-toggle" data-story-toggle hidden data-play={labels.play} data-cancel={labels.cancel} data-retry={labels.retry} data-pause={labels.pause} data-loading={labels.loading} data-unavailable={labels.unavailable} data-playing={labels.playing} data-static={labels.static} data-suspended={labels.suspended}>
    <svg class="story-play-icon" viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none"><path d="M8 5.5 18 12 8 18.5Z" fill="currentColor"/></svg>
    <svg class="story-pause-icon" viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none"><path d="M8 6v12M16 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-   <span data-story-label>{labels.play}</span>
+   <span class="story-loading-icon" aria-hidden="true"></span><span data-story-label>{labels.play}</span>
   </button><span class="visually-hidden" role="status" data-story-status></span>
  </div></TextStack></div><BotanicalSprig/>
 </FullBleedSection>
@@ -34,14 +34,14 @@ if(root&&button&&label&&status){
  let controller:LivingHero|null=null,requested=false,epoch=0;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const connection=(navigator as Navigator&{connection?:EventTarget}).connection;
- const setState=(state:HeroState)=>{root.dataset.storyMotion=state;requested=state==='loading'||state==='playing'||state==='suspended';button.dataset.active=String(requested);label.textContent=button.dataset[requested?'pause':'play']??'';status.textContent=button.dataset[state]??'';button.setAttribute('aria-busy',String(state==='loading'))};
- const stop=()=>{epoch++;requested=false;controller?.stop();setState('static')};
+ const setState=(state:HeroState)=>{root.dataset.storyMotion=state;requested=state==='loading'||state==='playing'||state==='suspended';button.dataset.active=String(requested);button.dataset.state=state;label.textContent=button.dataset[state==='loading'?'cancel':state==='unavailable'?'retry':requested?'pause':'play']??'';status.textContent=button.dataset[state]??'';button.setAttribute('aria-busy',String(state==='loading'))};
+ const stop=()=>{epoch++;requested=false;const previous=controller;controller=null;previous?.dispose();setState('static')};
  const refresh=()=>{const allowed=canEnhanceMotion();if(!allowed)stop();button.hidden=!allowed};
  refresh();
  button.addEventListener('click',async()=>{
   if(!canEnhanceMotion())return;if(requested){stop();return}
   claimScene('story');const id=++epoch;setState('loading');
-  try{if(!controller){const module=await import('../../animation/baking-story');if(id!==epoch||!requested||!canEnhanceMotion())return;controller=module.mountBakingStory(root,setState)}if(id===epoch&&requested)controller.play()}catch{if(id===epoch)setState('unavailable')}
+  try{if(!controller){const module=await import('../../animation/baking-story');if(id!==epoch||!requested||!canEnhanceMotion())return;controller=module.mountBakingStory(root,setState)}if(id===epoch&&requested){const stage=root.querySelector('.story-media');const rect=stage?.getBoundingClientRect();if(rect&&(rect.bottom<=0||rect.top>=window.innerHeight))stage?.scrollIntoView({block:'nearest',behavior:'instant'});controller.play()}}catch{if(id===epoch)setState('unavailable')}
  });
  onOtherScene('story',()=>{if(requested)stop()});reduced.addEventListener('change',refresh);connection?.addEventListener('change',refresh);window.addEventListener('pagehide',stop);
 }
@@ -49,12 +49,17 @@ if(root&&button&&label&&status){
 <style>
 .story-motion-controls{min-block-size:44px;display:flex;align-items:center;justify-content:flex-start}
 .story-motion-toggle{display:inline-flex;align-items:center;gap:.4rem;min-block-size:44px;max-inline-size:100%;padding:.45rem .9rem;border:1px solid var(--espresso);border-radius:999px;background:transparent;color:var(--espresso);font-family:var(--font-body);font-size:.75rem;line-height:1.2;cursor:pointer;transition:background .2s,color .2s}
-.story-motion-toggle:hover{background:var(--forest);color:var(--flour)}
+.story-motion-toggle:hover,.story-motion-toggle[data-state=playing]{background:var(--forest);color:var(--flour)}
+.story-motion-toggle[data-state=suspended]{border-style:dashed}
+.story-loading-icon{display:none;width:14px;height:14px;border:1px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:story-spin .8s linear infinite;flex:none}
+.story-motion-toggle[data-state=loading] .story-loading-icon{display:block}
+.story-motion-toggle[data-state=loading] .story-play-icon,.story-motion-toggle[data-state=loading] .story-pause-icon{display:none}
+@keyframes story-spin{to{transform:rotate(360deg)}}
 .story-motion-toggle:focus-visible{outline:2px solid var(--espresso);outline-offset:3px}
 .story-motion-toggle[hidden]{display:none}
 .story-pause-icon{display:none}
 .story-motion-toggle[data-active=true] .story-play-icon{display:none}
-.story-motion-toggle[data-active=true] .story-pause-icon{display:block}
+.story-motion-toggle[data-active=true]:not([data-state=loading]) .story-pause-icon{display:block}
 @media(max-width:767px){.story-motion-controls{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.story-motion-toggle{transition:none}}
 </style>
