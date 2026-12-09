@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/geometry.css';
+import ActionLink from '../components/ui/ActionLink.astro';
+import WheatMotif from '../components/branding/WheatMotif.astro';
+import SignatureFlourish from '../components/branding/SignatureFlourish.astro';
+import OrganicFrame from '../components/geometry/OrganicFrame.astro';
+import ArtDirectedPicture from '../components/media/ArtDirectedPicture.astro';
+import {media} from '../content/media';
+---
+<BaseLayout locale="en" title="Rose Bakery design laboratory"><main id="main" class="editorial-container"><h1 class="display">Design laboratory</h1><section><h2>Palette</h2><div class="swatches">{['forest','green','ivory','espresso','gold','terracotta','flour','cocoa'].map(c=><div><div style={`background:var(--${c});height:4rem;border:1px solid var(--espresso)`}></div><span>{c}</span></div>)}</div></section><section><h2>Typography</h2><p class="display">Artisan Bakery</p><p class="editorial-heading">A Passion for Baking</p><p class="eyebrow">Bread · Pastries · Sweets</p><div lang="ar" dir="rtl" style="font-family:var(--font-display-ar);font-size:3rem">شغف بالخبز</div></section><section><h2>Geometry</h2><OrganicFrame variant="arch" class="sample"><ArtDirectedPicture media={media.story}/></OrganicFrame><WheatMotif/><SignatureFlourish/></section><section><h2>Actions</h2><ActionLink href="/">Primary action</ActionLink> <ActionLink href="/" variant="secondary">Secondary action</ActionLink></section></main></BaseLayout>
+<style>main{padding-block:3rem}section{padding-block:2rem;border-block-end:1px solid var(--espresso)}.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(5rem,1fr));gap:.75rem}.sample{max-width:20rem;aspect-ratio:1}</style>
