@@ -23,7 +23,7 @@ function prepareVideo(asset:Assets,signal:AbortSignal):Promise<HTMLVideoElement>
  });
 }
 export function mountLivingHero(root:HTMLElement,onState:(state:HeroState)=>void):LivingHero{
- const stage=root.querySelector<HTMLElement>('.hero-media');if(!stage)throw Error('Hero stage missing');
+ const found=root.querySelector<HTMLElement>('.hero-media');if(!found)throw Error('Hero stage missing');const stage:HTMLElement=found;
  let wanted=false,disposed=false,visible=false,variant:HeroVariant|null=null,generation=0;
  let request:AbortController|null=null,renderer:HeroRenderer|null=null,video:HTMLVideoElement|null=null,timeline:gsap.core.Timeline|null=null,fade:gsap.core.Tween|null=null;
  let state:HeroState='static',lastDraw=0,frameCount=0,point={x:0,y:0},target={x:0,y:0},scrollTarget=0;

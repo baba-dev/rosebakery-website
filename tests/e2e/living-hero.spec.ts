@@ -21,7 +21,7 @@ test('B03 reduced motion prevents optional downloads',async({page})=>{
 });
 test('B03 desktop GPU fallback preserves Arabic crop',async({page})=>{
  await page.setViewportSize({width:1440,height:900});
- await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type:string,...args:unknown[]){if(type==='webgl'||type==='webgl2'||type==='experimental-webgl')return null;return Reflect.apply(original,this,[type,...args])} as typeof original});
+ await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(this:HTMLCanvasElement,type:string,...args:unknown[]){if(type==='webgl'||type==='webgl2'||type==='experimental-webgl')return null;return Reflect.apply(original,this,[type,...args])} as typeof original});
  await page.goto('/ar/');const root=page.locator('#artisan-hero');await root.locator('[data-hero-toggle]').click();await expect(root).toHaveAttribute('data-hero-engine','video',{timeout:25000});await expect(root).toHaveAttribute('data-hero-motion','playing');
  const video=root.locator('video');expect(await video.evaluate((v:HTMLVideoElement)=>v.currentSrc)).toMatch(/\/media\/motion\/hero\/rtl\.(webm|mp4)$/);
  await page.emulateMedia({reducedMotion:'reduce'});await expect(root).toHaveAttribute('data-hero-motion','static');await expect(video).toHaveCount(0);
