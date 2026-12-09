@@ -1,0 +1,6 @@
+---
+import type { Locale } from '../../content/site';
+interface Props { locale: Locale }
+const {locale}=Astro.props;
+---
+{locale==='en' ? <><link rel="stylesheet" href="/fonts/en.css" /></> : <link rel="stylesheet" href="/fonts/ar.css" />}
