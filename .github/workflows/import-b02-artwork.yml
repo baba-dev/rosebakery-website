@@ -1,0 +1,42 @@
+name: Import B02 generated artwork (temporary)
+on:
+  push:
+    branches: [build/b02-media-production]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'baba-dev/rosebakery-website' && github.ref == 'refs/heads/build/b02-media-production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Import and optimize each generated scene
+        env:
+          ASSET_HOST: https://rose-b02-asset-handoff.imaad-masp.workers.dev
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for entry in '1:hero' '2:story' '3:pastry' '4:bakery' '5:ingredients' '6:finale'; do
+            phase=${entry%%:*}
+            scene=${entry#*:}
+            dir="media/masters/$scene"
+            mkdir -p "$dir"
+            curl --fail --silent --show-error --retry 3 --max-time 90 --max-filesize 26214400 "$ASSET_HOST/$scene" -o "$dir/desktop.png"
+            curl --fail --silent --show-error --retry 3 --max-time 90 --max-filesize 26214400 "$ASSET_HOST/$scene-mobile" -o "$dir/mobile.png"
+            if [ "$scene" = hero ]; then
+              curl --fail --silent --show-error --retry 3 --max-time 90 --max-filesize 26214400 "$ASSET_HOST/$scene-rtl" -o "$dir/rtl.png"
+            fi
+            node scripts/optimize-media.mjs "$scene"
+            node scripts/validate-media.mjs
+            git add -- "$dir" "public/media/scenes/$scene" media/generated/manifest.json
+            git commit -m "feat(B02.$phase): integrate generated $scene photography and optimized variants"
+          done
+          node scripts/validate-media.mjs --complete
+          git push origin HEAD:refs/heads/build/b02-media-production
