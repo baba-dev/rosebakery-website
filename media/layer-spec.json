@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "partial-source-aligned-alpha-delivered",
+  "status": "source-aligned-alpha-and-relative-depth-delivered",
   "layers": {
     "hero": [
       "silk-background",
@@ -60,5 +60,7 @@
     "danish",
     "blossoms"
   ],
-  "manifest": "media/generated/layers.json"
+  "manifest": "media/generated/layers.json",
+  "depthManifest": "media/generated/depth.json",
+  "depthKind": "model-estimated relative inverse depth; not metric geometry"
 }

@@ -25,3 +25,12 @@
 .finale::after{background:radial-gradient(ellipse at center,#24160fb8 0%,#24160f75 45%,#24160f30 100%)}
 @media(min-width:768px) and (max-width:1023px){.hero-copy{max-inline-size:51%}}
 @media(max-width:767px){.hero-media:has([data-media-status=generated])::after,:dir(rtl) .hero-media:has([data-media-status=generated])::after{background:linear-gradient(var(--forest),transparent 40%)}.hero-copy{padding-block-end:2rem}.ingredients-copy{padding-inline:clamp(.5rem,2vw,1rem)}}
+
+/* B02 final photographic geometry. The solid copy panel lies fully inside the wave. */
+:dir(rtl) .ingredients picture img{transform:scaleX(-1)}
+@media(max-width:767px){
+ .bakery-media{min-block-size:66vw;clip-path:url(#rose-bakery-rise-ltr)}
+ :dir(rtl) .bakery-media{clip-path:url(#rose-bakery-rise-rtl)}
+ .bakery-media picture{position:absolute;inset:0}
+ .bakery{grid-template-rows:auto minmax(0,1fr)}
+}

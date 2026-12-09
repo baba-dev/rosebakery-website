@@ -2,6 +2,7 @@
 import FullBleedSection from '../layout/FullBleedSection.astro';
 import TextStack from '../layout/TextStack.astro';
 import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
+import BakeryRiseMask from '../geometry/BakeryRiseMask.astro';
 import MediaStage from '../media/MediaStage.astro';
 import {media} from '../../content/media';
 import {homeCopy,type Locale} from '../../content/site';
@@ -9,4 +10,4 @@ interface Props {locale:Locale}
 const {locale}=Astro.props;const c=homeCopy[locale];
 
 ---
-<FullBleedSection id="bakery-experience" scene="bakery" class="bakery"><div class="bakery-copy"><TextStack><p class="eyebrow">{c.bakeryLabel}</p><h2 class="editorial-heading" data-motion="heading">{c.bakery[0]}<br/>{c.bakery[1]}</h2><span class="editorial-rule" aria-hidden="true"></span></TextStack></div><MediaStage class="bakery-media"><ArtDirectedPicture media={media.bakery}/></MediaStage></FullBleedSection>
+<FullBleedSection id="bakery-experience" scene="bakery" class="bakery"><BakeryRiseMask/><div class="bakery-copy"><TextStack><p class="eyebrow">{c.bakeryLabel}</p><h2 class="editorial-heading" data-motion="heading">{c.bakery[0]}<br/>{c.bakery[1]}</h2><span class="editorial-rule" aria-hidden="true"></span></TextStack></div><MediaStage class="bakery-media"><ArtDirectedPicture media={media.bakery}/></MediaStage></FullBleedSection>
