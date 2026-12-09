@@ -477,8 +477,8 @@
         "height": 1536
       },
       "mobile": {
-        "taskId": "e2bd1732-176b-4195-ac1b-3380e5c05cd4",
-        "sha256": "6e73b19b8f3ca41a5d0efb4fa357c1ea0e589b2acc7e04178c27df47a1d92edd",
+        "taskId": "f443a162-8d19-4c28-9ce8-95d4f7e56978",
+        "sha256": "84f98248653cbca0711a0e90b857c37a240a5103c410b4ef63205afc16584c36",
         "width": 1792,
         "height": 2400
       }
@@ -558,22 +558,22 @@
             "src": "/media/scenes/bakery/mobile-480.webp",
             "width": 480,
             "height": 640,
-            "bytes": 33740,
-            "sha256": "f9480f40f7c600d70c86d5e470173a4fa74e5a923527ed255d58915dac0f9654"
+            "bytes": 35058,
+            "sha256": "9bcb7548e09a2c0081e0db57e51125339ed028d51b4d8111bfa5f5989f731463"
           },
           {
             "src": "/media/scenes/bakery/mobile-640.webp",
             "width": 640,
             "height": 854,
-            "bytes": 53458,
-            "sha256": "44186cc90a92ad96833d4a3d5707d83c4a5caa4c57d39b0417b9f58c1e19c486"
+            "bytes": 55250,
+            "sha256": "5b6bbeebb6308b906af84b2379a539991b2b193b1ccb63c70b56da1e6f202c5a"
           },
           {
             "src": "/media/scenes/bakery/mobile-720.webp",
             "width": 720,
             "height": 960,
-            "bytes": 64146,
-            "sha256": "2c7b75bbb4ede209103f2bd577ca603107bfd934420b7c1efa417de56ee05aab"
+            "bytes": 64684,
+            "sha256": "64f9ce4ac03356f57175ab3eb3f758c2436406a683766f049dd35f4f0edb4085"
           }
         ],
         "avif": [
@@ -581,22 +581,22 @@
             "src": "/media/scenes/bakery/mobile-480.avif",
             "width": 480,
             "height": 640,
-            "bytes": 15665,
-            "sha256": "241c2bf041847ed9dba6a1acfa615a37ad4d62ede927f29b24feedfe2cbd71d2"
+            "bytes": 16980,
+            "sha256": "bff74267e5257af2489bcb2180a3bd238c77ed6cee632425e9b2a548aa0bb3ec"
           },
           {
             "src": "/media/scenes/bakery/mobile-640.avif",
             "width": 640,
             "height": 854,
-            "bytes": 24405,
-            "sha256": "06ab85fb65ecd51fa007acf524fa00fb7f34fb33dccce470dd467436d1ff3de8"
+            "bytes": 25997,
+            "sha256": "af53766b47b814e37af8459df8c1c73ef2d6bee3f7fac3c494ea30a65fcdb1b1"
           },
           {
             "src": "/media/scenes/bakery/mobile-720.avif",
             "width": 720,
             "height": 960,
-            "bytes": 29266,
-            "sha256": "11f5c32ec4eb61a85e99bc67ba447e7147df27fbc7860bb024d147981fc34130"
+            "bytes": 31127,
+            "sha256": "dd54de80426684716389cb1dfbdde028c682bc5c5e0553fb94cdb7afe032faaf"
           }
         ]
       }
