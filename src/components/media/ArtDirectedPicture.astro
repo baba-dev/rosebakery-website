@@ -1,0 +1,13 @@
+---
+import type { SceneMedia } from '../../content/media';
+interface Props { media:SceneMedia; eager?:boolean; sizes?:string }
+const {media,eager=false,sizes='100vw'}=Astro.props;
+const {desktop,mobile,tablet}=media;
+const pos=(p:[number,number])=>p.map(n=>n+'%').join(' ');
+---
+<picture data-media-status={media.status} style={`--focus-desktop:${pos(desktop.focalPoint)};--focus-mobile:${pos(mobile.focalPoint)};--focus-rtl:${pos(media.rtlFocalPoint??desktop.focalPoint)}`}>
+ <source media="(max-width:767px)" srcset={mobile.srcset??mobile.src} sizes={sizes} type={mobile.type}/>
+ {tablet&&<source media="(max-width:1023px)" srcset={tablet.srcset??tablet.src} sizes={sizes} type={tablet.type}/>}
+ <img src={desktop.src} srcset={desktop.srcset} sizes={desktop.srcset?sizes:undefined} width={desktop.width} height={desktop.height} alt={media.decorative?'':media.alt} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async"/>
+</picture>
+<style>picture{display:block;width:100%;height:100%}img{width:100%;height:100%;object-fit:cover;object-position:var(--focus-desktop)}:dir(rtl) img{object-position:var(--focus-rtl)}@media(max-width:767px){img,:dir(rtl) img{object-position:var(--focus-mobile)}}</style>
