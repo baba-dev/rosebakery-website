@@ -11,7 +11,7 @@ const labels=locale==='ar'?{play:'شغّل مشهد المعجنات',cancel:'أ
 <FullBleedSection id="pastry-interlude" scene="pastry" class="pastry" label={c.pastryAlt}>
  <MediaStage class="pastry-media"><ArtDirectedPicture media={media.pastry}/></MediaStage>
  <div class="pastry-motion-controls">
-  <button type="button" class="pastry-motion-toggle" data-pastry-toggle hidden data-play={labels.play} data-cancel={labels.cancel} data-retry={labels.retry} data-pause={labels.pause} data-loading={labels.loading} data-unavailable={labels.unavailable} data-playing={labels.playing} data-static={labels.static} data-suspended={labels.suspended}>
+  <button type="button" class="pastry-motion-toggle" data-pastry-toggle hidden title={labels.play} data-play={labels.play} data-cancel={labels.cancel} data-retry={labels.retry} data-pause={labels.pause} data-loading={labels.loading} data-unavailable={labels.unavailable} data-playing={labels.playing} data-static={labels.static} data-suspended={labels.suspended}>
    <svg class="pastry-play-icon" viewBox="0 0 24 24" aria-hidden="true" width="17" height="17"><path d="M8 5.5 18 12 8 18.5Z" fill="currentColor"/></svg>
    <svg class="pastry-pause-icon" viewBox="0 0 24 24" aria-hidden="true" width="17" height="17"><path d="M8 6v12M16 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
    <span class="pastry-loading-icon" aria-hidden="true"></span><span class="visually-hidden" data-pastry-label>{labels.play}</span>
@@ -30,21 +30,24 @@ if(root&&button&&label&&status){
  let controller:LivingHero|null=null,requested=false,epoch=0;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const connection=(navigator as Navigator&{connection?:EventTarget}).connection;
- const setState=(state:HeroState)=>{root.dataset.pastryMotion=state;requested=state==='loading'||state==='playing'||state==='suspended';button.dataset.active=String(requested);button.dataset.state=state;label.textContent=button.dataset[state==='loading'?'cancel':state==='unavailable'?'retry':requested?'pause':'play']??'';status.textContent=button.dataset[state]??'';button.setAttribute('aria-busy',String(state==='loading'))};
+ const setState=(state:HeroState)=>{root.dataset.pastryMotion=state;requested=state==='loading'||state==='playing'||state==='suspended';button.dataset.active=String(requested);button.dataset.state=state;label.textContent=button.dataset[state==='loading'?'cancel':state==='unavailable'?'retry':requested?'pause':'play']??'';button.title=label.textContent??'';status.textContent=button.dataset[state]??'';button.setAttribute('aria-busy',String(state==='loading'));if(state==='unavailable'&&controller){const failed=controller;controller=null;queueMicrotask(()=>{failed.dispose();if(!requested&&!controller)setState('unavailable')})}};
  const stop=()=>{epoch++;requested=false;const previous=controller;controller=null;previous?.dispose();setState('static')};
  const refresh=()=>{const allowed=canEnhanceMotion();if(!allowed)stop();button.hidden=!allowed};
  refresh();
  button.addEventListener('click',async()=>{
   if(!canEnhanceMotion())return;if(requested){stop();return}
   claimScene('pastry');const id=++epoch;setState('loading');
-  try{if(!controller){const module=await import('../../animation/pastry-showcase');if(id!==epoch||!requested||!canEnhanceMotion())return;controller=module.mountPastryShowcase(root,setState)}if(id===epoch&&requested){const stage=root.querySelector('.pastry-media');const rect=stage?.getBoundingClientRect();if(rect&&(rect.bottom<=0||rect.top>=window.innerHeight))stage?.scrollIntoView({block:'nearest',behavior:'instant'});controller.play()}}catch{if(id===epoch)setState('unavailable')}
+  try{if(!controller){const module=await import('../../animation/pastry-showcase');if(id!==epoch||!requested||!canEnhanceMotion())return;controller=module.mountPastryShowcase(root,setState)}if(id===epoch&&requested){const stage=root.querySelector('.pastry-media');const rect=stage?.getBoundingClientRect();if(rect&&(rect.bottom<=0||rect.top>=window.innerHeight))stage?.scrollIntoView({block:'nearest',behavior:'instant'});controller.play()}}catch{if(id===epoch){controller?.dispose();controller=null;setState('unavailable')}}
  });
  onOtherScene('pastry',()=>{if(requested)stop()});reduced.addEventListener('change',refresh);connection?.addEventListener('change',refresh);window.addEventListener('pagehide',stop);
 }
 </script>
 <style>
 .pastry-motion-controls{position:absolute;z-index:3;inset-inline-end:var(--gutter);inset-block-end:clamp(.6rem,1.8vw,1.5rem)}
-.pastry-motion-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #fff9;border-radius:50%;background:#39271de8;color:#f8f3ea;cursor:pointer;transition:background .2s}
+.pastry-motion-toggle{display:grid;place-items:center;position:relative;width:44px;height:44px;padding:0;border:1px solid #f8f3eacc;border-radius:50%;background:#39271df5;color:#f8f3ea;cursor:pointer;box-shadow:0 2px 12px #39271d30;transition:background .2s,box-shadow .2s}
+.pastry-motion-toggle[data-state=suspended]{border-style:dashed}
+.pastry-motion-toggle[data-state=unavailable]{outline:1px solid #f8f3ea;outline-offset:2px}
+@media(hover:hover){.pastry-motion-toggle:hover{box-shadow:0 3px 18px #39271d60}}
 .pastry-motion-toggle:hover,.pastry-motion-toggle[data-state=playing]{background:#111f15}
 .pastry-motion-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #39271d}
 .pastry-motion-toggle[hidden],.pastry-pause-icon,.pastry-loading-icon{display:none}
