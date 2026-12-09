@@ -12,14 +12,14 @@
     },
     "width": 960,
     "height": 466,
-    "maskFraction": 0.163609,
+    "maskFraction": 0.228697,
     "plate": "media/clean-plate-candidates/hero-desktop.png",
-    "plateSha256": "3ed6bcaa7b84f96554c97eb4e98549dbb87f6bc8757f79fdfc016bd4e504c836",
+    "plateSha256": "451a36f3051fa4e2f527c1992a36d857a0a1b677b475992523800493a0e2ac91",
     "mask": "media/clean-plate-candidates/hero-desktop-mask.png",
-    "maskSha256": "52e120bb81cb1f942d7e0dc5445df8f077e442eef95d375d49ea118e533f421b",
-    "bytes": 238325,
+    "maskSha256": "1a5f0626331308195d2cec28d7ed20c51814448200e0f2fee8dfaf7c0639f515",
+    "bytes": 229216,
     "outsideMask": "decoded source pixels preserved exactly",
-    "limitations": "Subject mask only; shadows, detached crumbs and fine powder may remain outside mask. Visual approval required."
+    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use."
   },
   "hero-rtl": {
     "kind": "model-inpainted-clean-plate",
@@ -34,14 +34,14 @@
     },
     "width": 960,
     "height": 466,
-    "maskFraction": 0.116088,
+    "maskFraction": 0.163902,
     "plate": "media/clean-plate-candidates/hero-rtl.png",
-    "plateSha256": "94cef8c6a127068cab7872dc2843d315e75e0f27ad57f8d435b4a85e4d1bffed",
+    "plateSha256": "2b7110f4dbee9f45bdc0d3658b2293f69ea36343e045dfb86bbb7193801ea974",
     "mask": "media/clean-plate-candidates/hero-rtl-mask.png",
-    "maskSha256": "345964b8a792014c212ef6086802a16f385b7e5daa81b1f5aef4cd25d96d3fba",
-    "bytes": 265901,
+    "maskSha256": "828aa0c257d743bac4c7e789a86e4bfa319c965f4eef743d18f7bbb1bdd14501",
+    "bytes": 259521,
     "outsideMask": "decoded source pixels preserved exactly",
-    "limitations": "Subject mask only; shadows, detached crumbs and fine powder may remain outside mask. Visual approval required."
+    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use."
   },
   "pastry-desktop": {
     "kind": "model-inpainted-clean-plate",
@@ -57,13 +57,13 @@
     },
     "width": 960,
     "height": 316,
-    "maskFraction": 0.322215,
+    "maskFraction": 0.493839,
     "plate": "media/clean-plate-candidates/pastry-desktop.png",
-    "plateSha256": "87501089f28d93e22930107870ab5673b0b9829fceff1a802f7fd53ccc972323",
+    "plateSha256": "ff9969e4ffca4975829d9dd53f2ff01c056473e91ee44fb26be61371847a486e",
     "mask": "media/clean-plate-candidates/pastry-desktop-mask.png",
-    "maskSha256": "b42c0eca0550c7cfb399e0bc8a77824cff3202b5aee43610da3198c60fd7d141",
-    "bytes": 380830,
+    "maskSha256": "974c9eb8dfab97c16caa4a670c4769830283e9097a8882f61e89b09b12e9e5ac",
+    "bytes": 334692,
     "outsideMask": "decoded source pixels preserved exactly",
-    "limitations": "Subject mask only; shadows, detached crumbs and fine powder may remain outside mask. Visual approval required."
+    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use."
   }
 }
