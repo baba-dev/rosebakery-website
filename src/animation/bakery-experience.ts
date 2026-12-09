@@ -19,7 +19,7 @@ export function mountBakeryExperience(root:HTMLElement,onState:(state:HeroState)
  const setState=(next:HeroState)=>{if(state===next)return;state=next;root.dataset.bakeryMotion=next;onState(next)};
  const release=()=>{playEpoch++;videoPending=false;request?.abort();request=null;timeline?.kill();timeline=null;reveal?.kill();reveal=null;root.querySelectorAll('.bakery-copy h2,.bakery-copy .editorial-rule').forEach(el=>gsap.set(el,{clearProps:'transform,transformOrigin'}));renderer?.dispose();renderer=null;if(video){releaseLocalVideo(video);video=null}delete root.dataset.bakeryEngine;delete root.dataset.bakeryFrames;phase.value=0;strength.value=0;lastDraw=0;frames=0};
  const stop=()=>{wanted=false;generation++;release();setState('static')};
- const fail=()=>{wanted=false;generation++;release();setState('unavailable')};
+ const fail=()=>{wanted=false;generation++;release();detach();setState('unavailable')};
  const revealMedia=(element:HTMLElement)=>{
   stage.append(element);
   reveal=gsap.timeline({paused:!active(),defaults:{ease:'power2.out'}});
@@ -65,6 +65,7 @@ export function mountBakeryExperience(root:HTMLElement,onState:(state:HeroState)
  const preference=()=>{if(!eligible())stop();else sync()};
  window.addEventListener('scroll',updateScroll,{passive:true});window.addEventListener('resize',resize,{passive:true});window.addEventListener('pagehide',stop);
  document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',preference);connection?.addEventListener('change',preference);
- const dispose=()=>{if(disposed)return;stop();disposed=true;io.disconnect();ro.disconnect();window.removeEventListener('scroll',updateScroll);window.removeEventListener('resize',resize);window.removeEventListener('pagehide',stop);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',preference);connection?.removeEventListener('change',preference)};
+ const detach=()=>{if(disposed)return;disposed=true;io.disconnect();ro.disconnect();window.removeEventListener('scroll',updateScroll);window.removeEventListener('resize',resize);window.removeEventListener('pagehide',stop);document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',preference);connection?.removeEventListener('change',preference)};
+ const dispose=()=>{if(disposed)return;stop();detach()};
  return {play,stop,dispose};
 }

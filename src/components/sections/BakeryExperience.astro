@@ -8,7 +8,7 @@ import {media} from '../../content/media';
 import {homeCopy,type Locale} from '../../content/site';
 interface Props {locale:Locale}
 const {locale}=Astro.props;const c=homeCopy[locale];
-const labels=locale==='ar'?{play:'استكشف أجواء المخبز',pause:'أوقف مشهد المخبز',cancel:'ألغِ التحميل',retry:'أعد تشغيل المشهد',loading:'جارٍ تحميل المشهد',unavailable:'الحركة غير متاحة',playing:'مشهد المخبز يعمل',static:'الصورة الثابتة معروضة',suspended:'المشهد متوقف مؤقتًا'}:{play:'Explore the bakery',pause:'Pause the bakery scene',cancel:'Cancel loading',retry:'Retry the bakery scene',loading:'Loading the bakery scene',unavailable:'Bakery motion unavailable',playing:'Bakery scene playing',static:'Still photograph displayed',suspended:'Bakery scene temporarily paused'};
+const labels=locale==='ar'?{play:'شغّل مشهد المخبز',pause:'أوقف مشهد المخبز',cancel:'ألغِ التحميل',retry:'أعد تشغيل المشهد',loading:'جارٍ تحميل المشهد',unavailable:'الحركة غير متاحة',playing:'مشهد المخبز يعمل',static:'الصورة الثابتة معروضة',suspended:'المشهد متوقف مؤقتًا'}:{play:'Play the bakery scene',pause:'Pause the bakery scene',cancel:'Cancel loading',retry:'Retry the bakery scene',loading:'Loading the bakery scene',unavailable:'Bakery motion unavailable',playing:'Bakery scene playing',static:'Still photograph displayed',suspended:'Bakery scene temporarily paused'};
 
 ---
 <FullBleedSection id="bakery-experience" scene="bakery" class="bakery"><BakeryRiseMask/><div class="bakery-copy"><TextStack><p class="eyebrow">{c.bakeryLabel}</p><h2 class="editorial-heading" data-motion="heading">{c.bakery[0]}<br/>{c.bakery[1]}</h2><span class="editorial-rule" aria-hidden="true"></span> <div class="bakery-motion-controls">
@@ -32,14 +32,14 @@ if(root&&button&&label&&status){
  let controller:LivingHero|null=null,requested=false,epoch=0;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const connection=(navigator as Navigator&{connection?:EventTarget}).connection;
- const setState=(state:HeroState)=>{root.dataset.bakeryMotion=state;requested=state==='loading'||state==='playing'||state==='suspended';button.dataset.active=String(requested);button.dataset.state=state;label.textContent=button.dataset[state==='loading'?'cancel':state==='unavailable'?'retry':requested?'pause':'play']??'';button.title=label.textContent??'';status.textContent=button.dataset[state]??'';button.setAttribute('aria-busy',String(state==='loading'));if(state==='unavailable'&&controller){const failed=controller;controller=null;const failureEpoch=epoch;queueMicrotask(()=>{if(failureEpoch!==epoch||requested||controller)return;failed.dispose();setState('unavailable')})}};
+ const setState=(state:HeroState)=>{root.dataset.bakeryMotion=state;requested=state==='loading'||state==='playing'||state==='suspended';button.dataset.active=String(requested);button.dataset.state=state;label.textContent=button.dataset[state==='loading'?'cancel':state==='unavailable'?'retry':requested?'pause':'play']??'';button.title=label.textContent??'';status.textContent=button.dataset[state]??'';button.setAttribute('aria-busy',String(state==='loading'));if(state==='unavailable')controller=null};
  const stop=()=>{epoch++;requested=false;const previous=controller;controller=null;previous?.dispose();setState('static')};
  const refresh=()=>{const allowed=canEnhanceMotion();if(!allowed)stop();button.hidden=!allowed};
  refresh();
  button.addEventListener('click',async()=>{
   if(!canEnhanceMotion())return;if(requested){stop();return}
   claimScene('bakery');const id=++epoch;setState('loading');
-  try{if(!controller){const module=await import('../../animation/bakery-experience');if(id!==epoch||!requested||!canEnhanceMotion())return;controller=module.mountBakeryExperience(root,setState)}if(id===epoch&&requested){const stage=root.querySelector('.bakery-media');const rect=stage?.getBoundingClientRect();if(rect&&(rect.bottom<=0||rect.top>=window.innerHeight))stage?.scrollIntoView({block:'nearest',behavior:'instant'});controller.play()}}catch{if(id===epoch){controller?.dispose();controller=null;setState('unavailable')}}
+  try{if(!controller){const module=await import('../../animation/bakery-experience');if(id!==epoch||!requested||!canEnhanceMotion())return;controller=module.mountBakeryExperience(root,setState)}if(id===epoch&&requested){const stage=root.querySelector('.bakery-media');const rect=stage?.getBoundingClientRect();if(rect&&(rect.bottom<=0||rect.top>=window.innerHeight))stage?.scrollIntoView({block:'nearest',behavior:'instant'});controller.play()}}catch{if(id===epoch){const failed=controller;controller=null;failed?.dispose();setState('unavailable')}}
  });
  onOtherScene('bakery',()=>{if(requested)stop()});reduced.addEventListener('change',refresh);connection?.addEventListener('change',refresh);window.addEventListener('pagehide',stop);
 }
