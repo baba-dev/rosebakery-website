@@ -12,7 +12,7 @@ for(const [id,m] of Object.entries(motion)){
  const s=photos[m.scene][m.variant],d=depth[id];
  assert.equal(m.source,s.src);assert.equal(m.sourceSha256,hash('public'+s.src));assert.equal(m.depthSha256,hash('public'+d.src));
  assert.equal(m.duration,spec.scenes.find(x=>x.id===m.scene).duration);assert.equal(m.fps,24);assert.equal(m.audio,false);assert.equal(m.autoplay,false);
- assert.equal(m.width,Math.floor(Math.min(m.variant==='mobile'?640:960,s.width)/2)*2);assert.equal(m.height,Math.round(m.width*s.height/s.width/2)*2);
+ assert.equal(m.width,Math.floor(Math.min(m.variant==='mobile'?640:960,s.width)/2)*2);assert.equal(m.height,2*Math.floor((m.width*s.height+s.width)/(2*s.width)));
  assert.deepEqual(Object.keys(m.files).sort(),['mp4','webm']);
  for(const [ext,f] of Object.entries(m.files)){
   assert.equal(f.src,'/media/motion/'+m.scene+'/'+m.variant+'.'+ext);

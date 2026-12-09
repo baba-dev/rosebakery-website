@@ -20,6 +20,14 @@ jobs:
       - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - run: python -m pip install -r scripts/motion-requirements.txt
       - run: python scripts/render-motion.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b02-rendered-motion
+          path: |
+            public/media/motion/
+            media/generated/motion.json
+          retention-days: 7
       - run: node scripts/validate-motion.mjs --complete
       - name: Commit only rendered motion assets
         run: |

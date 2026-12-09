@@ -58,7 +58,7 @@ def main():
             assert original is not None
             w=min(640 if variant=="mobile" else 960,source["width"])
             w=w//2*2
-            h=max(2,round(w*source["height"]/source["width"]/2)*2)
+            h=max(2,2*((w*source["height"]+source["width"])//(2*source["width"])))
             base=cv2.resize(original,(w,h),interpolation=cv2.INTER_AREA)
             depth=cv2.imread(str(depth_path), cv2.IMREAD_GRAYSCALE)
             assert depth is not None
@@ -139,10 +139,13 @@ def main():
                     target=out/(variant+"."+ext)
                     # Re-encode with a bounded bit-rate when needed.
                     rate=int(budget*8/seconds*.78/1000)
-                    for scale in (1,.72,.52):
-                        br=str(int(rate*scale))+"k"
-                        run(["ffmpeg","-v","error","-y","-i",str(mezz),"-an","-c:v",codec,"-threads","2","-b:v",br,"-maxrate",br,"-bufsize",str(int(rate*scale*2))+"k","-pix_fmt","yuv420p",*extra,str(target)])
-                        if target.stat().st_size<=budget:break
+                    quality=["-crf","24"] if ext=="mp4" else ["-crf","32","-b:v","0"]
+                    run(["ffmpeg","-v","error","-y","-i",str(mezz),"-an","-c:v",codec,"-threads","2",*quality,"-pix_fmt","yuv420p",*extra,str(target)])
+                    if target.stat().st_size>budget:
+                        for scale in (.9,.65,.45):
+                            br=str(int(rate*scale))+"k"
+                            run(["ffmpeg","-v","error","-y","-i",str(mezz),"-an","-c:v",codec,"-threads","2","-b:v",br,"-maxrate",br,"-bufsize",str(int(rate*scale*2))+"k","-pix_fmt","yuv420p",*extra,str(target)])
+                            if target.stat().st_size<=budget:break
                     assert 0<target.stat().st_size<=budget
                     stream,duration=probe(target)
                     assert stream["width"]==w and stream["height"]==h and abs(duration-seconds)<.12
