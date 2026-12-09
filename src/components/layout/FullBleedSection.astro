@@ -1,0 +1,5 @@
+---
+interface Props { id:string; scene:string; class?:string; label?:string }
+const {id,scene,class:className,label}=Astro.props;
+---
+<section id={id} data-scene={scene} aria-label={label} class:list={['scene',className]}><slot /></section>
