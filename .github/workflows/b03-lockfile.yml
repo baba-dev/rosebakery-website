@@ -1,0 +1,24 @@
+name: B03 dependency lockfile (temporary)
+on:
+  push:
+    branches: [build/b03-living-croissant]
+permissions:
+  contents: write
+jobs:
+  lock:
+    if: github.repository == 'baba-dev/rosebakery-website' && github.ref == 'refs/heads/build/b03-living-croissant'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- package-lock.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(B03): pin GSAP in npm-generated lockfile"
+          git push origin HEAD:refs/heads/build/b03-living-croissant
