@@ -1,21 +1,35 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, build/rose-bakery]
   pull_request:
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+      - run: if test -f package-lock.json; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
       - run: npm run check
       - run: npm test
       - run: npm run build
-      - run: test -s dist/index.html && test -s dist/robots.txt
+      - run: npm run validate:build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-acceptance
+          path: |
+            playwright-report/
+            test-results/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-lockfile
+          path: package-lock.json
