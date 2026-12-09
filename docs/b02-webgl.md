@@ -1,0 +1,6 @@
+# Layer delivery contract
+Four genuine source-aligned transparent cutouts are committed: hero croissant (LTR and RTL), strawberry Danish and blossoms. Their original PNGs are outside public; the 960px RGBA PNGs use exactly the matching poster crop. Each has measured transparent/opaque coverage, a source generation task ID, original master checksum, derived checksum and UV alignment metadata. The alpha layers are not requested by the static homepage; B03–B09 may load them on demand. A matching clean plate is still needed before moving a cutout over its original photograph. Do not claim true depth, clean plates, wind fields or cinematic footage until those assets actually exist. No remote runtime URLs. No animation dependency is required by this phase.
+
+Run node scripts/validate-layers.mjs --complete for CI validation. The temporary transfer worker and write-enabled import workflow have been removed.
+
+Thirteen relative-depth PNGs are now committed (see media/generated/depth.json). They were inferred offline from the exact served poster using pinned Depth Anything V2 Small and checked by source hash, dimensions, format, and size. These are normalized estimates, not metric ground truth. For RTL wheat the poster is intentionally reflected; reflect the depth UV identically. No runtime depth request until motion is enabled.

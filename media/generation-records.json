@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "provider": "Runway",
+  "model": "nano-banana-pro",
+  "resolution": "2K",
+  "kind": "AI-generated concept photography",
+  "tasks": {
+    "hero": "2fa5368d-058d-47ab-b892-f8c2ddf39461",
+    "story": "b4839319-c1ee-46f3-98fa-d39209219ec1",
+    "pastry": "fc0e7ccc-8883-425f-ad58-c1567cefac77",
+    "bakery": "926454da-a3d0-4346-b21f-d274db0ea497",
+    "ingredients": "fc1768a2-0739-4a0a-a98a-9baa9012f832",
+    "finale": "e9258586-24ee-4a55-9b59-2516bfc73865",
+    "hero-mobile": "1e88fd67-7d16-44f4-b87e-bd4eba8c42b9",
+    "hero-rtl": "6cc4ff61-529a-477c-83c2-63a1364b0d4b",
+    "story-mobile": "ef2fcdf2-212d-4874-a808-af0a4aeba921",
+    "pastry-mobile": "e74276ac-b7a8-4801-86f6-250030467110",
+    "bakery-mobile": "f443a162-8d19-4c28-9ce8-95d4f7e56978",
+    "ingredients-mobile": "68ca0cea-b68e-468f-949c-86e0096b915a",
+    "finale-mobile": "1bb4b4ab-de98-4aa0-b060-eca6cf9fb209"
+  }
+}

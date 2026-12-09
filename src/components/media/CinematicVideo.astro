@@ -1,6 +1,8 @@
 ---
-interface Props {poster:string;webm?:string;mp4?:string;label:string}
-const {poster,webm,mp4,label}=Astro.props;
+interface Props {poster:string;webm?:string;mp4?:string;label:string;width?:number;height?:number}
+const {poster,webm,mp4,label,width,height}=Astro.props;
 ---
-<div class="cinematic-video"><video poster={poster} muted playsinline preload="none" loop controls aria-label={label}>{webm&&<source src={webm} type="video/webm"/>}{mp4&&<source src={mp4} type="video/mp4"/>}</video></div>
-<style>video{width:100%;height:100%;object-fit:cover}</style>
+<div class="cinematic-video">
+ {(webm||mp4)?<video poster={poster} width={width} height={height} muted playsinline preload="none" loop controls aria-label={label}>{webm&&<source src={webm} type="video/webm"/>}{mp4&&<source src={mp4} type="video/mp4"/>}<a href={mp4??webm}>{label}</a></video>:<img src={poster} alt={label} width={width} height={height} loading="lazy" decoding="async"/>}
+</div>
+<style>video,img{display:block;width:100%;height:auto;object-fit:contain;background:var(--forest)}.cinematic-video{min-width:0}</style>

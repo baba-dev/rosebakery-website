@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CinematicVideo from '../components/media/CinematicVideo.astro';
+import motion from '../../media/generated/motion.json';
+import depth from '../../media/generated/depth.json';
+import plates from '../../media/generated/plates.json';
+import layers from '../../media/generated/layers.json';
+const entries=Object.entries(motion);
+---
+<BaseLayout locale="en" title="Rose Bakery — internal media review">
+ <main id="main" class="review editorial-container">
+  <h1 class="display">Media review</h1>
+  <p>Development only. Motion clips are procedural renders of AI-generated photographs, not native generative video. Start playback explicitly. Relative depth is estimated; clean plates are reviewed subject-free candidates for restrained compositing.</p>
+  <div class="review-grid">
+   {entries.map(([id,m])=><article>
+    <h2>{id}</h2>
+    <p>{m.width} × {m.height} · {m.duration}s · {m.fps}fps · {Math.round(m.files.webm.bytes/1000)} KB WebM</p>
+    <CinematicVideo poster={m.source} webm={m.files.webm.src} mp4={m.files.mp4.src} label={id+' procedural motion preview'} width={m.width} height={m.height}/>
+    <details><summary>Poster, depth and optional layers</summary>
+     <img src={m.source} alt={id+' poster'} loading="lazy"/>
+     {Object.entries(depth).filter(([key])=>key===id).map(([,d])=><img src={d.src} alt={id+' relative-depth texture'} loading="lazy"/>)}
+     {Object.entries(plates).filter(([key])=>key===id).map(([,d])=><img src={d.src} alt={id+' reviewed subject-free plate'} loading="lazy"/>)}
+     {Object.entries(layers).filter(([,d])=>d.scene===m.scene&&d.variant===m.variant).map(([key,d])=><img src={d.src} alt={key+' transparent layer'} loading="lazy"/>)}
+    </details>
+   </article>)}
+  </div>
+ </main>
+</BaseLayout>
+<style>.review{padding-block:2rem 4rem}.review h1{font-size:clamp(2rem,5vw,4rem)}.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem}.review article{border:1px solid var(--espresso);padding:1rem;min-width:0}.review h2{font-family:var(--font-display);font-size:1.7rem;margin:0}.review article p{font-size:.8rem}.review details{margin-top:.75rem}.review summary{cursor:pointer;padding:.5rem 0}.review details img{width:100%;height:auto;margin-block:.5rem;background:#b7a991}</style>
