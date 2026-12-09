@@ -38,3 +38,33 @@ for(const locale of ['en','ar'])test(`B04 desktop flour shader and lifecycle ${l
  if(lost){await expect(root).toHaveAttribute('data-story-engine','video',{timeout:25000});await expect(canvas).toHaveCount(0)}
  await page.emulateMedia({reducedMotion:'reduce'});await expect(root).toHaveAttribute('data-story-motion','static');await expect(root.locator('.baking-story-surface')).toHaveCount(0);await expect(toggle).toBeHidden();
 });
+
+test('B04 cancels a pending load and retries without stale surface',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ const root=page.locator('#baking-story'),toggle=root.locator('[data-story-toggle]');
+ let release!:()=>void;const gate=new Promise<void>(resolve=>{release=resolve});
+ let requested!:()=>void;const started=new Promise<void>(resolve=>{requested=resolve});
+ await page.route('**/media/motion/story/*',async route=>{requested();await gate;await route.abort().catch(()=>{})});
+ try{await toggle.click();await started;await expect(toggle).toHaveAccessibleName('Cancel loading');await toggle.click();await expect(root).toHaveAttribute('data-story-motion','static');await expect(root.locator('.baking-story-surface')).toHaveCount(0)}finally{release();await page.unrouteAll({behavior:'wait'})}
+ await toggle.click();await expect(root).toHaveAttribute('data-story-motion','playing',{timeout:25000});await expect(root.locator('video')).toHaveCount(1);await toggle.click();await expect(root.locator('.baking-story-surface')).toHaveCount(0);
+});
+test('B04 photo visibility suspends even while copy is visible',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/');const root=page.locator('#baking-story'),toggle=root.locator('[data-story-toggle]'),stage=root.locator('.story-media');
+ await toggle.click();await expect(root).toHaveAttribute('data-story-motion','playing',{timeout:25000});
+ await stage.evaluate(e=>window.scrollTo(0,window.scrollY+e.getBoundingClientRect().bottom+4));
+ await expect(root).toHaveAttribute('data-story-motion','suspended');await expect.poll(()=>root.locator('video').evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
+ expect(await root.locator('h2').evaluate(e=>{const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight})).toBe(true);
+ await stage.scrollIntoViewIfNeeded();await expect(root).toHaveAttribute('data-story-motion','playing');await toggle.click();
+});
+test('B04 data saver and no-script static path',async({browser})=>{
+ const c=await browser.newContext({javaScriptEnabled:false});const page=await c.newPage();await page.goto('/');await expect(page.locator('[data-story-toggle]')).toBeHidden();await expect(page.locator('#baking-story h2')).toBeVisible();await c.close();
+ const d=await browser.newContext();await d.addInitScript(()=>{Object.defineProperty(navigator,'connection',{configurable:true,value:{saveData:true,addEventListener(){},removeEventListener(){}}})});const saver=await d.newPage();const requests:string[]=[];saver.on('request',r=>requests.push(r.url()));await saver.goto('/ar/');await expect(saver.locator('[data-story-toggle]')).toBeHidden();await expect(saver.locator('#baking-story h2')).toBeVisible();expect(requests.filter(r=>paths.test(r))).toEqual([]);await d.close();
+});
+test('B04 switches tablet video to desktop GPU and back',async({page},info)=>{
+ test.skip(info.project.name!=='chromium','Reference breakpoint GPU test');
+ await page.setViewportSize({width:900,height:900});await page.goto('/');const root=page.locator('#baking-story'),toggle=root.locator('[data-story-toggle]'),stage=root.locator('.story-media');
+ const gpu=await page.evaluate(()=>{const c=document.createElement('canvas');const gl=c.getContext('webgl');const ok=!!gl;gl?.getExtension('WEBGL_lose_context')?.loseContext();return ok});test.skip(!gpu,'No GPU context');
+ await toggle.click();await expect(root).toHaveAttribute('data-story-engine','video',{timeout:25000});
+ await page.setViewportSize({width:1440,height:900});await stage.scrollIntoViewIfNeeded();await expect(root).toHaveAttribute('data-story-engine','webgl',{timeout:25000});await expect(root.locator('video')).toHaveCount(0);await expect.poll(async()=>Number(await root.getAttribute('data-story-frames'))).toBeGreaterThan(3);
+ await page.setViewportSize({width:390,height:844});await stage.scrollIntoViewIfNeeded();await expect(root).toHaveAttribute('data-story-engine','video',{timeout:25000});await expect(root.locator('canvas')).toHaveCount(0);expect(await root.locator('video').evaluate((v:HTMLVideoElement)=>v.currentSrc)).toMatch(/\/story\/mobile\.(webm|mp4)$/);await toggle.click();await expect(root.locator('.baking-story-surface')).toHaveCount(0);
+});
