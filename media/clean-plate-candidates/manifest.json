@@ -1,0 +1,69 @@
+{
+  "hero-desktop": {
+    "kind": "model-inpainted-clean-plate",
+    "status": "candidate",
+    "model": "edgetools/lama",
+    "revision": "d3f22ee032d32d9a68ac06dd3da40aba1f831f1d",
+    "modelSha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+    "source": "/media/scenes/hero/desktop-1920.webp",
+    "sourceSha256": "a544cd834e3fc873d5ca8fdec4c49a3ce2622e46ebc4f6696f1b3676a094e19e",
+    "layerHashes": {
+      "croissant": "f487cfb1e80a5c5cfdb51d024c593137621e4252959ea912b0f1f05a3c33e634"
+    },
+    "width": 960,
+    "height": 466,
+    "maskFraction": 0.163609,
+    "plate": "media/clean-plate-candidates/hero-desktop.png",
+    "plateSha256": "3ed6bcaa7b84f96554c97eb4e98549dbb87f6bc8757f79fdfc016bd4e504c836",
+    "mask": "media/clean-plate-candidates/hero-desktop-mask.png",
+    "maskSha256": "52e120bb81cb1f942d7e0dc5445df8f077e442eef95d375d49ea118e533f421b",
+    "bytes": 238325,
+    "outsideMask": "decoded source pixels preserved exactly",
+    "limitations": "Subject mask only; shadows, detached crumbs and fine powder may remain outside mask. Visual approval required."
+  },
+  "hero-rtl": {
+    "kind": "model-inpainted-clean-plate",
+    "status": "candidate",
+    "model": "edgetools/lama",
+    "revision": "d3f22ee032d32d9a68ac06dd3da40aba1f831f1d",
+    "modelSha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+    "source": "/media/scenes/hero/rtl-1920.webp",
+    "sourceSha256": "cbe240902696535493820e148272350c736f7cef87bc107f1b19fcf0dbfcbcdf",
+    "layerHashes": {
+      "croissant-rtl": "4a07c45b16b6253ced02af251fbc4308fbd70f503d019666d2a17bb76412fe6e"
+    },
+    "width": 960,
+    "height": 466,
+    "maskFraction": 0.116088,
+    "plate": "media/clean-plate-candidates/hero-rtl.png",
+    "plateSha256": "94cef8c6a127068cab7872dc2843d315e75e0f27ad57f8d435b4a85e4d1bffed",
+    "mask": "media/clean-plate-candidates/hero-rtl-mask.png",
+    "maskSha256": "345964b8a792014c212ef6086802a16f385b7e5daa81b1f5aef4cd25d96d3fba",
+    "bytes": 265901,
+    "outsideMask": "decoded source pixels preserved exactly",
+    "limitations": "Subject mask only; shadows, detached crumbs and fine powder may remain outside mask. Visual approval required."
+  },
+  "pastry-desktop": {
+    "kind": "model-inpainted-clean-plate",
+    "status": "candidate",
+    "model": "edgetools/lama",
+    "revision": "d3f22ee032d32d9a68ac06dd3da40aba1f831f1d",
+    "modelSha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+    "source": "/media/scenes/pastry/desktop-1920.webp",
+    "sourceSha256": "8d93c2996c1c46e2e1e4590ffa4ab9c22fd4e6dd41e02c0e3245271c85429009",
+    "layerHashes": {
+      "danish": "6c9d9c325c1ee22572768c939192cd2a35993e3ac3ecd9441a05c85efd9822e3",
+      "blossoms": "cf0c93eb5f228a8e209edce6cd044d8b32b93eba5abad567a039f995da82e9fe"
+    },
+    "width": 960,
+    "height": 316,
+    "maskFraction": 0.322215,
+    "plate": "media/clean-plate-candidates/pastry-desktop.png",
+    "plateSha256": "87501089f28d93e22930107870ab5673b0b9829fceff1a802f7fd53ccc972323",
+    "mask": "media/clean-plate-candidates/pastry-desktop-mask.png",
+    "maskSha256": "b42c0eca0550c7cfb399e0bc8a77824cff3202b5aee43610da3198c60fd7d141",
+    "bytes": 380830,
+    "outsideMask": "decoded source pixels preserved exactly",
+    "limitations": "Subject mask only; shadows, detached crumbs and fine powder may remain outside mask. Visual approval required."
+  }
+}
