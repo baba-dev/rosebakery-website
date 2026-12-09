@@ -325,5 +325,143 @@
         ]
       }
     }
+  },
+  "pastry": {
+    "id": "pastry",
+    "status": "generated",
+    "decorative": true,
+    "alt": "",
+    "provenance": {
+      "desktop": {
+        "taskId": "fc0e7ccc-8883-425f-ad58-c1567cefac77",
+        "sha256": "046deb451c04760897974bfdb88a21eeb80c34034e0b59216d58484181838ee0",
+        "width": 3168,
+        "height": 1344
+      },
+      "mobile": {
+        "taskId": "e74276ac-b7a8-4801-86f6-250030467110",
+        "sha256": "0c3dbc75a28c146ade2a8b2942c7ff63c30d47fa9397d6dbbf1ea92bc8dafd12",
+        "width": 2400,
+        "height": 1792
+      }
+    },
+    "desktop": {
+      "src": "/media/scenes/pastry/desktop-1920.webp",
+      "width": 1920,
+      "height": 632,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/pastry/desktop-960.webp 960w, /media/scenes/pastry/desktop-1280.webp 1280w, /media/scenes/pastry/desktop-1920.webp 1920w",
+      "avifSrcset": "/media/scenes/pastry/desktop-960.avif 960w, /media/scenes/pastry/desktop-1280.avif 1280w, /media/scenes/pastry/desktop-1920.avif 1920w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/pastry/desktop-960.webp",
+            "width": 960,
+            "height": 316,
+            "bytes": 46774,
+            "sha256": "95e0b49e8b697dbf65160712e7e2a85e68179a7ec4fcb97e3b2be506f68455bf"
+          },
+          {
+            "src": "/media/scenes/pastry/desktop-1280.webp",
+            "width": 1280,
+            "height": 422,
+            "bytes": 77304,
+            "sha256": "68bb5172979f5bcad7810e8f62168c1fc01a6636467338bb9b0c7ea278ed07f8"
+          },
+          {
+            "src": "/media/scenes/pastry/desktop-1920.webp",
+            "width": 1920,
+            "height": 632,
+            "bytes": 153948,
+            "sha256": "8d93c2996c1c46e2e1e4590ffa4ab9c22fd4e6dd41e02c0e3245271c85429009"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/pastry/desktop-960.avif",
+            "width": 960,
+            "height": 316,
+            "bytes": 22327,
+            "sha256": "3a0b0ce127760b6a2a7d907c156ac2738ccd4637bf7eef73793e077f9de9d578"
+          },
+          {
+            "src": "/media/scenes/pastry/desktop-1280.avif",
+            "width": 1280,
+            "height": 422,
+            "bytes": 35464,
+            "sha256": "33f4b11ab7244b0ce6e7220f86ab55831020e77521abea2b5fa9847eecbbe740"
+          },
+          {
+            "src": "/media/scenes/pastry/desktop-1920.avif",
+            "width": 1920,
+            "height": 632,
+            "bytes": 70641,
+            "sha256": "9dd358ef5b7eff7f00bec59e6117218996b463f778a4cdb397ac9a872e1195e4"
+          }
+        ]
+      }
+    },
+    "mobile": {
+      "src": "/media/scenes/pastry/mobile-960.webp",
+      "width": 960,
+      "height": 640,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/pastry/mobile-480.webp 480w, /media/scenes/pastry/mobile-640.webp 640w, /media/scenes/pastry/mobile-960.webp 960w",
+      "avifSrcset": "/media/scenes/pastry/mobile-480.avif 480w, /media/scenes/pastry/mobile-640.avif 640w, /media/scenes/pastry/mobile-960.avif 960w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/pastry/mobile-480.webp",
+            "width": 480,
+            "height": 320,
+            "bytes": 30348,
+            "sha256": "3f26cbc310828ef35acf9bb6a7ad47cee24596360ad626f9702ef41bc5d67444"
+          },
+          {
+            "src": "/media/scenes/pastry/mobile-640.webp",
+            "width": 640,
+            "height": 426,
+            "bytes": 49768,
+            "sha256": "b8e240a40140af62cd9c4d4a4cf8f01c1b3bd7731ccd65c5b1d8c81fd7394916"
+          },
+          {
+            "src": "/media/scenes/pastry/mobile-960.webp",
+            "width": 960,
+            "height": 640,
+            "bytes": 97760,
+            "sha256": "919deb9b65d5fa70a45f657db995ce426ce3181856d8fdddfbf6a96692ea48db"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/pastry/mobile-480.avif",
+            "width": 480,
+            "height": 320,
+            "bytes": 14085,
+            "sha256": "b4f250f683feac987533c875144f475088926027c6c28bc86e84c686a83b52ec"
+          },
+          {
+            "src": "/media/scenes/pastry/mobile-640.avif",
+            "width": 640,
+            "height": 426,
+            "bytes": 22323,
+            "sha256": "878e5fad22f42430d4447b238076ab6ba7cc0cb39b3232a4d71a28ebf6718a53"
+          },
+          {
+            "src": "/media/scenes/pastry/mobile-960.avif",
+            "width": 960,
+            "height": 640,
+            "bytes": 43072,
+            "sha256": "896e7b80b4b022cdd264c8e0c3bfe4f2c80fa0768d9f939bca76bb76e2fe21b6"
+          }
+        ]
+      }
+    }
   }
 }
