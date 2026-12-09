@@ -1,0 +1,2 @@
+# Progressive motion
+Static HTML is always visible. Optional scene enhancement uses data-scene and data-motion hooks. Future GSAP/Three modules register a start/pause/dispose contract; start and pause must be idempotent. Observe viewport and page visibility, respect reduced-motion and save-data, release listeners and GPU resources. Never scroll hijack. Decorative canvas pointer-events:none and aria-hidden. No WebGL runtime or cinematic autoplay in B01. Later loops longer than five seconds require pause controls where applicable.

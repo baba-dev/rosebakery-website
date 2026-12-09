@@ -1,0 +1,6 @@
+---
+interface Props{href:string;variant?:'primary'|'secondary'|'text'}
+const {href,variant='primary'}=Astro.props;
+---
+<a href={href} class:list={['action-link',variant]}><slot/></a>
+<style>.action-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.65rem 1.25rem;font-weight:500;text-decoration:none;transition:background var(--motion-interactive) var(--ease-reveal)}.primary{background:var(--green);color:var(--flour);border:1px solid var(--green)}.secondary{border:1px solid currentColor}.text{padding-inline:0;text-decoration:underline}.primary:hover{background:var(--forest)}</style>

@@ -1,0 +1,10 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/navigation/SiteHeader.astro';
+import SiteFooter from '../components/footer/SiteFooter.astro';
+import {routeLabels,homeCopy,localizedPath,type Locale,type RouteSlug} from '../content/site';
+interface Props {locale:Locale;slug:RouteSlug}
+const {locale,slug}=Astro.props;
+---
+<BaseLayout locale={locale} title={routeLabels[locale][slug]+' — Rose Bakery'}><div style="background:var(--forest);color:var(--flour)"><SiteHeader locale={locale} route={slug}/></div><main id="main" class="editorial-container draft-page"><h1 class="display">{routeLabels[locale][slug]}</h1><p>{homeCopy[locale].draft}</p>{slug==='our-craft'&&<a href={localizedPath(locale,'catalogue')}>{routeLabels[locale].catalogue}</a>}</main><SiteFooter locale={locale}/></BaseLayout>
+<style>.draft-page{min-height:55vh;padding-block:5rem}.draft-page h1{overflow-wrap:anywhere}</style>

@@ -1,7 +1,7 @@
 # Rose Bakery
-
-Static-first cinematic artisan bakery website for https://rosebakery.co. Astro / TypeScript. Cloudflare Free. The Maison reference is a composition guide, not the brand identity.
+Static-first bilingual cinematic bakery website for https://rosebakery.co. Astro and TypeScript, Cloudflare Free Workers Static Assets. The Maison reference defines composition, not identity.
 
 ## Development
+Node 22; run `npm ci`, `npm run dev`, `npm run check`, `npm test`, `npm run build`, `npm run validate:build`. Install Playwright browsers with `npx playwright install --with-deps chromium firefox webkit`, then `npm run test:e2e`. Design laboratory: /__design-system/ in dev only.
 
-Node 22.12+; `npm install`, `npm run dev`, `npm run check`, `npm test`, `npm run build`. B00 is a noindex holding page, not the completed homepage. Lockfile must be generated from a successful install before switching CI to npm ci. See docs/design-contract.md and docs/deployment.md.
+Master PR preview: https://build-rose-bakery-rosebakery-website.imaad-masp.workers.dev/. Main remains the production holding page until final approval. Noindex applies to draft content. See docs/ for design, media, motion, localization, accessibility and deployment contracts.

@@ -1,0 +1,2 @@
+# Localization
+English at /, Arabic at /ar/. Stable Latin route slugs; language switching preserves route. HTML lang and dir set at document root. Logical properties and RTL-specific masks; do not mirror baked-in text or photographs. Provisional Arabic copy needs client review. Unknown address, hours and WhatsApp remain null, never fabricated. Draft inner pages resolve navigation without dead links. Noindex until release.

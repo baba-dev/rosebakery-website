@@ -1,0 +1,7 @@
+---
+import DraftPage from '../../layouts/DraftPage.astro';
+import {routeSlugs,type RouteSlug} from '../../content/site';
+export function getStaticPaths(){return routeSlugs.map(slug=>({params:{slug},props:{slug}}))}
+const {slug}=Astro.props as {slug:RouteSlug};
+---
+<DraftPage locale="ar" slug={slug}/>

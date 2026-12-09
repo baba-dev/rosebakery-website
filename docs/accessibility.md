@@ -1,0 +1,2 @@
+# B01 acceptance
+Target WCAG 2.2 AA. CI checks static output and tests responsive widths 320–2560, English and Arabic, Chromium/Firefox/WebKit, mobile disclosure and equivalent locale routes, axe WCAG 2.1 automated subset and no-JS reduced motion. Screenshots generated at 390/1440 Chromium, require manual comparison against approved mockup. Automated checks do not prove full WCAG conformance. Lab performance, real-device testing and visual signoff remain separate. Production remains holding page. No final media yet.

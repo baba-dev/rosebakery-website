@@ -2,20 +2,31 @@
   "name": "rosebakery-website",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0 <23"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
-    "test": "node --test"
-  },
-  "engines": {
-    "node": ">=22.12.0"
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "validate:build": "node scripts/validate-build.mjs",
+    "format:check": "prettier --check docs/project-decisions.md"
   },
   "dependencies": {
-    "astro": "5.16.0"
+    "astro": "5.16.0",
+    "@fontsource/cormorant-garamond": "^5.2.0",
+    "@fontsource/jost": "^5.2.0",
+    "@fontsource/noto-naskh-arabic": "^5.2.0",
+    "@fontsource/noto-sans-arabic": "^5.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.4",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "@playwright/test": "^1.56.0",
+    "@axe-core/playwright": "^4.10.0",
+    "prettier": "^3.6.0",
+    "wrangler": "4.172.1"
   }
 }

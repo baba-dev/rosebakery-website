@@ -1,0 +1,15 @@
+:root{
+ --font-display-en:'Cormorant Garamond',Georgia,serif;--font-body-en:'Jost',system-ui,sans-serif;
+ --font-display-ar:'Noto Naskh Arabic',serif;--font-body-ar:'Noto Sans Arabic',system-ui,sans-serif;
+ --font-display:var(--font-display-en);--font-body:var(--font-body-en);
+ --display-size:clamp(3rem,8.4vw,9rem);--section-size:clamp(2.25rem,5.5vw,5.5rem);--body-size:clamp(1rem,1.15vw,1.125rem);
+ --display-leading:0.99;--editorial-leading:1.03;--body-leading:1.65;--editorial-style:italic;--eyebrow-tracking:.2em;
+}
+:root[dir=rtl]{--font-display:var(--font-display-ar);--font-body:var(--font-body-ar);--display-leading:1.35;--editorial-leading:1.45;--body-leading:1.85;--editorial-style:normal;--eyebrow-tracking:normal}
+body{font-family:var(--font-body);font-size:var(--body-size);line-height:var(--body-leading)}
+.display,.editorial-heading{font-family:var(--font-display);font-weight:400;margin:0}
+.display{font-size:var(--display-size);line-height:var(--display-leading)}
+.editorial-heading{font-size:var(--section-size);line-height:var(--editorial-leading);font-style:var(--editorial-style)}
+.eyebrow{font-size:clamp(.6875rem,.9vw,.8125rem);font-weight:500;letter-spacing:var(--eyebrow-tracking);text-transform:uppercase;line-height:1.6}
+:dir(rtl) .eyebrow{text-transform:none}
+@media(max-width:767px){:root{--display-size:clamp(2.875rem,12vw,4rem);--section-size:clamp(2.125rem,8vw,2.875rem)}}

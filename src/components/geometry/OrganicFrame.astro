@@ -1,0 +1,5 @@
+---
+interface Props { variant:'arch'|'sweep'|'rise'; class?:string }
+const {variant,class:className}=Astro.props;
+---
+<div class:list={['media-stage',`frame-${variant}`,className]}><slot /></div>

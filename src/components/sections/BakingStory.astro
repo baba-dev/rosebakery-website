@@ -1,0 +1,15 @@
+---
+import FullBleedSection from '../layout/FullBleedSection.astro';
+import TextStack from '../layout/TextStack.astro';
+import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
+import MediaStage from '../media/MediaStage.astro';
+import {media} from '../../content/media';
+import {homeCopy,type Locale} from '../../content/site';
+import WheatMotif from '../branding/WheatMotif.astro';
+import SignatureFlourish from '../branding/SignatureFlourish.astro';
+import BotanicalSprig from '../branding/BotanicalSprig.astro';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const c=homeCopy[locale];
+import OrganicFrame from '../geometry/OrganicFrame.astro';
+---
+<FullBleedSection id="baking-story" scene="story" class="story"><OrganicFrame variant="arch" class="story-media"><ArtDirectedPicture media={media.story}/></OrganicFrame><div class="story-copy"><TextStack><WheatMotif/><h2 class="editorial-heading" data-motion="heading">{c.story[0]}<br/>{c.story[1]}</h2><span class="editorial-rule" aria-hidden="true"></span></TextStack></div><BotanicalSprig/></FullBleedSection>
