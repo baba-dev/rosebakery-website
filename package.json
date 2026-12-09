@@ -19,7 +19,8 @@
     "@fontsource/cormorant-garamond": "^5.2.0",
     "@fontsource/jost": "^5.2.0",
     "@fontsource/noto-naskh-arabic": "^5.2.0",
-    "@fontsource/noto-sans-arabic": "^5.2.0"
+    "@fontsource/noto-sans-arabic": "^5.2.0",
+    "gsap": "3.15.1"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.4",

@@ -6,8 +6,63 @@ import MediaStage from '../media/MediaStage.astro';
 import {media} from '../../content/media';
 import {homeCopy,type Locale} from '../../content/site';
 import SignatureFlourish from '../branding/SignatureFlourish.astro';
+import SiteHeader from '../navigation/SiteHeader.astro';
 interface Props {locale:Locale}
 const {locale}=Astro.props;const c=homeCopy[locale];
-import SiteHeader from '../navigation/SiteHeader.astro';
+const labels=locale==='ar'?{play:'شغّل المشهد',pause:'أوقف المشهد',loading:'جارٍ تحميل المشهد',unavailable:'الحركة غير متاحة',playing:'المشهد المتحرك يعمل',static:'الصورة الثابتة معروضة',suspended:'المشهد متوقف مؤقتًا'}:{play:'Play the scene',pause:'Pause the scene',loading:'Loading the scene',unavailable:'Motion unavailable',playing:'Cinematic scene playing',static:'Still photograph displayed',suspended:'Cinematic scene temporarily paused'};
 ---
-<FullBleedSection id="artisan-hero" scene="hero" class="hero"><SiteHeader locale={locale}/><MediaStage class="hero-media"><ArtDirectedPicture media={media.hero} eager/></MediaStage><div class="hero-copy"><TextStack><h1 class="display" data-motion="heading">{c.hero[0]}<br/>{c.hero[1]}</h1><p class="eyebrow">{c.categories}</p><SignatureFlourish/></TextStack></div></FullBleedSection>
+<FullBleedSection id="artisan-hero" scene="hero" class="hero"><SiteHeader locale={locale}/><MediaStage class="hero-media"><ArtDirectedPicture media={media.hero} eager/></MediaStage><div class="hero-copy"><TextStack><h1 class="display" data-motion="heading">{c.hero[0]}<br/>{c.hero[1]}</h1><p class="eyebrow">{c.categories}</p><SignatureFlourish/></TextStack></div>
+ <div class="hero-motion-controls">
+  <button type="button" class="hero-motion-toggle" data-hero-toggle hidden data-play={labels.play} data-pause={labels.pause} data-loading={labels.loading} data-unavailable={labels.unavailable} data-playing={labels.playing} data-static={labels.static} data-suspended={labels.suspended}>
+   <svg class="hero-play-icon" viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none"><path d="M8 5.5 18 12 8 18.5Z" fill="currentColor"/></svg>
+   <svg class="hero-pause-icon" viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none"><path d="M8 6v12M16 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+   <span data-hero-label>{labels.play}</span>
+  </button>
+  <span class="visually-hidden" role="status" data-hero-status></span>
+ </div>
+</FullBleedSection>
+<script>
+import {canEnhanceMotion} from '../../animation/contracts';
+import type {LivingHero,HeroState} from '../../animation/living-hero';
+const root=document.querySelector<HTMLElement>('#artisan-hero');
+const button=root?.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+const label=button?.querySelector<HTMLElement>('[data-hero-label]');
+const status=root?.querySelector<HTMLElement>('[data-hero-status]');
+if(root&&button&&label&&status){
+ let controller:LivingHero|null=null,requested=false,epoch=0;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const connection=(navigator as Navigator&{connection?:EventTarget}).connection;
+ const setState=(state:HeroState)=>{
+  root.dataset.heroMotion=state;
+  requested=state==='loading'||state==='playing'||state==='suspended';
+  button.dataset.active=String(requested);
+  label.textContent=button.dataset[requested?'pause':'play']??'';
+  status.textContent=button.dataset[state]??'';
+  button.setAttribute('aria-busy',String(state==='loading'));
+ };
+ const refresh=()=>{const allowed=canEnhanceMotion();if(!allowed){epoch++;requested=false;controller?.stop();setState('static')}button.hidden=!allowed};
+ refresh();
+ button.addEventListener('click',async()=>{
+  if(!canEnhanceMotion())return;
+  if(requested){epoch++;requested=false;controller?.stop();setState('static');return}
+  const id=++epoch;setState('loading');
+  try{
+   if(!controller){const module=await import('../../animation/living-hero');if(id!==epoch||!requested||!canEnhanceMotion())return;controller=module.mountLivingHero(root,setState)}
+   if(id===epoch&&requested)controller.play();
+  }catch{if(id===epoch)setState('unavailable')}
+ });
+ reduced.addEventListener('change',refresh);connection?.addEventListener('change',refresh);
+ window.addEventListener('pagehide',()=>{epoch++;requested=false;controller?.stop();setState('static')});
+}
+</script>
+<style>
+.hero-motion-controls{position:absolute;inset-inline-end:var(--gutter);inset-block-end:clamp(1rem,2.2vw,2.5rem);z-index:calc(var(--z-copy) + 1);display:flex;justify-content:flex-end;pointer-events:none}
+.hero-motion-toggle{pointer-events:auto;display:inline-flex;align-items:center;gap:.45rem;min-block-size:44px;max-inline-size:100%;padding:.55rem .9rem;border:1px solid #f8f3ea88;border-radius:999px;background:#111f15e8;color:var(--flour);font-family:var(--font-body);font-size:.75rem;line-height:1.2;cursor:pointer;transition:background .2s,border-color .2s}
+.hero-motion-toggle:hover{background:var(--green);border-color:var(--flour)}
+.hero-motion-toggle:focus-visible{outline:2px solid var(--flour);outline-offset:4px}
+.hero-motion-toggle[hidden]{display:none}
+.hero-pause-icon{display:none}
+.hero-motion-toggle[data-active=true] .hero-play-icon{display:none}
+.hero-motion-toggle[data-active=true] .hero-pause-icon{display:block}
+@media(prefers-reduced-motion:reduce){.hero-motion-toggle{transition:none}}
+</style>
