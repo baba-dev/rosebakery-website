@@ -1,7 +1,7 @@
 {
   "hero-desktop": {
     "kind": "model-inpainted-clean-plate",
-    "status": "candidate",
+    "status": "reviewed-subject-free",
     "model": "edgetools/lama",
     "revision": "d3f22ee032d32d9a68ac06dd3da40aba1f831f1d",
     "modelSha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
@@ -13,17 +13,20 @@
     "width": 960,
     "height": 466,
     "maskFraction": 0.228697,
-    "plate": "media/clean-plate-candidates/hero-desktop.png",
     "plateSha256": "451a36f3051fa4e2f527c1992a36d857a0a1b677b475992523800493a0e2ac91",
-    "mask": "media/clean-plate-candidates/hero-desktop-mask.png",
     "maskSha256": "1a5f0626331308195d2cec28d7ed20c51814448200e0f2fee8dfaf7c0639f515",
     "bytes": 229216,
     "outsideMask": "decoded source pixels preserved exactly",
-    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use."
+    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use.",
+    "scene": "hero",
+    "variant": "desktop",
+    "src": "/media/plates/hero/desktop.png",
+    "mask": "media/plate-masks/hero-desktop.png",
+    "review": "Subject and dominant cast shadow removed; residual particles or minor soft shadow acceptable for bounded displacement. Not client-approved final artwork."
   },
   "hero-rtl": {
     "kind": "model-inpainted-clean-plate",
-    "status": "candidate",
+    "status": "reviewed-subject-free",
     "model": "edgetools/lama",
     "revision": "d3f22ee032d32d9a68ac06dd3da40aba1f831f1d",
     "modelSha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
@@ -35,17 +38,20 @@
     "width": 960,
     "height": 466,
     "maskFraction": 0.163902,
-    "plate": "media/clean-plate-candidates/hero-rtl.png",
     "plateSha256": "2b7110f4dbee9f45bdc0d3658b2293f69ea36343e045dfb86bbb7193801ea974",
-    "mask": "media/clean-plate-candidates/hero-rtl-mask.png",
     "maskSha256": "828aa0c257d743bac4c7e789a86e4bfa319c965f4eef743d18f7bbb1bdd14501",
     "bytes": 259521,
     "outsideMask": "decoded source pixels preserved exactly",
-    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use."
+    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use.",
+    "scene": "hero",
+    "variant": "rtl",
+    "src": "/media/plates/hero/rtl.png",
+    "mask": "media/plate-masks/hero-rtl.png",
+    "review": "Subject and dominant cast shadow removed; residual particles or minor soft shadow acceptable for bounded displacement. Not client-approved final artwork."
   },
   "pastry-desktop": {
     "kind": "model-inpainted-clean-plate",
-    "status": "candidate",
+    "status": "reviewed-subject-free",
     "model": "edgetools/lama",
     "revision": "d3f22ee032d32d9a68ac06dd3da40aba1f831f1d",
     "modelSha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
@@ -58,12 +64,15 @@
     "width": 960,
     "height": 316,
     "maskFraction": 0.493839,
-    "plate": "media/clean-plate-candidates/pastry-desktop.png",
     "plateSha256": "ff9969e4ffca4975829d9dd53f2ff01c056473e91ee44fb26be61371847a486e",
-    "mask": "media/clean-plate-candidates/pastry-desktop-mask.png",
     "maskSha256": "974c9eb8dfab97c16caa4a670c4769830283e9097a8882f61e89b09b12e9e5ac",
     "bytes": 334692,
     "outsideMask": "decoded source pixels preserved exactly",
-    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use."
+    "limitations": "Subject masks plus reviewed shadow/debris regions; background is estimated. Inspect for residual shadows and fine particles before motion use.",
+    "scene": "pastry",
+    "variant": "desktop",
+    "src": "/media/plates/pastry/desktop.png",
+    "mask": "media/plate-masks/pastry-desktop.png",
+    "review": "Subject and dominant cast shadow removed; residual particles or minor soft shadow acceptable for bounded displacement. Not client-approved final artwork."
   }
 }
