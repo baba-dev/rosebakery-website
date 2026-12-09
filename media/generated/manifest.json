@@ -215,8 +215,8 @@
         "height": 2048
       },
       "mobile": {
-        "taskId": "95d8af13-6fed-4387-8a25-c5f75513e016",
-        "sha256": "e864b846d10e466c1068f3be8b9f1ac00f522e42b6a4406bd5130be1e5efea5a",
+        "taskId": "ef2fcdf2-212d-4874-a808-af0a4aeba921",
+        "sha256": "d80a4b284ecc8e5860d5d71543080800f9c47fb9a10da5f0fb852a5f7e64d028",
         "width": 2048,
         "height": 2048
       }
@@ -282,22 +282,22 @@
             "src": "/media/scenes/story/mobile-480.webp",
             "width": 480,
             "height": 480,
-            "bytes": 26750,
-            "sha256": "029687b50615db712c7b6d85e6b3e31b05008d6f8d48bbba9a0c4ddefdde1df8"
+            "bytes": 44020,
+            "sha256": "57a10991b101ddab2aaee08d296eafa9deb9f79db47ac903957eda81e76fabe4"
           },
           {
             "src": "/media/scenes/story/mobile-640.webp",
             "width": 640,
             "height": 640,
-            "bytes": 43574,
-            "sha256": "fe58637505a25ef174ecdda8103166e77df124c6bcc4032667b6bbf6ff080fd3"
+            "bytes": 74532,
+            "sha256": "8857f606e9a5c106ce356748142d9f321b9027e767890d4691b3c239551256d1"
           },
           {
             "src": "/media/scenes/story/mobile-720.webp",
             "width": 720,
             "height": 720,
-            "bytes": 53862,
-            "sha256": "7a8d2425cd3e6d87b3ebd8c4d9f209e1731da207fdc73722bce9502a02a02630"
+            "bytes": 91778,
+            "sha256": "465c2d2e607b68d8c059a2e99ead9a44a3cbc5df917d591d9627ca6b8365e4f1"
           }
         ],
         "avif": [
@@ -305,22 +305,22 @@
             "src": "/media/scenes/story/mobile-480.avif",
             "width": 480,
             "height": 480,
-            "bytes": 13546,
-            "sha256": "d6a07ff3abf5b939f689f87aa351f60947346bd2dd913945be1122439f843142"
+            "bytes": 24682,
+            "sha256": "1aa84746062e7b4dbf9fa499a002cb8d9cb856eff24cc35419cdf5e856212be1"
           },
           {
             "src": "/media/scenes/story/mobile-640.avif",
             "width": 640,
             "height": 640,
-            "bytes": 22019,
-            "sha256": "cbe3105bb461107cf002744f4d23a7a75dc052da8d3795e407968d4895e06ff0"
+            "bytes": 42026,
+            "sha256": "f45e62db6bd8e7fb3222f26ebeccd36403f8eaa2c4dc692b15f3ee2aa5e9fdd9"
           },
           {
             "src": "/media/scenes/story/mobile-720.avif",
             "width": 720,
             "height": 720,
-            "bytes": 26749,
-            "sha256": "bf035cd456878856b917c0a8112e6e7a4ada0d650bb7dc765956593a57d0082b"
+            "bytes": 52029,
+            "sha256": "da763fcf3b65aed5b832b25cb19dcb6b4427fe8cea6daa9f5a42c1fa6a2038b3"
           }
         ]
       }
