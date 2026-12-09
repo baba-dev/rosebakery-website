@@ -6,7 +6,7 @@ for(const locale of ['en','ar'])test(`B04 mobile story playback and static resto
  await toggle.click();await expect(root).toHaveAttribute('data-story-engine','video',{timeout:25000});await expect(root).toHaveAttribute('data-story-motion','playing',{timeout:25000});
  const video=root.locator('video.baking-story-surface');await expect.poll(()=>video.evaluate((v:HTMLVideoElement)=>v.currentTime),{timeout:10000}).toBeGreaterThan(.08);
  expect(await video.evaluate((v:HTMLVideoElement)=>v.currentSrc)).toMatch(/\/media\/motion\/story\/mobile\.(webm|mp4)$/);
- await page.locator('#artisan-hero').scrollIntoViewIfNeeded();await expect(root).toHaveAttribute('data-story-motion','suspended');await expect.poll(()=>video.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
+ await page.locator('#handcrafted-finale').scrollIntoViewIfNeeded();await expect(root).toHaveAttribute('data-story-motion','suspended');await expect.poll(()=>video.evaluate((v:HTMLVideoElement)=>v.paused)).toBe(true);
  await toggle.scrollIntoViewIfNeeded();await expect(root).toHaveAttribute('data-story-motion','playing');await toggle.click();await expect(root).toHaveAttribute('data-story-motion','static');await expect(video).toHaveCount(0);await expect(root.locator('picture img')).toBeVisible();
 });
 test('B04 reduced motion and no optional media',async({page})=>{
@@ -32,7 +32,7 @@ for(const locale of ['en','ar'])test(`B04 desktop flour shader and lifecycle ${l
  await toggle.click();await expect(root).toHaveAttribute('data-story-engine','webgl',{timeout:25000});await expect(root).toHaveAttribute('data-story-motion','playing');await expect.poll(async()=>Number(await root.getAttribute('data-story-frames'))).toBeGreaterThan(3);
  const canvas=root.locator('canvas');const size=await canvas.evaluate((c:HTMLCanvasElement)=>({w:c.width,h:c.height}));expect(size.w).toBeLessThanOrEqual(1920);expect(size.h).toBeLessThanOrEqual(1080);await expect(root.locator('h2')).toBeVisible();
  await page.waitForTimeout(950);await root.screenshot({path:info.outputPath(`baking-story-active-${locale}.png`),animations:'allow'});
- await page.locator('#artisan-hero').scrollIntoViewIfNeeded();await expect(root).toHaveAttribute('data-story-motion','suspended');const frozen=await root.getAttribute('data-story-frames');await page.waitForTimeout(250);expect(await root.getAttribute('data-story-frames')).toBe(frozen);
+ await page.locator('#handcrafted-finale').scrollIntoViewIfNeeded();await expect(root).toHaveAttribute('data-story-motion','suspended');const frozen=await root.getAttribute('data-story-frames');await page.waitForTimeout(250);expect(await root.getAttribute('data-story-frames')).toBe(frozen);
  await toggle.scrollIntoViewIfNeeded();await expect(root).toHaveAttribute('data-story-motion','playing');
  const lost=await canvas.evaluate((c:HTMLCanvasElement)=>{const ext=c.getContext('webgl')?.getExtension('WEBGL_lose_context');ext?.loseContext();return !!ext});
  if(lost){await expect(root).toHaveAttribute('data-story-engine','video',{timeout:25000});await expect(canvas).toHaveCount(0)}
