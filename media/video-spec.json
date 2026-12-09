@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "status": "awaiting-generated-video",
+  "formats": [
+    "webm",
+    "mp4"
+  ],
+  "posterRequired": true,
+  "muted": true,
+  "audio": false,
+  "autoplay": false,
+  "mobileMaxBytes": 2000000,
+  "desktopMaxBytes": 4000000,
+  "scenes": {
+    "hero": "Flowing silk, suspended crumbs; fixed composition",
+    "story": "Slow-motion natural flour falling",
+    "pastry": "Falling powdered sugar, gentle blossom motion",
+    "bakery": "Subtle interior dolly, stable perspective",
+    "ingredients": "Natural wheat wind, stable horizon",
+    "finale": "Macro light and camera movement"
+  }
+}

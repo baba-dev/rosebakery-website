@@ -1,0 +1,2 @@
+# Video readiness
+Genuine AI-generated source videos are not available in the connected workspace's current plan. No paid upgrade was made. Keep poster-only mode and no autoplay. The encoder expects a local source video, strips audio, creates WebM/MP4 with per-device budgets; inspect seamless loops before manifest registration. Motion integration belongs to B03–B09. Do not substitute fake generated video or claim completion.
