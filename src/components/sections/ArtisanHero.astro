@@ -23,6 +23,7 @@ const labels=locale==='ar'?{play:'شغّل المشهد',pause:'أوقف الم�
 </FullBleedSection>
 <script>
 import {canEnhanceMotion} from '../../animation/contracts';
+import {claimScene,onOtherScene} from '../../animation/scene-intent';
 import type {LivingHero,HeroState} from '../../animation/living-hero';
 const root=document.querySelector<HTMLElement>('#artisan-hero');
 const button=root?.querySelector<HTMLButtonElement>('[data-hero-toggle]');
@@ -45,12 +46,13 @@ if(root&&button&&label&&status){
  button.addEventListener('click',async()=>{
   if(!canEnhanceMotion())return;
   if(requested){epoch++;requested=false;controller?.stop();setState('static');return}
-  const id=++epoch;setState('loading');
+  claimScene('hero');const id=++epoch;setState('loading');
   try{
    if(!controller){const module=await import('../../animation/living-hero');if(id!==epoch||!requested||!canEnhanceMotion())return;controller=module.mountLivingHero(root,setState)}
    if(id===epoch&&requested)controller.play();
   }catch{if(id===epoch)setState('unavailable')}
  });
+ onOtherScene('hero',()=>{if(requested){epoch++;requested=false;controller?.stop();setState('static')}});
  reduced.addEventListener('change',refresh);connection?.addEventListener('change',refresh);
  window.addEventListener('pagehide',()=>{epoch++;requested=false;controller?.stop();setState('static')});
 }
