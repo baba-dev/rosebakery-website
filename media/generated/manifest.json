@@ -1,1 +1,205 @@
-{}
+{
+  "hero": {
+    "id": "hero",
+    "status": "generated",
+    "decorative": true,
+    "alt": "",
+    "provenance": {
+      "desktop": {
+        "taskId": "2fa5368d-058d-47ab-b892-f8c2ddf39461",
+        "sha256": "89e26e6cb7e8c4ed2174b1ae3b96b93f3a743e758a057ccd3cad4716a455d07b",
+        "width": 3168,
+        "height": 1344
+      },
+      "mobile": {
+        "taskId": "1e88fd67-7d16-44f4-b87e-bd4eba8c42b9",
+        "sha256": "06289a97432717f4536c0703045a3c62b77a25ac799586982f8ed00773a81b3c",
+        "width": 1792,
+        "height": 2400
+      },
+      "rtl": {
+        "taskId": "6cc4ff61-529a-477c-83c2-63a1364b0d4b",
+        "sha256": "34cd78492f556cf4fe32c3f0a70520695a11dc7d9fb84160b63a888fc829866c",
+        "width": 3168,
+        "height": 1344
+      }
+    },
+    "desktop": {
+      "src": "/media/scenes/hero/desktop-1920.webp",
+      "width": 1920,
+      "height": 930,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/hero/desktop-960.webp 960w, /media/scenes/hero/desktop-1280.webp 1280w, /media/scenes/hero/desktop-1920.webp 1920w",
+      "avifSrcset": "/media/scenes/hero/desktop-960.avif 960w, /media/scenes/hero/desktop-1280.avif 1280w, /media/scenes/hero/desktop-1920.avif 1920w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/hero/desktop-960.webp",
+            "width": 960,
+            "height": 466,
+            "bytes": 27666,
+            "sha256": "c083c604848a24a7eca71495c507a2ee731aa314fb3a3d161c3ae961e47c12e2"
+          },
+          {
+            "src": "/media/scenes/hero/desktop-1280.webp",
+            "width": 1280,
+            "height": 620,
+            "bytes": 43416,
+            "sha256": "039efa8ee93523a4fc4828a7b6d0c9a29b174d74a09739a517dc01eee14411a7"
+          },
+          {
+            "src": "/media/scenes/hero/desktop-1920.webp",
+            "width": 1920,
+            "height": 930,
+            "bytes": 80628,
+            "sha256": "a544cd834e3fc873d5ca8fdec4c49a3ce2622e46ebc4f6696f1b3676a094e19e"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/hero/desktop-960.avif",
+            "width": 960,
+            "height": 466,
+            "bytes": 12943,
+            "sha256": "f3fc078b4ba5a83f5dd5d16108d143b1d32493404228fdab82a6bde1fc27cc3a"
+          },
+          {
+            "src": "/media/scenes/hero/desktop-1280.avif",
+            "width": 1280,
+            "height": 620,
+            "bytes": 19860,
+            "sha256": "fc728b3d238e8c9af9ed1ac04321559fade1b8dcfdf02afa93764a4c90176e6a"
+          },
+          {
+            "src": "/media/scenes/hero/desktop-1920.avif",
+            "width": 1920,
+            "height": 930,
+            "bytes": 36656,
+            "sha256": "7e7d8f9606c85029f39e5910cc0b484e14fd209878531fd49c03f5f2c7fd18a2"
+          }
+        ]
+      }
+    },
+    "mobile": {
+      "src": "/media/scenes/hero/mobile-768.webp",
+      "width": 768,
+      "height": 960,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/hero/mobile-480.webp 480w, /media/scenes/hero/mobile-640.webp 640w, /media/scenes/hero/mobile-768.webp 768w",
+      "avifSrcset": "/media/scenes/hero/mobile-480.avif 480w, /media/scenes/hero/mobile-640.avif 640w, /media/scenes/hero/mobile-768.avif 768w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/hero/mobile-480.webp",
+            "width": 480,
+            "height": 600,
+            "bytes": 27292,
+            "sha256": "379d345ab5a6a64a75402ef7099ca03c7eca65afeaa0e2a15943e78906246ab7"
+          },
+          {
+            "src": "/media/scenes/hero/mobile-640.webp",
+            "width": 640,
+            "height": 800,
+            "bytes": 42986,
+            "sha256": "9d74920b13e9e8e88abba28a55a3d5c37aecdefd227220afe951bc230d09b993"
+          },
+          {
+            "src": "/media/scenes/hero/mobile-768.webp",
+            "width": 768,
+            "height": 960,
+            "bytes": 58118,
+            "sha256": "200a3ea52d9a3a936fc55efbca9d4501ab6401d57e287537810a4be0c5556044"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/hero/mobile-480.avif",
+            "width": 480,
+            "height": 600,
+            "bytes": 11831,
+            "sha256": "2feed59dbb2592020d9a3a21c17c9dd5a5738ca82190d781cc955e0af9316340"
+          },
+          {
+            "src": "/media/scenes/hero/mobile-640.avif",
+            "width": 640,
+            "height": 800,
+            "bytes": 18072,
+            "sha256": "173fd23f1282256fe55d3ae2da937d24f4c406ee0b34ff21c8d6e34c0c4fc4b5"
+          },
+          {
+            "src": "/media/scenes/hero/mobile-768.avif",
+            "width": 768,
+            "height": 960,
+            "bytes": 23803,
+            "sha256": "12f4cbf8ab40858f5d25978a6a0eb07deb5dd66773a130abae6f4798cace97d5"
+          }
+        ]
+      }
+    },
+    "rtl": {
+      "src": "/media/scenes/hero/rtl-1920.webp",
+      "width": 1920,
+      "height": 930,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/hero/rtl-960.webp 960w, /media/scenes/hero/rtl-1280.webp 1280w, /media/scenes/hero/rtl-1920.webp 1920w",
+      "avifSrcset": "/media/scenes/hero/rtl-960.avif 960w, /media/scenes/hero/rtl-1280.avif 1280w, /media/scenes/hero/rtl-1920.avif 1920w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/hero/rtl-960.webp",
+            "width": 960,
+            "height": 466,
+            "bytes": 27768,
+            "sha256": "14642be0e467309924eb9ab0db23f489eef4ec7d2700eefb64351d237cdfe043"
+          },
+          {
+            "src": "/media/scenes/hero/rtl-1280.webp",
+            "width": 1280,
+            "height": 620,
+            "bytes": 42590,
+            "sha256": "3ebbaa0da5870be772f11d11a4ed549b7d5ee4667426ffb47b0a8c6bb477d667"
+          },
+          {
+            "src": "/media/scenes/hero/rtl-1920.webp",
+            "width": 1920,
+            "height": 930,
+            "bytes": 77694,
+            "sha256": "cbe240902696535493820e148272350c736f7cef87bc107f1b19fcf0dbfcbcdf"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/hero/rtl-960.avif",
+            "width": 960,
+            "height": 466,
+            "bytes": 12800,
+            "sha256": "1c9e752b4f630fa0e8ca16bf1a6f520873aa5bedeed4f491e9dbac9beff060b5"
+          },
+          {
+            "src": "/media/scenes/hero/rtl-1280.avif",
+            "width": 1280,
+            "height": 620,
+            "bytes": 19002,
+            "sha256": "81429a1988a93e8cc4f4a0df19aa47e63b026e2ace9a70dbf7186642383e9384"
+          },
+          {
+            "src": "/media/scenes/hero/rtl-1920.avif",
+            "width": 1920,
+            "height": 930,
+            "bytes": 33682,
+            "sha256": "46cffddb3002ca7b2573be2db11c90f054e7c9a48fa8a378e8ef871c1dc865d3"
+          }
+        ]
+      }
+    }
+  }
+}
