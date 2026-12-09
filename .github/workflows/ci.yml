@@ -24,7 +24,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: npm test
-      - run: node scripts/validate-media.mjs
+      - run: node scripts/validate-media.mjs --complete
       - run: npm run build
       - run: npm run validate:build
       - run: npx playwright install --with-deps chromium firefox webkit
