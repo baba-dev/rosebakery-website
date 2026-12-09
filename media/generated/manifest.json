@@ -739,5 +739,143 @@
         ]
       }
     }
+  },
+  "finale": {
+    "id": "finale",
+    "status": "generated",
+    "decorative": true,
+    "alt": "",
+    "provenance": {
+      "desktop": {
+        "taskId": "e9258586-24ee-4a55-9b59-2516bfc73865",
+        "sha256": "0f970cf8e796e5b83baba53daaade16df36fd877b33397ae734bb853f1511c5a",
+        "width": 3168,
+        "height": 1344
+      },
+      "mobile": {
+        "taskId": "1bb4b4ab-de98-4aa0-b060-eca6cf9fb209",
+        "sha256": "7aa270abc1550546a702a69bb42cefac6b5d2877600b2d5f286d3cd62e2a1209",
+        "width": 1792,
+        "height": 2400
+      }
+    },
+    "desktop": {
+      "src": "/media/scenes/finale/desktop-1920.webp",
+      "width": 1920,
+      "height": 600,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/finale/desktop-960.webp 960w, /media/scenes/finale/desktop-1280.webp 1280w, /media/scenes/finale/desktop-1920.webp 1920w",
+      "avifSrcset": "/media/scenes/finale/desktop-960.avif 960w, /media/scenes/finale/desktop-1280.avif 1280w, /media/scenes/finale/desktop-1920.avif 1920w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/finale/desktop-960.webp",
+            "width": 960,
+            "height": 300,
+            "bytes": 61168,
+            "sha256": "9f528efd6c09279b7ef76ee50a181e60a1d67a982ef4c3970c904ed88c1b0fc8"
+          },
+          {
+            "src": "/media/scenes/finale/desktop-1280.webp",
+            "width": 1280,
+            "height": 400,
+            "bytes": 94750,
+            "sha256": "1a81f66d89321dcd6c9cd32a357f647326b50c2f27ccc412b99c4fb53456732c"
+          },
+          {
+            "src": "/media/scenes/finale/desktop-1920.webp",
+            "width": 1920,
+            "height": 600,
+            "bytes": 174138,
+            "sha256": "9bc9e7ab5b18a7eac8921e6aa899695908583bb669d71971e0d705f2755b5d12"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/finale/desktop-960.avif",
+            "width": 960,
+            "height": 300,
+            "bytes": 32550,
+            "sha256": "e4ca4e6cd6c1c78a03eaeab3384f08b6083f37e5bf3e5efb42e8ab9f0004c6cd"
+          },
+          {
+            "src": "/media/scenes/finale/desktop-1280.avif",
+            "width": 1280,
+            "height": 400,
+            "bytes": 48324,
+            "sha256": "1a5bec4dddde724229bc4e034b6554825dee8f2c03b95a6871ef82231409a6fa"
+          },
+          {
+            "src": "/media/scenes/finale/desktop-1920.avif",
+            "width": 1920,
+            "height": 600,
+            "bytes": 85329,
+            "sha256": "cbbb2b78e1fb24760ba810cea1497ef099383046ae654cb2b6cc2b766e7a6749"
+          }
+        ]
+      }
+    },
+    "mobile": {
+      "src": "/media/scenes/finale/mobile-768.webp",
+      "width": 768,
+      "height": 960,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/finale/mobile-480.webp 480w, /media/scenes/finale/mobile-640.webp 640w, /media/scenes/finale/mobile-768.webp 768w",
+      "avifSrcset": "/media/scenes/finale/mobile-480.avif 480w, /media/scenes/finale/mobile-640.avif 640w, /media/scenes/finale/mobile-768.avif 768w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/finale/mobile-480.webp",
+            "width": 480,
+            "height": 600,
+            "bytes": 58024,
+            "sha256": "f58a091caec9725141793bbbdfac178726ee28a9c59dece24bdd4e9f5f34bc90"
+          },
+          {
+            "src": "/media/scenes/finale/mobile-640.webp",
+            "width": 640,
+            "height": 800,
+            "bytes": 88298,
+            "sha256": "e11edd174adf72fc63a075f4e2ce9877f82d7de65800f1b10a1514c64a8ed0ba"
+          },
+          {
+            "src": "/media/scenes/finale/mobile-768.webp",
+            "width": 768,
+            "height": 960,
+            "bytes": 112616,
+            "sha256": "306cb01108ba63870d9802529b55fadb43fa6356a3df375f2754c92cac466c93"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/finale/mobile-480.avif",
+            "width": 480,
+            "height": 600,
+            "bytes": 29693,
+            "sha256": "a85dd4ecd61594c2c5ec65538a0b38459b5ed2e6ddf96ff0ea0967a6c494d960"
+          },
+          {
+            "src": "/media/scenes/finale/mobile-640.avif",
+            "width": 640,
+            "height": 800,
+            "bytes": 42916,
+            "sha256": "1069780afa5d123bd344b0141d2f9079878cb5800b0f5b35853f8d2631f7644e"
+          },
+          {
+            "src": "/media/scenes/finale/mobile-768.avif",
+            "width": 768,
+            "height": 960,
+            "bytes": 54502,
+            "sha256": "fdb5f46591ad1626ea772af5b8259970d31646a8f61410a2331ece1272c81d98"
+          }
+        ]
+      }
+    }
   }
 }
