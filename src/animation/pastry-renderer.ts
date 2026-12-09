@@ -1,10 +1,10 @@
 import {coverScale,renderSize} from './hero-assets';
 import type {pastryAssets} from './pastry-assets';
 type Assets=ReturnType<typeof pastryAssets>;
-const vertex=`attribute vec2 a_position;varying vec2 v_uv;void main(){gl_Position=vec4(a_position,0.,1.);v_uv=vec2(a_position.x*.5+.5,.5-a_position.y*.5);}`;
+const vertex=`attribute vec2 a_position;varying mediump vec2 v_uv;void main(){gl_Position=vec4(a_position,0.,1.);v_uv=vec2(a_position.x*.5+.5,.5-a_position.y*.5);}`;
 const fragment=`
 precision mediump float;
-varying vec2 v_uv;
+varying mediump vec2 v_uv;
 uniform sampler2D u_photo;
 uniform sampler2D u_depth;
 uniform sampler2D u_plate;
@@ -13,21 +13,28 @@ uniform sampler2D u_blossoms;
 uniform vec2 u_cover;
 uniform float u_phase;
 uniform float u_scroll;
+uniform float u_motion;
 const float TAU=6.28318530718;
 void main(){
  vec2 uv=(v_uv-.5)*u_cover+.5;
  float t=u_phase*TAU;
  float depth=texture2D(u_depth,clamp(uv,.002,.998)).r;
- vec2 shift=vec2(sin(t)*.0017,cos(t)*.0014+u_scroll*.002)*(.45+depth*.55);
- vec2 q=clamp((uv-.5)/1.012+.5+shift,.002,.998);
- // Restore the original photo except where a tiny shifted subject reveals background.
+ vec2 shift=vec2(sin(t)*.0014,cos(t)*.0011+u_scroll*.0013)*(.45+depth*.55)*u_motion;
+ vec2 q=clamp((uv-.5)/(1.+.008*u_motion)+.5+shift,.002,.998);
+ // Differential compositing: use the original photo as the baseline.
+ // Subtract the unshifted synthetic reconstruction before applying the moved one.
+ // This cancels stationary segmentation halos and preserves original pastry detail.
+ vec3 photo=texture2D(u_photo,q).rgb;
+ vec3 plate=texture2D(u_plate,q).rgb;
  vec4 oldD=texture2D(u_danish,q),oldB=texture2D(u_blossoms,q);
- vec4 danish=texture2D(u_danish,clamp(q-vec2(sin(t)*.0009,0.),.002,.998));
- vec4 blossom=texture2D(u_blossoms,clamp(q-vec2(sin(t+.8)*.002,cos(t)*.001),.002,.998));
- float removed=1.-(1.-oldD.a)*(1.-oldB.a);
- vec3 color=mix(texture2D(u_photo,q).rgb,texture2D(u_plate,q).rgb,removed);
- color=mix(color,blossom.rgb,blossom.a);
- color=mix(color,danish.rgb,danish.a);
+ float branchFlex=smoothstep(.015,.30,q.x)*smoothstep(.02,.45,q.y);
+ vec4 danish=texture2D(u_danish,clamp(q-vec2(sin(t)*.00065*u_motion,0.),.002,.998));
+ vec4 blossom=texture2D(u_blossoms,clamp(q-vec2(sin(t+.8)*.0019,cos(t)*.0013)*branchFlex*u_motion,.002,.998));
+ vec3 baseline=mix(mix(plate,oldB.rgb,oldB.a),oldD.rgb,oldD.a);
+ vec3 shifted=mix(mix(plate,blossom.rgb,blossom.a),danish.rgb,danish.a);
+ // Limit chroma/luminance excursions at imperfect mask boundaries.
+ vec3 delta=clamp(shifted-baseline,vec3(-.10),vec3(.10));
+ vec3 color=clamp(photo+delta*.82,0.,1.);
  gl_FragColor=vec4(color,1.);
 }
 `;
@@ -66,10 +73,10 @@ export function sugarFrame(phase:number,target:Float32Array,count=PARTICLES){
  for(let i=0;i<count;i++){
   const s=seeds[i];const q=((phase+s.start)%1+1)%1;
   const envelope=Math.sin(Math.PI*q)**2;
-  const x=.32+.52*s.x+(q-.5)*(.025+.045*s.wind)+.009*Math.sin(q*Math.PI*2+i);
-  const y=.13+.46*s.y+(q-.5)*(s.group===0?.32:s.group===1?.56:.24);
+  const spread=.13+.13*q;const x=.60+(s.x-.5)*spread+(q-.5)*(.012+.025*s.wind)+.006*Math.sin(q*Math.PI*2+i);
+  const y=.04+.18*s.y+(s.group===0?.42:s.group===1?.66:.32)*q*q;
   const size=s.group===0?.002+.003*s.size:s.group===1?.004+.005*s.size:.009+.006*s.size;
-  const opacity=s.group===2?.10+.08*s.alpha:.23+.34*s.alpha;
+  const opacity=s.group===2?.08+.07*s.alpha:.20+.28*s.alpha;
   target.set([x,y,size,opacity*envelope],i*4);
  }
  return target;
@@ -77,7 +84,7 @@ export function sugarFrame(phase:number,target:Float32Array,count=PARTICLES){
 function loadImage(url:string,signal:AbortSignal):Promise<HTMLImageElement>{
  return new Promise((resolve,reject)=>{const img=new Image();const cleanup=()=>{signal.removeEventListener('abort',abort);img.onload=null;img.onerror=null};const abort=()=>{cleanup();img.src='';reject(new DOMException('Aborted','AbortError'))};if(signal.aborted){abort();return}signal.addEventListener('abort',abort,{once:true});img.onload=()=>{cleanup();resolve(img)};img.onerror=()=>{cleanup();reject(Error('Pastry texture unavailable'))};img.src=url});
 }
-export interface PastryRenderer {canvas:HTMLCanvasElement;draw:(phase:number,scroll:number)=>void;resize:()=>void;dispose:()=>void}
+export interface PastryRenderer {canvas:HTMLCanvasElement;draw:(phase:number,scroll:number,amount?:number)=>void;resize:()=>void;dispose:()=>void}
 export async function createPastryRenderer(stage:HTMLElement,asset:Assets,signal:AbortSignal,onLoss:()=>void):Promise<PastryRenderer>{
  if(!asset.composite)throw Error('Pastry composite unavailable');
  const canvas=document.createElement('canvas');canvas.className='pastry-motion-surface';canvas.setAttribute('aria-hidden','true');
@@ -98,7 +105,7 @@ export async function createPastryRenderer(stage:HTMLElement,asset:Assets,signal
    const texture=gl.createTexture();if(!texture)throw Error('Texture allocation');textures.push(texture);gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);if(i!==2)gl.uniform1i(uniform(['u_photo','u_depth','u_sugar','u_plate','u_danish','u_blossoms'][i]),i);
   }
   if(gl.getError()!==gl.NO_ERROR)throw Error('Pastry texture upload');
-  const cover=uniform('u_cover'),phase=uniform('u_phase'),scroll=uniform('u_scroll');
+  const cover=uniform('u_cover'),phase=uniform('u_phase'),scroll=uniform('u_scroll'),motion=uniform('u_motion');
   dustProgram=gl.createProgram();if(!dustProgram)throw Error('Dust program allocation');
   gl.attachShader(dustProgram,compile(gl.VERTEX_SHADER,dustVertex));gl.attachShader(dustProgram,compile(gl.FRAGMENT_SHADER,dustFragment));gl.linkProgram(dustProgram);if(!gl.getProgramParameter(dustProgram,gl.LINK_STATUS))throw Error('Dust shader link');
   dustBuffer=gl.createBuffer();if(!dustBuffer)throw Error('Dust buffer allocation');
@@ -107,16 +114,16 @@ export async function createPastryRenderer(stage:HTMLElement,asset:Assets,signal
   gl.useProgram(dp);gl.uniform1i(du('u_sugar'),2);gl.uniform1i(du('u_depth'),1);
   const range=gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE) as Float32Array;
   gl.uniform1f(du('u_pointMax'),Math.min(48,range[1]));
-  const particles=new Float32Array(PARTICLES*4);
+  const particles=new Float32Array(PARTICLES*4);gl.bindBuffer(gl.ARRAY_BUFFER,dustBuffer);gl.bufferData(gl.ARRAY_BUFFER,particles.byteLength,gl.DYNAMIC_DRAW);
   let sx=1,sy=1;
   const resize=()=>{if(disposed)return;const w=stage.clientWidth,h=stage.clientHeight;const [pw,ph]=renderSize(w,h,window.devicePixelRatio||1);if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}gl.viewport(0,0,pw,ph);[sx,sy]=coverScale(w,h,photo.naturalWidth,photo.naturalHeight)};
-  const draw=(value:number,s:number)=>{if(disposed||gl.isContextLost())return;
+  const draw=(value:number,s:number,amount=1)=>{if(disposed||gl.isContextLost())return;
    gl.useProgram(p);gl.disable(gl.BLEND);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-   gl.uniform2f(cover,sx,sy);gl.uniform1f(phase,value);gl.uniform1f(scroll,s);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disableVertexAttribArray(loc);
+   gl.uniform2f(cover,sx,sy);gl.uniform1f(phase,value);gl.uniform1f(scroll,s);gl.uniform1f(motion,amount);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disableVertexAttribArray(loc);
    gl.useProgram(dp);gl.uniform2f(dustCover,sx,sy);gl.uniform1f(dustHeight,canvas.height);
-   gl.bindBuffer(gl.ARRAY_BUFFER,dustBuffer);gl.bufferData(gl.ARRAY_BUFFER,sugarFrame(value,particles),gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(particleLoc);gl.vertexAttribPointer(particleLoc,4,gl.FLOAT,false,0,0);
+   gl.bindBuffer(gl.ARRAY_BUFFER,dustBuffer);sugarFrame(value,particles);for(let i=3;i<particles.length;i+=4)particles[i]*=amount;gl.bufferSubData(gl.ARRAY_BUFFER,0,particles);gl.enableVertexAttribArray(particleLoc);gl.vertexAttribPointer(particleLoc,4,gl.FLOAT,false,0,0);
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.POINTS,0,PARTICLES);gl.disableVertexAttribArray(particleLoc);gl.disable(gl.BLEND);
   };
-  resize();draw(0,0);return {canvas,resize,draw,dispose};
+  resize();draw(0,0,0);return {canvas,resize,draw,dispose};
  }catch(error){dispose();throw error}
 }
