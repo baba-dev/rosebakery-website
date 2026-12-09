@@ -1,0 +1,11 @@
+.frame-arch{border-start-start-radius:50% 48%;border-start-end-radius:50% 48%;overflow:hidden}
+.frame-sweep{clip-path:ellipse(100% 100% at 100% 100%)}
+:dir(rtl) .frame-sweep{clip-path:ellipse(100% 100% at 0% 100%)}
+.frame-rise{clip-path:polygon(0 100%,0 82%,8% 64%,20% 53%,37% 45%,52% 32%,65% 16%,82% 5%,100% 0,100% 100%)}
+:dir(rtl) .frame-rise{clip-path:polygon(100% 100%,100% 82%,92% 64%,80% 53%,63% 45%,48% 32%,35% 16%,18% 5%,0 0,0 100%)}
+.botanical-wave{position:absolute;inset:0;inline-size:100%;block-size:100%;max-inline-size:none;color:var(--green)}
+:dir(rtl) .botanical-wave{transform:scaleX(-1)}
+.botanical-sprig{pointer-events:none;color:var(--gold);opacity:.19}
+.editorial-rule{display:block;inline-size:2rem;border-block-start:1px solid currentColor}
+.signature-flourish{inline-size:clamp(3.5rem,8vw,7rem);color:currentColor}
+.wheat-motif{inline-size:clamp(1.8rem,4vw,3.75rem);color:var(--gold)}
