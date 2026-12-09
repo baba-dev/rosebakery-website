@@ -601,5 +601,143 @@
         ]
       }
     }
+  },
+  "ingredients": {
+    "id": "ingredients",
+    "status": "generated",
+    "decorative": true,
+    "alt": "",
+    "provenance": {
+      "desktop": {
+        "taskId": "fc1768a2-0739-4a0a-a98a-9baa9012f832",
+        "sha256": "9e7d8827add4ab71095d4eefa7965163336d3b8acead7a745ed3b74b1e787046",
+        "width": 3168,
+        "height": 1344
+      },
+      "mobile": {
+        "taskId": "68ca0cea-b68e-468f-949c-86e0096b915a",
+        "sha256": "da0e6b7279aab9f2a86461a4e2ff951d7a067e72e203cefa3981a3df0b414a72",
+        "width": 2400,
+        "height": 1792
+      }
+    },
+    "desktop": {
+      "src": "/media/scenes/ingredients/desktop-1920.webp",
+      "width": 1920,
+      "height": 480,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/ingredients/desktop-960.webp 960w, /media/scenes/ingredients/desktop-1280.webp 1280w, /media/scenes/ingredients/desktop-1920.webp 1920w",
+      "avifSrcset": "/media/scenes/ingredients/desktop-960.avif 960w, /media/scenes/ingredients/desktop-1280.avif 1280w, /media/scenes/ingredients/desktop-1920.avif 1920w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/ingredients/desktop-960.webp",
+            "width": 960,
+            "height": 240,
+            "bytes": 32896,
+            "sha256": "1f429b82823d29a153ee2778156277752f01870b2f16b8c45f2c01d88cae4bb3"
+          },
+          {
+            "src": "/media/scenes/ingredients/desktop-1280.webp",
+            "width": 1280,
+            "height": 320,
+            "bytes": 51442,
+            "sha256": "1fed673635f1ddf4d9db947df0404cc86fb9702baaa97b5bb39067e77b295af0"
+          },
+          {
+            "src": "/media/scenes/ingredients/desktop-1920.webp",
+            "width": 1920,
+            "height": 480,
+            "bytes": 103354,
+            "sha256": "7adbace77c036e0d5da785fcf34fcb1013a84ca60f0f1fe16457fe48d464ccad"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/ingredients/desktop-960.avif",
+            "width": 960,
+            "height": 240,
+            "bytes": 15801,
+            "sha256": "4cd921519ec4b69bc14dae48ba8584683b889be8cc3fd1165dff462c6fc9bfb2"
+          },
+          {
+            "src": "/media/scenes/ingredients/desktop-1280.avif",
+            "width": 1280,
+            "height": 320,
+            "bytes": 24272,
+            "sha256": "ec0168e3a4c9acaf547e2601edb6503f0c5524acddd328687289d235b821ab8d"
+          },
+          {
+            "src": "/media/scenes/ingredients/desktop-1920.avif",
+            "width": 1920,
+            "height": 480,
+            "bytes": 44542,
+            "sha256": "9c86df36ef3e32ffea58a6cf61b5915b4c314e8a70ec50805c2fb730d900bfda"
+          }
+        ]
+      }
+    },
+    "mobile": {
+      "src": "/media/scenes/ingredients/mobile-960.webp",
+      "width": 960,
+      "height": 640,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/ingredients/mobile-480.webp 480w, /media/scenes/ingredients/mobile-640.webp 640w, /media/scenes/ingredients/mobile-960.webp 960w",
+      "avifSrcset": "/media/scenes/ingredients/mobile-480.avif 480w, /media/scenes/ingredients/mobile-640.avif 640w, /media/scenes/ingredients/mobile-960.avif 960w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/ingredients/mobile-480.webp",
+            "width": 480,
+            "height": 320,
+            "bytes": 14654,
+            "sha256": "47b3af4a6ecd0471a16ab12e4cf4c49a63a7ff7560651b36d187642de52ac34c"
+          },
+          {
+            "src": "/media/scenes/ingredients/mobile-640.webp",
+            "width": 640,
+            "height": 426,
+            "bytes": 22786,
+            "sha256": "b9cf58b7d5d9c957da3a126571e08a4df3d45fa2627a07e2eb379cdb16c29d4e"
+          },
+          {
+            "src": "/media/scenes/ingredients/mobile-960.webp",
+            "width": 960,
+            "height": 640,
+            "bytes": 40936,
+            "sha256": "0108cc1ca5ce17f3807eefafc64fad8ce9f24ab99e816684045274f47763e507"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/ingredients/mobile-480.avif",
+            "width": 480,
+            "height": 320,
+            "bytes": 6691,
+            "sha256": "0a58b65446b848dd41d2d29d26cdbaca364206e7c9a01ba944b00210b123b9ba"
+          },
+          {
+            "src": "/media/scenes/ingredients/mobile-640.avif",
+            "width": 640,
+            "height": 426,
+            "bytes": 10336,
+            "sha256": "ab31f759144e2f801192a028c7fe28424dcb5512d6140a4c214a50151731a6b0"
+          },
+          {
+            "src": "/media/scenes/ingredients/mobile-960.avif",
+            "width": 960,
+            "height": 640,
+            "bytes": 18642,
+            "sha256": "33a7dc90a931a03ac00a0e0099018e7cfbf3c817dc5f4c0269caebd1e82a72b6"
+          }
+        ]
+      }
+    }
   }
 }
