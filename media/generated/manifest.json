@@ -463,5 +463,143 @@
         ]
       }
     }
+  },
+  "bakery": {
+    "id": "bakery",
+    "status": "generated",
+    "decorative": true,
+    "alt": "",
+    "provenance": {
+      "desktop": {
+        "taskId": "926454da-a3d0-4346-b21f-d274db0ea497",
+        "sha256": "42eea4e0162559c85afca8d38cd3819df7ab8c3e250e998605d4ff0a0cdb45bd",
+        "width": 2752,
+        "height": 1536
+      },
+      "mobile": {
+        "taskId": "e2bd1732-176b-4195-ac1b-3380e5c05cd4",
+        "sha256": "6e73b19b8f3ca41a5d0efb4fa357c1ea0e589b2acc7e04178c27df47a1d92edd",
+        "width": 1792,
+        "height": 2400
+      }
+    },
+    "desktop": {
+      "src": "/media/scenes/bakery/desktop-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/bakery/desktop-960.webp 960w, /media/scenes/bakery/desktop-1280.webp 1280w, /media/scenes/bakery/desktop-1600.webp 1600w",
+      "avifSrcset": "/media/scenes/bakery/desktop-960.avif 960w, /media/scenes/bakery/desktop-1280.avif 1280w, /media/scenes/bakery/desktop-1600.avif 1600w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/bakery/desktop-960.webp",
+            "width": 960,
+            "height": 540,
+            "bytes": 59236,
+            "sha256": "bfad6f9a2a58fc889f38a8d4e0311180772dd0ba1c1b19a2d0c1beb0de294694"
+          },
+          {
+            "src": "/media/scenes/bakery/desktop-1280.webp",
+            "width": 1280,
+            "height": 720,
+            "bytes": 91744,
+            "sha256": "d6a434dbbff03034d1663a43f7dcb0305b546799fa1aa105eaa73670c62b3884"
+          },
+          {
+            "src": "/media/scenes/bakery/desktop-1600.webp",
+            "width": 1600,
+            "height": 900,
+            "bytes": 131558,
+            "sha256": "70e5c9850fe3b50de9e42fdd6a6e3c4443ff064ac9e97b5348d1b0e7d591fd66"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/bakery/desktop-960.avif",
+            "width": 960,
+            "height": 540,
+            "bytes": 29137,
+            "sha256": "e7e0f430e2679a41948a73b97b3317fb5655fd130346feb6be8594635b82cabc"
+          },
+          {
+            "src": "/media/scenes/bakery/desktop-1280.avif",
+            "width": 1280,
+            "height": 720,
+            "bytes": 43650,
+            "sha256": "2ba9bf5e1af2f6c3d1c0981ac9d60aad6fd81e452f41dd157aa81cb02225d208"
+          },
+          {
+            "src": "/media/scenes/bakery/desktop-1600.avif",
+            "width": 1600,
+            "height": 900,
+            "bytes": 60437,
+            "sha256": "c16f34069e81d05af23b8725ba54d13eb91f004ea1cb2eb2d23285caf48ad4ee"
+          }
+        ]
+      }
+    },
+    "mobile": {
+      "src": "/media/scenes/bakery/mobile-720.webp",
+      "width": 720,
+      "height": 960,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/bakery/mobile-480.webp 480w, /media/scenes/bakery/mobile-640.webp 640w, /media/scenes/bakery/mobile-720.webp 720w",
+      "avifSrcset": "/media/scenes/bakery/mobile-480.avif 480w, /media/scenes/bakery/mobile-640.avif 640w, /media/scenes/bakery/mobile-720.avif 720w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/bakery/mobile-480.webp",
+            "width": 480,
+            "height": 640,
+            "bytes": 33740,
+            "sha256": "f9480f40f7c600d70c86d5e470173a4fa74e5a923527ed255d58915dac0f9654"
+          },
+          {
+            "src": "/media/scenes/bakery/mobile-640.webp",
+            "width": 640,
+            "height": 854,
+            "bytes": 53458,
+            "sha256": "44186cc90a92ad96833d4a3d5707d83c4a5caa4c57d39b0417b9f58c1e19c486"
+          },
+          {
+            "src": "/media/scenes/bakery/mobile-720.webp",
+            "width": 720,
+            "height": 960,
+            "bytes": 64146,
+            "sha256": "2c7b75bbb4ede209103f2bd577ca603107bfd934420b7c1efa417de56ee05aab"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/bakery/mobile-480.avif",
+            "width": 480,
+            "height": 640,
+            "bytes": 15665,
+            "sha256": "241c2bf041847ed9dba6a1acfa615a37ad4d62ede927f29b24feedfe2cbd71d2"
+          },
+          {
+            "src": "/media/scenes/bakery/mobile-640.avif",
+            "width": 640,
+            "height": 854,
+            "bytes": 24405,
+            "sha256": "06ab85fb65ecd51fa007acf524fa00fb7f34fb33dccce470dd467436d1ff3de8"
+          },
+          {
+            "src": "/media/scenes/bakery/mobile-720.avif",
+            "width": 720,
+            "height": 960,
+            "bytes": 29266,
+            "sha256": "11f5c32ec4eb61a85e99bc67ba447e7147df27fbc7860bb024d147981fc34130"
+          }
+        ]
+      }
+    }
   }
 }
