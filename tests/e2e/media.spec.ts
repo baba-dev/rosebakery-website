@@ -1,19 +1,25 @@
 import {test,expect} from '@playwright/test';
-for(const locale of ['en','ar'])for(const width of [390,1440])test(`media integrity ${locale} ${width}`,async({page})=>{
- await page.setViewportSize({width,height:900});await page.goto(locale==='ar'?'/ar/':'/');
+for(const locale of ['en','ar'])for(const width of [390,768,1440])test(`media integrity ${locale} ${width}`,async({page},info)=>{
+ await page.setViewportSize({width,height:900});
+ const requests:string[]=[];const failures:string[]=[];
+ page.on('request',r=>{if(r.resourceType()==='image')requests.push(r.url())});
+ page.on('response',r=>{if(r.status()>=400&&r.request().resourceType()==='image')failures.push(r.url())});
+ await page.goto(locale==='ar'?'/ar/':'/');
  const pictures=page.locator('main picture[data-media-scene]');await expect(pictures).toHaveCount(6);
  const hero=pictures.first().locator('img');await expect(hero).toHaveAttribute('loading','eager');
  await expect(hero).toHaveAttribute('fetchpriority','high');
- for(const picture of await pictures.all()){
-  await picture.scrollIntoViewIfNeeded();
+ for(const [index,picture] of (await pictures.all()).entries()){
+  await expect(picture).toHaveAttribute('data-media-status','generated');
   const image=picture.locator('img');
+  if(index>0)await expect(image).toHaveAttribute('loading','lazy');
+  await picture.scrollIntoViewIfNeeded();
   await expect.poll(()=>image.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
-  const status=await picture.getAttribute('data-media-status');
   const url=await image.evaluate((img:HTMLImageElement)=>img.currentSrc);
   expect(new URL(url).origin).toBe(new URL(page.url()).origin);
-  if(status==='generated'){
-   expect(url).toMatch(/\.(avif|webp)$/);
-   expect(url).toContain(width<768?'/mobile-':locale==='ar'&&(await picture.getAttribute('data-media-scene'))==='hero'?'/rtl-':'/desktop-');
-  }
+  expect(url).toMatch(/\.(avif|webp)$/);
+  expect(url).toContain(width<768?'/mobile-':locale==='ar'&&(await picture.getAttribute('data-media-scene'))==='hero'?'/rtl-':'/desktop-');
  }
+ expect(failures).toEqual([]);
+ expect(requests.filter(url=>/\/media\/(placeholders|layers)\//.test(url))).toEqual([]);
+ if(info.project.name==='chromium'){await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:info.outputPath(`media-${locale}-${width}.png`),fullPage:true,animations:'disabled'});}
 });

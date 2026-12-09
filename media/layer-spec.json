@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "awaiting-layer-artwork",
+  "status": "partial-source-aligned-alpha-delivered",
   "layers": {
     "hero": [
       "silk-background",
@@ -53,5 +53,12 @@
     "No runtime remote URL",
     "No shader dependency for static fallback",
     "Source/derived provenance required"
-  ]
+  ],
+  "delivered": [
+    "croissant",
+    "croissant-rtl",
+    "danish",
+    "blossoms"
+  ],
+  "manifest": "media/generated/layers.json"
 }
