@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "scenes": [
+    {
+      "id": "hero",
+      "desktop": {
+        "width": 1920,
+        "height": 930,
+        "budget": 350000,
+        "focal": [
+          74,
+          66
+        ]
+      },
+      "mobile": {
+        "width": 768,
+        "height": 960,
+        "budget": 180000,
+        "focal": [
+          50,
+          72
+        ]
+      },
+      "rtl": {
+        "width": 1920,
+        "height": 930,
+        "budget": 350000,
+        "focal": [
+          26,
+          66
+        ]
+      },
+      "duration": 10
+    },
+    {
+      "id": "story",
+      "desktop": {
+        "width": 1200,
+        "height": 1200,
+        "budget": 260000,
+        "focal": [
+          50,
+          55
+        ]
+      },
+      "mobile": {
+        "width": 720,
+        "height": 720,
+        "budget": 150000,
+        "focal": [
+          50,
+          55
+        ]
+      },
+      "duration": 8
+    },
+    {
+      "id": "pastry",
+      "desktop": {
+        "width": 1920,
+        "height": 632,
+        "budget": 320000,
+        "focal": [
+          65,
+          60
+        ]
+      },
+      "mobile": {
+        "width": 960,
+        "height": 640,
+        "budget": 180000,
+        "focal": [
+          55,
+          60
+        ]
+      },
+      "duration": 8
+    },
+    {
+      "id": "bakery",
+      "desktop": {
+        "width": 1600,
+        "height": 900,
+        "budget": 300000,
+        "focal": [
+          60,
+          55
+        ]
+      },
+      "mobile": {
+        "width": 720,
+        "height": 960,
+        "budget": 180000,
+        "focal": [
+          55,
+          55
+        ]
+      },
+      "duration": 10
+    },
+    {
+      "id": "ingredients",
+      "desktop": {
+        "width": 1920,
+        "height": 480,
+        "budget": 260000,
+        "focal": [
+          30,
+          55
+        ]
+      },
+      "mobile": {
+        "width": 960,
+        "height": 640,
+        "budget": 180000,
+        "focal": [
+          30,
+          55
+        ]
+      },
+      "duration": 10
+    },
+    {
+      "id": "finale",
+      "desktop": {
+        "width": 1920,
+        "height": 600,
+        "budget": 300000,
+        "focal": [
+          50,
+          50
+        ]
+      },
+      "mobile": {
+        "width": 768,
+        "height": 960,
+        "budget": 180000,
+        "focal": [
+          50,
+          50
+        ]
+      },
+      "duration": 8
+    }
+  ]
+}
