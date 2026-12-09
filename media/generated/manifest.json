@@ -201,5 +201,129 @@
         ]
       }
     }
+  },
+  "story": {
+    "id": "story",
+    "status": "generated",
+    "decorative": true,
+    "alt": "",
+    "provenance": {
+      "desktop": {
+        "taskId": "b4839319-c1ee-46f3-98fa-d39209219ec1",
+        "sha256": "3bcaed3f32033bba921e671d22c02fe5f2f1262a490ce8fdb3f4f60d73830966",
+        "width": 2048,
+        "height": 2048
+      },
+      "mobile": {
+        "taskId": "95d8af13-6fed-4387-8a25-c5f75513e016",
+        "sha256": "e864b846d10e466c1068f3be8b9f1ac00f522e42b6a4406bd5130be1e5efea5a",
+        "width": 2048,
+        "height": 2048
+      }
+    },
+    "desktop": {
+      "src": "/media/scenes/story/desktop-1200.webp",
+      "width": 1200,
+      "height": 1200,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/story/desktop-960.webp 960w, /media/scenes/story/desktop-1200.webp 1200w",
+      "avifSrcset": "/media/scenes/story/desktop-960.avif 960w, /media/scenes/story/desktop-1200.avif 1200w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/story/desktop-960.webp",
+            "width": 960,
+            "height": 960,
+            "bytes": 150178,
+            "sha256": "5785304a1add28ce30b05bd12468cefbda1d058f69b04a3869bba781cf4138d3"
+          },
+          {
+            "src": "/media/scenes/story/desktop-1200.webp",
+            "width": 1200,
+            "height": 1200,
+            "bytes": 225110,
+            "sha256": "467937959078d846cc6b1f1d988fced7308865e3465ca9cfd58bffa6755b742f"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/story/desktop-960.avif",
+            "width": 960,
+            "height": 960,
+            "bytes": 83282,
+            "sha256": "7a0f1fca7cf65e8c8f5c48919191de7b24ad6db66e0cbc63fb5183cfeb03bb8c"
+          },
+          {
+            "src": "/media/scenes/story/desktop-1200.avif",
+            "width": 1200,
+            "height": 1200,
+            "bytes": 125272,
+            "sha256": "242a64b565558c335cf570560b7420ca238554f9d17b3d0c9be4dbd3b26e648e"
+          }
+        ]
+      }
+    },
+    "mobile": {
+      "src": "/media/scenes/story/mobile-720.webp",
+      "width": 720,
+      "height": 720,
+      "focalPoint": [
+        50,
+        50
+      ],
+      "srcset": "/media/scenes/story/mobile-480.webp 480w, /media/scenes/story/mobile-640.webp 640w, /media/scenes/story/mobile-720.webp 720w",
+      "avifSrcset": "/media/scenes/story/mobile-480.avif 480w, /media/scenes/story/mobile-640.avif 640w, /media/scenes/story/mobile-720.avif 720w",
+      "variants": {
+        "webp": [
+          {
+            "src": "/media/scenes/story/mobile-480.webp",
+            "width": 480,
+            "height": 480,
+            "bytes": 26750,
+            "sha256": "029687b50615db712c7b6d85e6b3e31b05008d6f8d48bbba9a0c4ddefdde1df8"
+          },
+          {
+            "src": "/media/scenes/story/mobile-640.webp",
+            "width": 640,
+            "height": 640,
+            "bytes": 43574,
+            "sha256": "fe58637505a25ef174ecdda8103166e77df124c6bcc4032667b6bbf6ff080fd3"
+          },
+          {
+            "src": "/media/scenes/story/mobile-720.webp",
+            "width": 720,
+            "height": 720,
+            "bytes": 53862,
+            "sha256": "7a8d2425cd3e6d87b3ebd8c4d9f209e1731da207fdc73722bce9502a02a02630"
+          }
+        ],
+        "avif": [
+          {
+            "src": "/media/scenes/story/mobile-480.avif",
+            "width": 480,
+            "height": 480,
+            "bytes": 13546,
+            "sha256": "d6a07ff3abf5b939f689f87aa351f60947346bd2dd913945be1122439f843142"
+          },
+          {
+            "src": "/media/scenes/story/mobile-640.avif",
+            "width": 640,
+            "height": 640,
+            "bytes": 22019,
+            "sha256": "cbe3105bb461107cf002744f4d23a7a75dc052da8d3795e407968d4895e06ff0"
+          },
+          {
+            "src": "/media/scenes/story/mobile-720.avif",
+            "width": 720,
+            "height": 720,
+            "bytes": 26749,
+            "sha256": "bf035cd456878856b917c0a8112e6e7a4ada0d650bb7dc765956593a57d0082b"
+          }
+        ]
+      }
+    }
   }
 }
