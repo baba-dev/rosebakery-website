@@ -37,3 +37,34 @@ for(const locale of ['en','ar'])test(`B05 actual GPU compositing and lifecycle $
  const lost=await canvas.evaluate((c:HTMLCanvasElement)=>{const ext=c.getContext('webgl')?.getExtension('WEBGL_lose_context');ext?.loseContext();return !!ext});if(lost){await expect(root).toHaveAttribute('data-pastry-engine','video',{timeout:25000});await expect(canvas).toHaveCount(0)}
  await page.emulateMedia({reducedMotion:'reduce'});await expect(root.locator('.pastry-motion-surface')).toHaveCount(0);await expect(toggle).toBeHidden();
 });
+
+test('B05 cancel pending video and restart with keyboard',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ const root=page.locator('#pastry-interlude'),toggle=root.locator('[data-pastry-toggle]');
+ let release!:()=>void;const gate=new Promise<void>(resolve=>{release=resolve});
+ let started!:()=>void;const request=new Promise<void>(resolve=>{started=resolve});
+ await page.route('**/media/motion/pastry/*',async route=>{started();await gate;await route.abort().catch(()=>{})});
+ try{await toggle.focus();await toggle.press('Enter');await request;await expect(toggle).toHaveAccessibleName('Cancel loading');await toggle.press('Enter');await expect(root).toHaveAttribute('data-pastry-motion','static');await expect(root.locator('.pastry-motion-surface')).toHaveCount(0)}finally{release();await page.unrouteAll({behavior:'wait'})}
+ await toggle.press('Enter');await expect(root).toHaveAttribute('data-pastry-motion','playing',{timeout:25000});await expect(root.locator('video')).toHaveCount(1);await toggle.press('Enter');await expect(root.locator('.pastry-motion-surface')).toHaveCount(0);await expect(toggle).toBeFocused();
+});
+test('B05 data saver and script-disabled path',async({browser})=>{
+ const c=await browser.newContext({javaScriptEnabled:false});try{const page=await c.newPage();await page.goto('/');await expect(page.locator('[data-pastry-toggle]')).toBeHidden();await expect(page.locator('#pastry-interlude picture img')).toBeVisible()}finally{await c.close()}
+ const d=await browser.newContext();try{await d.addInitScript(()=>{Object.defineProperty(navigator,'connection',{configurable:true,value:{saveData:true,addEventListener(){},removeEventListener(){}}})});const page=await d.newPage();const requests:string[]=[];page.on('request',r=>requests.push(r.url()));await page.goto('/ar/');await expect(page.locator('[data-pastry-toggle]')).toBeHidden();expect(requests.filter(r=>optional.test(r))).toEqual([])}finally{await d.close()}
+});
+test('B05 resize switches responsive motion engine',async({page},info)=>{
+ test.skip(info.project.name!=='chromium','Reference GPU breakpoint coverage');await page.setViewportSize({width:900,height:900});await page.goto('/');
+ const root=page.locator('#pastry-interlude'),toggle=root.locator('[data-pastry-toggle]');
+ const gpu=await page.evaluate(()=>{const c=document.createElement('canvas');const gl=c.getContext('webgl');const ok=!!gl;gl?.getExtension('WEBGL_lose_context')?.loseContext();return ok});test.skip(!gpu,'No GPU context');
+ await toggle.click();await expect(root).toHaveAttribute('data-pastry-engine','video',{timeout:25000});
+ await page.setViewportSize({width:1440,height:900});await toggle.scrollIntoViewIfNeeded();await expect(root).toHaveAttribute('data-pastry-engine','webgl',{timeout:25000});await expect(root.locator('video')).toHaveCount(0);await expect.poll(async()=>Number(await root.getAttribute('data-pastry-frames'))).toBeGreaterThan(3);
+ await page.setViewportSize({width:390,height:844});await toggle.scrollIntoViewIfNeeded();await expect(root).toHaveAttribute('data-pastry-engine','video',{timeout:25000});await expect(root.locator('canvas')).toHaveCount(0);expect(await root.locator('video').evaluate((v:HTMLVideoElement)=>v.currentSrc)).toMatch(/\/pastry\/mobile\.(webm|mp4)$/);await toggle.click();
+});
+test('B05 stalled texture falls back within bounded initialization',async({page},info)=>{
+ test.skip(info.project.name!=='chromium','Reference texture timeout coverage');await page.setViewportSize({width:1440,height:900});await page.goto('/');
+ const root=page.locator('#pastry-interlude'),toggle=root.locator('[data-pastry-toggle]');
+ const gpu=await page.evaluate(()=>{const c=document.createElement('canvas');const gl=c.getContext('webgl');const ok=!!gl;gl?.getExtension('WEBGL_lose_context')?.loseContext();return ok});test.skip(!gpu,'No GPU context');
+ let release!:()=>void;const gate=new Promise<void>(resolve=>{release=resolve});
+ await page.route('**/media/plates/pastry/desktop.png',async route=>{await gate;await route.abort().catch(()=>{})});
+ try{await toggle.click();await expect(root).toHaveAttribute('data-pastry-engine','video',{timeout:20000});await expect(root).toHaveAttribute('data-pastry-motion','playing');await expect(root.locator('canvas')).toHaveCount(0)}finally{release();await page.unrouteAll({behavior:'wait'})}
+ await toggle.click();await expect(root.locator('.pastry-motion-surface')).toHaveCount(0);
+});
