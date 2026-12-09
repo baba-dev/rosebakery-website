@@ -1,1 +1,366 @@
-{}
+{
+  "hero-desktop": {
+    "kind": "procedural-photo-motion",
+    "scene": "hero",
+    "variant": "desktop",
+    "source": "/media/scenes/hero/desktop-1920.webp",
+    "sourceSha256": "a544cd834e3fc873d5ca8fdec4c49a3ce2622e46ebc4f6696f1b3676a094e19e",
+    "depthSha256": "e22bf2940f0fc2bdb7dff26c499b76499cc0bedf5ac7b644cd109d2821623ba8",
+    "width": 960,
+    "height": 466,
+    "fps": 24,
+    "duration": 10,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/hero/desktop.mp4",
+        "bytes": 337110,
+        "sha256": "34484e75121c9f2b92bd9e280de28abf2a96f740a1c35957b9f1668fc0236d31",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/hero/desktop.webm",
+        "bytes": 141438,
+        "sha256": "6465e61291532ec8d18d467ea816b2b60174dde9ebfd3cab770caa41e11e3fbe",
+        "codec": "vp9"
+      }
+    }
+  },
+  "hero-mobile": {
+    "kind": "procedural-photo-motion",
+    "scene": "hero",
+    "variant": "mobile",
+    "source": "/media/scenes/hero/mobile-768.webp",
+    "sourceSha256": "200a3ea52d9a3a936fc55efbca9d4501ab6401d57e287537810a4be0c5556044",
+    "depthSha256": "e20fa2611cf799847cd13fb4434c15f1e5d48a8d7bca99dce1523eb59ce9d5a9",
+    "width": 640,
+    "height": 800,
+    "fps": 24,
+    "duration": 10,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/hero/mobile.mp4",
+        "bytes": 426631,
+        "sha256": "64a2da501e0ff86d495c6422facf83835dbb01fb80fc31bef67151a14bbb0525",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/hero/mobile.webm",
+        "bytes": 158011,
+        "sha256": "52e06d3a873cf3e978a97d4446c82c647b8195bc0c03aa1d3957d7f3c2ad092f",
+        "codec": "vp9"
+      }
+    }
+  },
+  "hero-rtl": {
+    "kind": "procedural-photo-motion",
+    "scene": "hero",
+    "variant": "rtl",
+    "source": "/media/scenes/hero/rtl-1920.webp",
+    "sourceSha256": "cbe240902696535493820e148272350c736f7cef87bc107f1b19fcf0dbfcbcdf",
+    "depthSha256": "f6ef95c4f20748a335d56ba41c1c5dc92cf2669b253d770e93e73f92616d3118",
+    "width": 960,
+    "height": 466,
+    "fps": 24,
+    "duration": 10,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/hero/rtl.mp4",
+        "bytes": 340141,
+        "sha256": "f4d9d9d95421a74b7cac3e3036ab81abda69b42d6ad18891284a9f00efb47205",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/hero/rtl.webm",
+        "bytes": 168178,
+        "sha256": "fdfbebcf67ca6abecad8ad6675b1a1f284e418b4cc9d88c8d443f83ef1bb8718",
+        "codec": "vp9"
+      }
+    }
+  },
+  "story-desktop": {
+    "kind": "procedural-photo-motion",
+    "scene": "story",
+    "variant": "desktop",
+    "source": "/media/scenes/story/desktop-1200.webp",
+    "sourceSha256": "467937959078d846cc6b1f1d988fced7308865e3465ca9cfd58bffa6755b742f",
+    "depthSha256": "23954a1601e7076a28364dadcc2dfe9cf803b8b8d29836e18ec8bf830440dafe",
+    "width": 960,
+    "height": 960,
+    "fps": 24,
+    "duration": 8,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/story/desktop.mp4",
+        "bytes": 1365660,
+        "sha256": "836fa6ff203163d688ca262622ae61a1c5cc390d0565723b00c7363abc1afdb7",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/story/desktop.webm",
+        "bytes": 554448,
+        "sha256": "1f89fbc3fffecd5eebaa85235db97f422ffafa573733612f7cb168d12bb620ef",
+        "codec": "vp9"
+      }
+    }
+  },
+  "story-mobile": {
+    "kind": "procedural-photo-motion",
+    "scene": "story",
+    "variant": "mobile",
+    "source": "/media/scenes/story/mobile-720.webp",
+    "sourceSha256": "465c2d2e607b68d8c059a2e99ead9a44a3cbc5df917d591d9627ca6b8365e4f1",
+    "depthSha256": "f670c4f0b246e694b24b481bb9da7aa61a002f352e6a4c827f262a839d5678f0",
+    "width": 640,
+    "height": 640,
+    "fps": 24,
+    "duration": 8,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/story/mobile.mp4",
+        "bytes": 528167,
+        "sha256": "6e9219d1a463c7235571470bc815e49907d464a6d0db16c0df5ee99a4185daec",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/story/mobile.webm",
+        "bytes": 242957,
+        "sha256": "58dcd3d3b20fb6011e77da55ef92c72dc81b42ccd72246005200ba973e49f2a5",
+        "codec": "vp9"
+      }
+    }
+  },
+  "pastry-desktop": {
+    "kind": "procedural-photo-motion",
+    "scene": "pastry",
+    "variant": "desktop",
+    "source": "/media/scenes/pastry/desktop-1920.webp",
+    "sourceSha256": "8d93c2996c1c46e2e1e4590ffa4ab9c22fd4e6dd41e02c0e3245271c85429009",
+    "depthSha256": "fc4a19d467d59bd6ce32e874018837ef1daa8b287c79b576d000111d555418f5",
+    "width": 960,
+    "height": 316,
+    "fps": 24,
+    "duration": 8,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/pastry/desktop.mp4",
+        "bytes": 404633,
+        "sha256": "24697780277cd7a39e4affd0611c9798908ee7fe4862b55e6e444f85be2d7c59",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/pastry/desktop.webm",
+        "bytes": 180822,
+        "sha256": "ba254c3f73d180b3c7964915003c9e4be2b0d2e14468bedc18b94457f478ea72",
+        "codec": "vp9"
+      }
+    }
+  },
+  "pastry-mobile": {
+    "kind": "procedural-photo-motion",
+    "scene": "pastry",
+    "variant": "mobile",
+    "source": "/media/scenes/pastry/mobile-960.webp",
+    "sourceSha256": "919deb9b65d5fa70a45f657db995ce426ce3181856d8fdddfbf6a96692ea48db",
+    "depthSha256": "ac74fba3bacf3462a09ed9dc25fcaa2cee9a48f903016682e3e6f4eb2fe6e84f",
+    "width": 640,
+    "height": 426,
+    "fps": 24,
+    "duration": 8,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/pastry/mobile.mp4",
+        "bytes": 354430,
+        "sha256": "23e57c1970a647df5d0d617fd94b86d9374303a2562d4d18c2c1f06ce94f08ed",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/pastry/mobile.webm",
+        "bytes": 168587,
+        "sha256": "c7c61c432b8b4cc76ee7ec08640d070325213798c617c4e41e23a908d1a13c75",
+        "codec": "vp9"
+      }
+    }
+  },
+  "bakery-desktop": {
+    "kind": "procedural-photo-motion",
+    "scene": "bakery",
+    "variant": "desktop",
+    "source": "/media/scenes/bakery/desktop-1600.webp",
+    "sourceSha256": "70e5c9850fe3b50de9e42fdd6a6e3c4443ff064ac9e97b5348d1b0e7d591fd66",
+    "depthSha256": "a54dd5586a9e9899c3cb7dc9fc83bc28299727032b736f175af1b6a0754ad9e2",
+    "width": 960,
+    "height": 540,
+    "fps": 24,
+    "duration": 10,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/bakery/desktop.mp4",
+        "bytes": 756463,
+        "sha256": "f5296cd811ecfe9cb3e3641dee41509fd852aa95bea467abb6c2c5dbeda52481",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/bakery/desktop.webm",
+        "bytes": 326550,
+        "sha256": "3f08009f54e95f4445cd03c492ee66ce532e2f5b45a8adff493c9502943ed3e6",
+        "codec": "vp9"
+      }
+    }
+  },
+  "bakery-mobile": {
+    "kind": "procedural-photo-motion",
+    "scene": "bakery",
+    "variant": "mobile",
+    "source": "/media/scenes/bakery/mobile-720.webp",
+    "sourceSha256": "64f9ce4ac03356f57175ab3eb3f758c2436406a683766f049dd35f4f0edb4085",
+    "depthSha256": "a947994e8df43e5d349ae277816fbe192dccf3c5f658a064d29eb5553b0064ae",
+    "width": 640,
+    "height": 854,
+    "fps": 24,
+    "duration": 10,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/bakery/mobile.mp4",
+        "bytes": 656588,
+        "sha256": "09de769e4b576daa63cf48d1189b87695077d1d83a6ac1fc5dcd0799bbe42a40",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/bakery/mobile.webm",
+        "bytes": 253386,
+        "sha256": "0d364b5af3d855851e30cf9f4e268ca2c47b8d9bf0526855bd6e4f26184b9c46",
+        "codec": "vp9"
+      }
+    }
+  },
+  "ingredients-desktop": {
+    "kind": "procedural-photo-motion",
+    "scene": "ingredients",
+    "variant": "desktop",
+    "source": "/media/scenes/ingredients/desktop-1920.webp",
+    "sourceSha256": "7adbace77c036e0d5da785fcf34fcb1013a84ca60f0f1fe16457fe48d464ccad",
+    "depthSha256": "c2a0fe7f201ecab3de6ad4a483a0085738ec3e157904f756c301f34c08102e18",
+    "width": 960,
+    "height": 240,
+    "fps": 24,
+    "duration": 10,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/ingredients/desktop.mp4",
+        "bytes": 281440,
+        "sha256": "ebf2efdfa9eabe4b94b77c530923435d4a8113b899b38ad4a9463bb2f5230901",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/ingredients/desktop.webm",
+        "bytes": 263011,
+        "sha256": "deec118dbfff7b138ec8c0f9851609185cb57697db904c232ccfaf616a369d2e",
+        "codec": "vp9"
+      }
+    }
+  },
+  "ingredients-mobile": {
+    "kind": "procedural-photo-motion",
+    "scene": "ingredients",
+    "variant": "mobile",
+    "source": "/media/scenes/ingredients/mobile-960.webp",
+    "sourceSha256": "0108cc1ca5ce17f3807eefafc64fad8ce9f24ab99e816684045274f47763e507",
+    "depthSha256": "035a28f0d665fb2e27c07685fa821d2a139bb9ef150e3c5090bbacca6ab25c33",
+    "width": 640,
+    "height": 426,
+    "fps": 24,
+    "duration": 10,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/ingredients/mobile.mp4",
+        "bytes": 200398,
+        "sha256": "b688bf524835ef0e3f66f6d5ac623eaf4336b883b80e06dfffee9ae08270bfca",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/ingredients/mobile.webm",
+        "bytes": 135835,
+        "sha256": "90736bf952870388912e0b47c2fdc8011f5ca8e1d1f6075ae93a4e2ed990658b",
+        "codec": "vp9"
+      }
+    }
+  },
+  "finale-desktop": {
+    "kind": "procedural-photo-motion",
+    "scene": "finale",
+    "variant": "desktop",
+    "source": "/media/scenes/finale/desktop-1920.webp",
+    "sourceSha256": "9bc9e7ab5b18a7eac8921e6aa899695908583bb669d71971e0d705f2755b5d12",
+    "depthSha256": "f333dc41c41b8e70ea409dc687d4912f14e79ac3a7e391c7f689a83631d63001",
+    "width": 960,
+    "height": 300,
+    "fps": 24,
+    "duration": 8,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/finale/desktop.mp4",
+        "bytes": 481389,
+        "sha256": "2fa0dbff44a67c86c684d3caa616a1f087a45c65e11e2c737abe8586cea0d32b",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/finale/desktop.webm",
+        "bytes": 298795,
+        "sha256": "de3033fa7880dec81240a3727b05b60873ccd7fd76e7fdbed6f43414edeceace",
+        "codec": "vp9"
+      }
+    }
+  },
+  "finale-mobile": {
+    "kind": "procedural-photo-motion",
+    "scene": "finale",
+    "variant": "mobile",
+    "source": "/media/scenes/finale/mobile-768.webp",
+    "sourceSha256": "306cb01108ba63870d9802529b55fadb43fa6356a3df375f2754c92cac466c93",
+    "depthSha256": "8e60f718dab639e90e57c67cd9967a97e5c82626d1397c40bdf13755216c041c",
+    "width": 640,
+    "height": 800,
+    "fps": 24,
+    "duration": 8,
+    "audio": false,
+    "autoplay": false,
+    "files": {
+      "mp4": {
+        "src": "/media/motion/finale/mobile.mp4",
+        "bytes": 746195,
+        "sha256": "a7db68e80965deb5f4faafde127956ad2505eceb21251d34b2833a2c3a3520ba",
+        "codec": "h264"
+      },
+      "webm": {
+        "src": "/media/motion/finale/mobile.webm",
+        "bytes": 352355,
+        "sha256": "1e84c30e7aaa9f294195cd7bd306638bad1b29d485bc7e66bca425410ce22c99",
+        "codec": "vp9"
+      }
+    }
+  }
+}
