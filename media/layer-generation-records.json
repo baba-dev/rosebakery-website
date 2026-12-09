@@ -1,0 +1,22 @@
+{
+  "croissant": {
+    "scene": "hero",
+    "variant": "desktop",
+    "taskId": "2bc6a107-1675-40a9-a953-b3b2461b315b"
+  },
+  "croissant-rtl": {
+    "scene": "hero",
+    "variant": "rtl",
+    "taskId": "97fbb491-4864-42c9-af85-3074a4271c83"
+  },
+  "danish": {
+    "scene": "pastry",
+    "variant": "desktop",
+    "taskId": "0dcb3f8c-36f7-440e-8dc5-fc77cc822380"
+  },
+  "blossoms": {
+    "scene": "pastry",
+    "variant": "desktop",
+    "taskId": "a1fd2837-ffa9-4a9e-a62b-b7faa8eff7d2"
+  }
+}
