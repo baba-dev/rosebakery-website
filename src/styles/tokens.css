@@ -1,8 +1,11 @@
 :root {
- --forest: #111f15; --green: #1d3828; --ivory: #eddfca; --espresso: #39271d; --gold: #a88b59; --terracotta: #a46253; --flour: #f8f3ea;
- --font-display: 'Cormorant Garamond', Georgia, serif; --font-body: 'Jost', system-ui, sans-serif;
- --display-size: clamp(3rem, 8vw, 9rem); --section-size: clamp(2.375rem, 5vw, 5.5rem);
- --gutter: clamp(1.25rem, 5vw, 6rem); --ease-reveal: cubic-bezier(.22,1,.36,1); --duration-reveal: 900ms;
- --hero-ratio: 2 / 1; --arch-radius: 50% 50% 0 0;
+ --forest: #111f15; --green: #1d3828; --ivory: #eddfca; --espresso: #39271d; --gold: #a88b59; --terracotta: #a46253; --flour: #f8f3ea; --cocoa: #24160f;
+ --color-forest-950:var(--forest); --color-forest-800:var(--green); --color-ivory-200:var(--ivory); --color-espresso-900:var(--espresso);
+ --surface-editorial:var(--ivory); --surface-inverse:var(--forest); --surface-botanical:var(--green); --text-editorial:var(--espresso); --text-inverse:var(--flour); --accent-decoration:var(--gold); --focus-color:currentColor;
+ --space-100:.25rem; --space-200:.5rem; --space-300:.75rem; --space-400:1rem; --space-600:1.5rem; --space-800:2rem; --space-1200:3rem; --space-1600:4rem; --space-2400:6rem; --space-3200:8rem;
+ --gutter:clamp(1.25rem,5vw,7rem); --layout-gutter:var(--gutter); --layout-content-max:100rem; --editorial-gap:clamp(1.5rem,4vw,5rem); --section-inset:clamp(1rem,3vw,3rem);
+ --hero-ratio:2.066; --story-ratio:2.278; --pastry-ratio:3.04; --bakery-ratio:2.857; --ingredients-ratio:4.348; --finale-ratio:4.167;
+ --arch-radius:50% 50% 0 0; --z-media:10; --z-depth:20; --z-effects:30; --z-overlay:40; --z-copy:50; --z-header:100; --z-menu:200;
+ --ease-reveal:cubic-bezier(.22,1,.36,1); --motion-fast:150ms; --motion-interactive:220ms; --motion-panel:400ms; --motion-text:850ms; --motion-reveal:1200ms; --motion-mask:1500ms; --motion-hero:2000ms; --duration-reveal:var(--motion-text);
 }
-@media(prefers-reduced-motion: reduce){:root{--duration-reveal: 0ms;}}
+@media(prefers-reduced-motion:reduce){:root{--duration-reveal:0ms;--motion-fast:0ms;--motion-interactive:0ms;--motion-panel:0ms;--motion-text:0ms;--motion-reveal:0ms;--motion-mask:0ms;--motion-hero:0ms;}}

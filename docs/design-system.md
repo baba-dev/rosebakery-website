@@ -1,0 +1,2 @@
+# Design system
+Primitive tokens retain the approved forest, ivory, espresso, gold and terracotta palette. Semantic surfaces and text aliases separate decorative accents from contrast-critical text. Component geometry and z-index tokens isolate media, effects and content. Use logical CSS, no generic design framework. Gold is ornamental, not ordinary text. All typography and spacing remain fluid. Client identity and final colours are replaceable.
