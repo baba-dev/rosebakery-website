@@ -37,7 +37,7 @@ export class GLStage {
  private running=false;
  private lost=false;
  private frames=0;
-  private readonly onLost=(e:Event)=>{e.preventDefault();this.lost=true;this.halt();this.canvas.dataset.glState='lost'};
+  private readonly onLost=(e:Event)=>{e.preventDefault();this.lost=true;this.halt();this.canvas.dataset.glState='lost';this.planes.forEach(p=>p.opts.element.removeAttribute('data-gl-ready'))};
  private readonly onRestored=()=>{this.rebuild();this.lost=false;if(!document.hidden)this.start();else this.canvas.dataset.glState='paused'};
  private readonly onVisibility=()=>{if(this.lost)return;if(document.hidden)this.stop();else this.start()};
  private readonly onResize=()=>{this.renderer.setSize(innerWidth,innerHeight);this.planes.forEach(p=>{p.radius=radiusOf(p.opts.element);p.focus=focusOf(p.opts.element)})};

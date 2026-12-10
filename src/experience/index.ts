@@ -60,6 +60,8 @@ export async function boot():Promise<void>{
  }catch{
   teardowns.splice(0).reverse().forEach(t=>{try{t()}catch{/* keep static page */}});
   root.classList.remove('js-experience','preload-pending');
+  root.style.overflow='';
+  document.querySelector('[data-preloader]')?.remove();
   main.dataset.experience='static';
  }
 }

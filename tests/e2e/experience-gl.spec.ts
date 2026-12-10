@@ -81,3 +81,12 @@ test('shaders compile and the render loop throws nothing while scrolling',async(
  for(let i=0;i<6;i++){await page.mouse.wheel(0,900);await page.waitForTimeout(250)}
  expect(problems).toEqual([]);
 });
+test('lost context brings the page images back and a restore re-hides them',async({page})=>{
+ await page.goto('/');
+ await expect(page.locator(heroScene)).toHaveAttribute('data-gl-ready','',{timeout:12000});
+ await page.locator(canvas).evaluate(el=>el.dispatchEvent(new Event('webglcontextlost',{cancelable:true})));
+ await expect(page.locator(heroScene)).not.toHaveAttribute('data-gl-ready','');
+ await expect.poll(()=>page.locator(`${heroScene} img`).evaluate(el=>getComputedStyle(el).opacity),{timeout:3000}).toBe('1');
+ await page.locator(canvas).evaluate(el=>el.dispatchEvent(new Event('webglcontextrestored')));
+ await expect(page.locator(heroScene)).toHaveAttribute('data-gl-ready','',{timeout:8000});
+});

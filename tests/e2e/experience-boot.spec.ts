@@ -51,3 +51,11 @@ test('blocked hero image still ends the preloader by 4s',async({page})=>{
  await expect(page.locator('[data-preloader]')).not.toHaveAttribute('data-active','',{timeout:4500});
  await expect(page.locator('h1')).toBeVisible();
 });
+test('a failure during the preloader never leaves scrolling locked',async({page})=>{
+ await page.addInitScript(()=>{Object.defineProperty(document,'fonts',{get(){throw new Error('injected')}})});
+ await page.goto('/');
+ await expect(page.locator('main')).toHaveAttribute('data-experience','static',{timeout:8000});
+ expect(await page.evaluate(()=>document.documentElement.style.overflow)).toBe('');
+ await page.mouse.wheel(0,1200);
+ await expect.poll(()=>page.evaluate(()=>scrollY),{timeout:4000}).toBeGreaterThan(200);
+});
