@@ -189,3 +189,11 @@ canvas[data-gl]{position:fixed;inset:0;inline-size:100vw;block-size:100vh;pointe
 .js-experience .chapter-pin{min-block-size:100svh}
 .gl-particles .petals{display:none}
 .js-experience .chapter--finish{background:transparent}
+
+/* Collection: pinned horizontal rail (desktop, GL tiers) */
+.collection[data-layout=rail]{min-block-size:100svh;display:flex;flex-direction:column;justify-content:center;overflow-x:clip}
+.collection[data-layout=rail] .gallery{margin-block-start:2.5rem}
+.collection[data-layout=rail] .gallery-track{display:flex;gap:1.5rem;inline-size:max-content;will-change:transform}
+.collection[data-layout=rail] .card{flex:0 0 clamp(15rem,22vw,20rem)}
+.js-experience .card:hover{transform:none}
+.js-experience .card{transform-style:preserve-3d}
