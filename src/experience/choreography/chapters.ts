@@ -5,14 +5,14 @@ import {Particles} from '../gl/particles';
 type Build=(tl:gsap.core.Timeline,parts:Parts,ctx:Ctx)=>void;
 interface Parts {section:HTMLElement;media:HTMLElement;words:Element[];rule:Element|null;body:Element|null}
 const coarse=()=>matchMedia('(pointer: coarse)').matches;
-function copyIn(tl:gsap.core.Timeline,p:Parts,at:number){
+function copyIn(tl:gsap.core.Timeline,p:Parts,at:number,rtl:boolean){
  tl.from(p.words,{y:46,autoAlpha:0,stagger:.05,duration:.3,ease:'power3.out'},at);
- if(p.rule)tl.from(p.rule,{scaleX:0,transformOrigin:'left center',duration:.2,ease:'power2.out'},at+.25);
+ if(p.rule)tl.from(p.rule,{scaleX:0,transformOrigin:rtl?'right center':'left center',duration:.2,ease:'power2.out'},at+.25);
  if(p.body)tl.from(p.body,{y:26,autoAlpha:0,duration:.3,ease:'power2.out'},at+.3);
 }
 const dough:Build=(tl,p,ctx)=>{
  tl.fromTo(p.media,{scale:.72,borderTopLeftRadius:'3rem',borderTopRightRadius:'3rem'},{scale:1,borderTopLeftRadius:'20rem',borderTopRightRadius:'20rem',ease:'none',duration:.6},0);
- copyIn(tl,p,.08);
+ copyIn(tl,p,.08,ctx.dir==='rtl');
  const stage=ctx.stage;
  if(stage&&stage.particleBudget()>0){
   const flour=new Particles(stage,'flour',Math.min(360,stage.particleBudget()));
@@ -30,12 +30,12 @@ const fire:Build=(tl,p,ctx)=>{
  if(off)teardownExtra.push(off);
  tl.to(liq,{v:0,duration:.6,ease:'none',onUpdate:()=>handle?.setUniform('uLiquid',liq.v)},0);
  tl.fromTo(p.media,{scale:1.12},{scale:1,ease:'none',duration:1},0);
- copyIn(tl,p,.3);
+ copyIn(tl,p,.3,ctx.dir==='rtl');
 };
 const finish:Build=(tl,p,ctx)=>{
  const side=ctx.dir==='rtl'?'borderStartEndRadius':'borderStartStartRadius';
  tl.fromTo(p.media,{xPercent:ctx.dir==='rtl'?-14:14,scale:.78,[side]:'2rem'},{xPercent:0,scale:1,[side]:'22rem',ease:'none',duration:.7},0);
- copyIn(tl,p,.15);
+ copyIn(tl,p,.15,ctx.dir==='rtl');
 };
 const teardownExtra:Array<()=>void>=[];
 export function mount(ctx:Ctx):Teardown{

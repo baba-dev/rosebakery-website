@@ -6,10 +6,11 @@ export function mount(ctx:Ctx):Teardown{
  const scope=gsap.context(()=>{
   const words=hero.querySelectorAll('h1 .w');
   const fades=hero.querySelectorAll('.eyebrow,.lede,.cta-row');
-  gsap.set(words,{yPercent:115});
+  const enter=ctx.dir==='rtl'?14:-14;
+  gsap.set(words,{yPercent:115,xPercent:enter});
   gsap.set(fades,{autoAlpha:0,y:28});
   const intro=gsap.timeline({paused:true})
-   .to(words,{yPercent:0,duration:1.15,stagger:.07,ease:'expo.out'})
+   .to(words,{yPercent:0,xPercent:0,duration:1.15,stagger:.07,ease:'expo.out'})
    .to(fades,{autoAlpha:1,y:0,duration:.9,stagger:.12,ease:'power3.out'},.45);
   void ctx.ready.then(()=>intro.play());
   const ball=hero.querySelector('.hero-ball');
