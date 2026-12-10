@@ -1,0 +1,21 @@
+---
+import {homeContent} from '../../content/home';
+import {localizedPath,type Locale} from '../../content/site';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const c=homeContent[locale].nav;const ar=locale==='ar';
+const links=[['#chapter-dough',c.story.text,'nav.story'],['#collection',c.collection.text,'nav.collection'],['#finale',c.visit.text,'nav.visit']] as const;
+const other=ar?'/':'/ar/';
+---
+<header class="home-header" data-reveal-header>
+ <a class="home-logo" href={localizedPath(locale)} aria-label="Rose Bakery"><img src="/brand/rose-logo-transparent.webp" alt="Rose Bakery" width="1344" height="660"/></a>
+ <nav class="home-nav" aria-label={ar?'القائمة الرئيسية':'Main navigation'}>{links.map(([href,label,id])=><a href={href} data-content-id={id}>{label}</a>)}<a class="locale-link" href={other} hreflang={ar?'en':'ar'} lang={ar?'en':'ar'}>{ar?'English':'العربية'}</a><a class="btn btn-solid" href="#collection" data-content-id="nav.order">{c.order.text}</a></nav>
+ <details class="mobile-menu"><summary aria-label={ar?'القائمة':'Menu'}><span></span><span></span></summary><div>{links.map(([href,label])=><a href={href}>{label}</a>)}<a href={other} hreflang={ar?'en':'ar'}>{ar?'English':'العربية'}</a></div></details>
+</header>
+<script>
+const menu=document.querySelector<HTMLDetailsElement>('.mobile-menu');
+if(menu){
+ const close=()=>{menu.open=false};
+ menu.addEventListener('keydown',e=>{if(e.key==='Escape'){close();menu.querySelector('summary')?.focus()}});
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+}
+</script>

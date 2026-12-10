@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {homeContent,placeholderFields} from '../src/content/home.ts';
+import {menuItems,formatOmr} from '../src/content/menu.ts';
+import {whatsappOrder} from '../src/content/catalogue.ts';
+const deepKeys=(o,p='')=>Object.entries(o).flatMap(([k,v])=>v&&typeof v==='object'&&!('text' in v&&'status' in v)?deepKeys(v,p+k+'.'):[p+k]);
+const leaves=(o)=>Object.values(o).flatMap(v=>v&&typeof v==='object'&&!('text' in v&&'status' in v)?leaves(v):[v]);
+test('en and ar share identical content keys',()=>{assert.deepEqual(deepKeys(homeContent.en),deepKeys(homeContent.ar));});
+test('every content leaf is flagged and has no URL',()=>{for(const loc of ['en','ar'])for(const f of leaves(homeContent[loc])){assert.ok(['placeholder','approved'].includes(f.status));assert.ok(f.text.length>0);assert.doesNotMatch(f.text,/http/);}});
+test('placeholderFields lists every placeholder',()=>{const all=placeholderFields();assert.ok(all.length>40);assert.equal(all.filter(f=>f.locale==='en').length,all.filter(f=>f.locale==='ar').length);assert.ok(all.some(f=>f.id==='hero.eyebrow'));});
+test('menu has 15 items and formats OMR',()=>{assert.equal(menuItems.length,15);assert.equal(formatOmr(1.2,'en'),'OMR 1.200');assert.equal(formatOmr(0.45,'en'),'OMR 0.450');assert.equal(formatOmr(1.2,'ar'),'١٫٢٠٠ ر.ع.');});
+test('whatsapp link is null until a number and approval exist',()=>{assert.equal(whatsappOrder(menuItems[0],1,'en'),null);assert.equal(whatsappOrder(menuItems[0],0,'en'),null);assert.equal(whatsappOrder(menuItems[0],100,'en'),null);});

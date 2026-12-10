@@ -1,0 +1,15 @@
+---
+import {homeContent} from '../../content/home';
+import {menuItems,formatOmr} from '../../content/menu';
+import {whatsappOrder} from '../../content/catalogue';
+import type {Locale} from '../../content/site';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const c=homeContent[locale].collection;
+const cats:Record<string,{en:string;ar:string}>={pastries:{en:'Pastries',ar:'معجنات'},sambosas:{en:'Sambosas',ar:'سمبوسة'},drinks:{en:'Drinks',ar:'مشروبات'},'sweet-bites':{en:'Sweet bites',ar:'حلويات صغيرة'}};
+const note=locale==='ar'?'الأسعار بالريال العُماني غير شاملة الضريبة.':'Prices in OMR, excluding tax.';
+---
+<section id="collection" class="collection" aria-labelledby="collection-title">
+ <div class="collection-head"><h2 class="sh" id="collection-title" data-content-id="collection.title">{c.title.text}</h2><p class="sp" data-content-id="collection.lede">{c.lede.text}</p></div>
+ <div class="gallery" data-gallery><ul class="gallery-track">{menuItems.map(item=>{const href=whatsappOrder(item,1,locale);return <li class="card" data-card><p class="cat">{cats[item.category][locale]}</p><h3>{item.name[locale]}</h3><div class="row"><span class="price">{formatOmr(item.price!.amount,locale)}</span>{href?<a class="mini" data-order data-content-id="collection.cta" href={href}>{c.cta.text}</a>:<span class="mini mini-soon" data-order-soon data-content-id="collection.soon">{c.soon.text}</span>}</div></li>})}</ul></div>
+ <p class="note">{note}</p>
+</section>

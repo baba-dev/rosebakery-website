@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {selectTier,tierConfig} from '../src/experience/capabilities.ts';
+const base={reducedMotion:false,saveData:false,webgl:true,deviceMemory:8,cores:8,width:1440,coarsePointer:false};
+test('reduced motion beats everything',()=>{assert.equal(selectTier({...base,reducedMotion:true}),'css');});
+test('save-data gives css',()=>{assert.equal(selectTier({...base,saveData:true}),'css');});
+test('no webgl gives dom',()=>{assert.equal(selectTier({...base,webgl:false}),'dom');});
+test('weak devices give lite',()=>{assert.equal(selectTier({...base,deviceMemory:4}),'lite');assert.equal(selectTier({...base,cores:4}),'lite');assert.equal(selectTier({...base,coarsePointer:true,width:390}),'lite');});
+test('capable desktop gives full',()=>{assert.equal(selectTier(base),'full');assert.equal(selectTier({...base,deviceMemory:undefined,cores:undefined}),'full');});
+test('tier config caps',()=>{assert.equal(tierConfig('full').dprCap,1.5);assert.equal(tierConfig('lite').dprCap,1.25);assert.deepEqual(tierConfig('css'),{dprCap:1,particles:0,distortion:false,pin:false,lenis:false,gl:false});assert.equal(tierConfig('full').particles,1200);assert.equal(tierConfig('lite').particles,300);assert.equal(tierConfig('dom').gl,false);});

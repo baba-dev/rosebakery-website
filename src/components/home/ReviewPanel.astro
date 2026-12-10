@@ -1,0 +1,8 @@
+---
+import {placeholderFields} from '../../content/home';
+import type {Locale} from '../../content/site';
+interface Props {locale:Locale}
+const {locale}=Astro.props;
+const fields=placeholderFields().filter(f=>f.locale===locale).map(({id,text})=>({id,text}));
+---
+<script type="application/json" id="review-data" set:html={JSON.stringify(fields)}></script>

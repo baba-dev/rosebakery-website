@@ -1,0 +1,15 @@
+---
+import FullBleedSection from '../layout/FullBleedSection.astro';
+import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
+import {media} from '../../content/media';
+import {homeContent} from '../../content/home';
+import type {Locale} from '../../content/site';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const c=homeContent[locale];
+const quotes=c.quotes.filter(q=>q.status==='approved');
+---
+<FullBleedSection id="prestige" scene="ingredients" class="prestige" label={c.prestige.title.text}>
+ <div class="prestige-media" data-gl-scene="ingredients"><ArtDirectedPicture media={media.ingredients}/></div>
+ <div class="prestige-panel"><h2 class="sh" data-content-id="prestige.title">{c.prestige.title.text}</h2><span class="rule" aria-hidden="true"></span><p class="sp" data-content-id="prestige.body">{c.prestige.body.text}</p></div>
+</FullBleedSection>
+{quotes.length>0&&<section id="quotes" class="quotes"><ul>{quotes.map(q=><li><blockquote>{q.text}</blockquote></li>)}</ul></section>}

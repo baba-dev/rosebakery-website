@@ -1,0 +1,13 @@
+---
+import FullBleedSection from '../layout/FullBleedSection.astro';
+import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
+import {media} from '../../content/media';
+import {homeContent} from '../../content/home';
+import type {Locale} from '../../content/site';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const c=homeContent[locale].finale;
+---
+<FullBleedSection id="finale" scene="finale" class="px finale" label={c.title.text}>
+ <div class="finale-media" data-gl-scene="finale"><ArtDirectedPicture media={media.finale}/></div>
+ <div class="finale-copy"><span class="finale-mark"><img class="finale-logo" src="/brand/rose-logo-transparent.webp" alt="Rose Bakery" width="1344" height="660"/><span class="foil" aria-hidden="true"></span></span><h2 class="sh" data-content-id="finale.title">{c.title.text}</h2><a class="btn btn-light" href="#collection" data-content-id="finale.cta">{c.cta.text}</a><p class="address" data-content-id="finale.address">{c.address.text}</p></div>
+</FullBleedSection>

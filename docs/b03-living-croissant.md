@@ -1,3 +1,5 @@
+> **Superseded (10 December 2026).** The homepage is rebuilt as a scroll-driven OGL experience: see `docs/superpowers/specs/2026-12-10-homepage-rebuild-design.md`. The rules below (opt-in motion, no scroll hijacking, one scene at a time, 30 fps canvas) no longer apply to the homepage; they are kept for history.
+
 # B03 — Living Croissant
 ## Art direction
 Preserve the B02 photographic composition exactly in the default state. English subject on right, Arabic uses its own left-subject plate and cutout, mobile uses its separately composed portrait. Headline, logo, nav and category line remain real HTML and immediately readable. No animated fake logo. A restrained play/pause control sits at the lower trailing edge of the photo, clear of the copy. No forced scroll, sticky pin, layout shift or animation before user intent.

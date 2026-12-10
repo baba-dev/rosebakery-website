@@ -1,0 +1,24 @@
+---
+import FullBleedSection from '../layout/FullBleedSection.astro';
+import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
+import {media} from '../../content/media';
+import {homeContent} from '../../content/home';
+import type {Locale} from '../../content/site';
+import {splitWords} from '../../experience/split';
+interface Props {locale:Locale;chapter:'dough'|'fire'|'finish'}
+const {locale,chapter}=Astro.props;
+const scene={dough:'story',fire:'pastry',finish:'bakery'}[chapter] as 'story'|'pastry'|'bakery';
+const c=homeContent[locale].chapters[chapter];
+const title=c.title.text;
+---
+<FullBleedSection id={`chapter-${chapter}`} scene={scene} class={`chapter chapter--${chapter}`} label={c.kicker.text}>
+ <div class="chapter-pin" data-chapter={chapter}>
+  <div class="chapter-media" data-gl-scene={scene} data-gl-from={chapter==='fire'?'story':undefined}><ArtDirectedPicture media={media[scene]}/></div>
+  <div class="chapter-copy">
+   <p class="eyebrow" data-content-id={`chapters.${chapter}.kicker`}>{c.kicker.text}</p>
+   <h2 class="sh" data-split data-content-id={`chapters.${chapter}.title`}>{splitWords(title).map(w=><span class="w">{w}{' '}</span>)}</h2>
+   <span class="rule" aria-hidden="true"></span>
+   <p class="sp" data-content-id={`chapters.${chapter}.body`}>{c.body.text}</p>
+  </div>
+ </div>
+</FullBleedSection>
