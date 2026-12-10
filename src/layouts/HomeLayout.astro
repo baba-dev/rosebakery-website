@@ -1,15 +1,17 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import '../styles/home.css';
-import ArtisanHero from '../components/sections/ArtisanHero.astro';
-import BakingStory from '../components/sections/BakingStory.astro';
-import PastryInterlude from '../components/sections/PastryInterlude.astro';
-import BakeryExperience from '../components/sections/BakeryExperience.astro';
-import NaturalIngredients from '../components/sections/NaturalIngredients.astro';
-import HandcraftedFinale from '../components/sections/HandcraftedFinale.astro';
+import '../styles/experience.css';
+import Preloader from '../components/home/Preloader.astro';
+import HomeHeader from '../components/home/HomeHeader.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import Ticker from '../components/home/Ticker.astro';
+import Chapter from '../components/home/Chapter.astro';
+import Prestige from '../components/home/Prestige.astro';
+import Collection from '../components/home/Collection.astro';
+import Finale from '../components/home/Finale.astro';
 import SiteFooter from '../components/footer/SiteFooter.astro';
 import {site,type Locale} from '../content/site';
 interface Props {locale:Locale}
 const {locale}=Astro.props;
 ---
-<BaseLayout locale={locale} title={site.name[locale]}><main id="main"><ArtisanHero locale={locale}/><BakingStory locale={locale}/><PastryInterlude locale={locale}/><BakeryExperience locale={locale}/><NaturalIngredients locale={locale}/><HandcraftedFinale locale={locale}/></main><SiteFooter locale={locale}/></BaseLayout>
+<BaseLayout locale={locale} title={site.name[locale]}><div class="home"><Preloader/><HomeHeader locale={locale}/><main id="main" data-experience="static"><HomeHero locale={locale}/><Ticker locale={locale}/><Chapter locale={locale} chapter="dough"/><Chapter locale={locale} chapter="fire"/><Chapter locale={locale} chapter="finish"/><Prestige locale={locale}/><Collection locale={locale}/><Finale locale={locale}/></main><SiteFooter locale={locale}/></div></BaseLayout>

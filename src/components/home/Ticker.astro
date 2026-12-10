@@ -1,0 +1,7 @@
+---
+import {homeContent} from '../../content/home';
+import type {Locale} from '../../content/site';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const items=homeContent[locale].ticker;
+---
+<div class="ticker" data-ticker><ul class="ticker-track" data-content-id="ticker">{[0,1].map(copy=>items.map(f=><li aria-hidden={copy?'true':undefined}>{f.text}<i aria-hidden="true">✦</i></li>))}</ul></div>

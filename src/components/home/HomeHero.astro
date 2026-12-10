@@ -1,0 +1,23 @@
+---
+import FullBleedSection from '../layout/FullBleedSection.astro';
+import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
+import {media} from '../../content/media';
+import {homeContent} from '../../content/home';
+import type {Locale} from '../../content/site';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const c=homeContent[locale].hero;const ar=locale==='ar';
+const words=(t:string)=>t.split(/\s+/).filter(Boolean);
+---
+<FullBleedSection id="hero" scene="hero" class="px hero" label={c.eyebrow.text}>
+ <div class="media-stage hero-media" data-gl-scene="hero"><ArtDirectedPicture media={media.hero} eager/></div>
+ <div class="hero-tint" aria-hidden="true"></div>
+ <div class="petals" aria-hidden="true">{[8,22,38,55,70,84,94].map((x,i)=><svg class="petal" style={`--x:${x}%;--s:${10+(i*7)%6}s;--d:${-i*2.3}s;--z:${16+(i*5)%14}px`} viewBox="0 0 30 40"><path d="M15 2C26 12 28 28 15 38 2 28 4 12 15 2z"/></svg>)}</div>
+ <span class="r-ball hero-ball" aria-hidden="true"></span>
+ <div class="hero-copy">
+  <p class="eyebrow" data-content-id="hero.eyebrow">{c.eyebrow.text}</p>
+  <h1 class="hl" data-split>{c.headline.map((l,i)=><span class="line" data-content-id={`hero.headline.${i}`}><span class="line-inner">{words(l.text).map(w=><span class="w">{w}{' '}</span>)}</span></span>)}</h1>
+  <p class="lede" data-content-id="hero.lede">{c.lede.text}</p>
+  <div class="cta-row"><a class="btn btn-solid" href="#collection" data-content-id="hero.cta">{c.cta.text}</a><a class="btn btn-ghost" href="#chapter-dough" data-content-id="hero.ctaStory">{c.ctaStory.text}</a></div>
+ </div>
+ <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="badge-path" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#badge-path" font-size="15" letter-spacing={ar?'0':'4'}>{ar?'تُخبز يوميًا · مسقط · روز بيكري · ':'BAKED DAILY · MUSCAT · ROSE BAKERY · '}</textPath></text></svg>
+</FullBleedSection>
