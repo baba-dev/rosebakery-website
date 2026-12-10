@@ -1,0 +1,40 @@
+---
+import { getSeo, type SearchRoute } from '../lib/seo';
+import type { Locale } from '../content/site';
+interface Props {locale:Locale;route?:SearchRoute;title?:string;description?:string}
+const {locale,route='',title,description}=Astro.props;
+const seo=getSeo(locale,route);
+const pageTitle=title || seo.title;
+const pageDescription=description || seo.description;
+seo.schema['@graph'][2].name=pageTitle;
+seo.schema['@graph'][2].description=pageDescription;
+const json=JSON.stringify(seo.schema).replace(/</g,'\\u003c');
+---
+<title>{pageTitle}</title>
+<meta name="description" content={pageDescription}/>
+<meta name="robots" content="noindex,nofollow"/>
+<link rel="canonical" href={seo.url}/>
+<link rel="alternate" hreflang="en" href={seo.english}/>
+<link rel="alternate" hreflang="ar" href={seo.arabic}/>
+<link rel="alternate" hreflang="x-default" href={seo.english}/>
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<meta name="theme-color" content="#f2e8cf"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Rose Bakery"/>
+<meta property="og:title" content={pageTitle}/>
+<meta property="og:description" content={pageDescription}/>
+<meta property="og:url" content={seo.url}/>
+<meta property="og:locale" content={seo.ogLocale}/>
+<meta property="og:locale:alternate" content={seo.alternateOgLocale}/>
+<meta property="og:image" content={seo.image}/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content={seo.imageAlt}/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content={pageTitle}/>
+<meta name="twitter:description" content={pageDescription}/>
+<meta name="twitter:image" content={seo.image}/>
+<meta name="twitter:image:alt" content={seo.imageAlt}/>
+<script type="application/ld+json" is:inline set:html={json}></script>
