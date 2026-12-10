@@ -27,3 +27,27 @@ test('boot failure leaves the static page intact',async({page})=>{
  await expect(page.locator('h1')).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.classList.contains('js-experience'))).toBeFalsy();
 });
+const watch=()=>{
+ const key='sawPreloader';
+ new MutationObserver(records=>{for(const r of records)if(r.attributeName==='data-active'&&(r.target as HTMLElement).hasAttribute('data-active'))sessionStorage.setItem(key,String(Number(sessionStorage.getItem(key)||0)+1))}).observe(document,{attributes:true,subtree:true,attributeFilter:['data-active']});
+};
+test('preloader shows once, then is removed within 4s',async({page})=>{
+ await page.addInitScript(watch);
+ await page.goto('/');
+ await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem('sawPreloader')),{timeout:4000}).toBe('1');
+ await expect(page.locator('[data-preloader]')).not.toHaveAttribute('data-active','',{timeout:4500});
+ await page.goto('/');
+ await page.waitForTimeout(1200);
+ expect(await page.evaluate(()=>sessionStorage.getItem('sawPreloader'))).toBe('1');
+});
+test('preloader never shows for reduced motion',async({browser})=>{
+ const context=await browser.newContext({reducedMotion:'reduce'});const page=await context.newPage();
+ await page.addInitScript(watch);await page.goto('http://127.0.0.1:4321/');await page.waitForTimeout(1200);
+ expect(await page.evaluate(()=>sessionStorage.getItem('sawPreloader'))).toBeNull();await context.close();
+});
+test('blocked hero image still ends the preloader by 4s',async({page})=>{
+ await page.route('**/media/scenes/hero/**',route=>route.abort());
+ await page.goto('/');
+ await expect(page.locator('[data-preloader]')).not.toHaveAttribute('data-active','',{timeout:4500});
+ await expect(page.locator('h1')).toBeVisible();
+});

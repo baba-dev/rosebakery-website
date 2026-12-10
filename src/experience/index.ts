@@ -1,5 +1,6 @@
 import {readEnv,selectTier,tierConfig} from './capabilities';
 import {createScroll} from './scroll';
+import {runPreloader} from './preload';
 import type {Ctx,Teardown} from './ctx';
 export type {Ctx,Teardown};
 export async function boot():Promise<void>{
@@ -10,7 +11,7 @@ export async function boot():Promise<void>{
  try{
   const tier=selectTier(readEnv(window));
   const cfg=tierConfig(tier);
-  if(tier==='css'){main.dataset.experience='css';return}
+  if(tier==='css'){root.classList.remove('preload-pending');main.dataset.experience='css';return}
   root.classList.add('js-experience');
   const scroll=createScroll(cfg);
   teardowns.push(()=>scroll.destroy());
@@ -28,9 +29,17 @@ export async function boot():Promise<void>{
   teardowns.push(()=>document.removeEventListener('click',onClick));
   window.addEventListener('pagehide',()=>teardowns.splice(0).reverse().forEach(t=>t()),{once:true});
   main.dataset.experience=tier;
+  const preloader=document.querySelector<HTMLElement>('[data-preloader]');
+  const heroImage=document.querySelector<HTMLImageElement>('#hero img');
+  if(preloader){
+   scroll.lenis?.stop();
+   const assets=[heroImage?.currentSrc||heroImage?.src||'','/brand/rose-logo-transparent.webp'].filter(Boolean);
+   await runPreloader(preloader,assets,tier);
+   scroll.lenis?.start();
+  }
  }catch{
   teardowns.splice(0).reverse().forEach(t=>{try{t()}catch{/* keep static page */}});
-  root.classList.remove('js-experience');
+  root.classList.remove('js-experience','preload-pending');
   main.dataset.experience='static';
  }
 }
