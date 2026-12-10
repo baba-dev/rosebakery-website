@@ -175,3 +175,11 @@ a.mini:hover{background:var(--ink);color:var(--ivory)}
   .card,.chapter-copy,.prestige-panel>*,.collection-head>*{animation:pop linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
  }
 }
+
+/* GL stage: fixed canvas under the page content; planes replace images once ready */
+canvas[data-gl]{position:fixed;inset:0;inline-size:100vw;block-size:100vh;pointer-events:none;z-index:0}
+.home{position:relative}
+.home>main{position:relative;z-index:1}
+[data-gl-scene] img{transition:opacity .6s ease}
+[data-gl-scene][data-gl-ready] img{opacity:0}
+[data-gl-scene][data-gl-ready]{background:transparent}

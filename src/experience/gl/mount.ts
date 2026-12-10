@@ -1,0 +1,35 @@
+import type {TierConfig} from '../capabilities';
+import type {ScrollHandle} from '../scroll';
+import type {SceneId} from '../../content/media.ts';
+import {depthFor} from '../assets';
+import {GLStage} from './stage';
+export interface Mounted {stage:GLStage;teardown:()=>void}
+export function mountStage(cfg:TierConfig,scroll:ScrollHandle,dir:'ltr'|'rtl'):Mounted|null{
+ const host=document.querySelector<HTMLElement>('.home');
+ if(!host)return null;
+ const canvas=document.createElement('canvas');
+ canvas.setAttribute('data-gl','');
+ canvas.setAttribute('aria-hidden','true');
+ host.prepend(canvas);
+ let stage:GLStage;
+ try{stage=new GLStage(canvas,cfg)}catch{canvas.remove();return null}
+ const stopScroll=scroll.onScroll((y,v)=>stage.setScroll(y,v));
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   observer.unobserve(entry.target);
+   addScene(stage,entry.target as HTMLElement,dir);
+  }
+ },{rootMargin:'150% 0px'});
+ document.querySelectorAll<HTMLElement>('[data-gl-scene]').forEach(el=>observer.observe(el));
+ stage.start();
+ return {stage,teardown:()=>{observer.disconnect();stopScroll();stage.dispose();canvas.remove()}};
+}
+function addScene(stage:GLStage,element:HTMLElement,dir:'ltr'|'rtl'):void{
+ const scene=element.dataset.glScene as SceneId;
+ const img=element.querySelector('img');
+ const src=img?.currentSrc||img?.src;
+ if(!src)return;
+ const variant=innerWidth<768?'mobile':dir==='rtl'&&scene==='hero'?'rtl':'desktop';
+ stage.add({element,src,depth:depthFor(scene,variant)??undefined,grade:scene==='hero'?'rose':'none'}).catch(()=>{/* image stays visible */});
+}

@@ -1,6 +1,7 @@
 import {readEnv,selectTier,tierConfig} from './capabilities';
 import {createScroll} from './scroll';
 import {runPreloader} from './preload';
+import {mountStage} from './gl/mount';
 import type {Ctx,Teardown} from './ctx';
 export type {Ctx,Teardown};
 export async function boot():Promise<void>{
@@ -25,10 +26,15 @@ export async function boot():Promise<void>{
    history.pushState(null,'',hash);
    ctx.scroll.scrollTo(hash);
   };
+  if(cfg.gl){
+   const mounted=mountStage(cfg,scroll,ctx.dir);
+   if(mounted){ctx.stage=mounted.stage;teardowns.push(mounted.teardown)}
+   else main.dataset.experience='dom';
+  }
   document.addEventListener('click',onClick);
   teardowns.push(()=>document.removeEventListener('click',onClick));
   window.addEventListener('pagehide',()=>teardowns.splice(0).reverse().forEach(t=>t()),{once:true});
-  main.dataset.experience=tier;
+  if(main.dataset.experience!=='dom')main.dataset.experience=tier;
   const preloader=document.querySelector<HTMLElement>('[data-preloader]');
   const heroImage=document.querySelector<HTMLImageElement>('#hero img');
   if(preloader){
