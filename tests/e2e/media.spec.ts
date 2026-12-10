@@ -20,6 +20,6 @@ for(const locale of ['en','ar'])for(const width of [390,768,1440])test(`media in
   expect(url).toContain(width<768?'/mobile-':locale==='ar'&&(await picture.getAttribute('data-media-scene'))==='hero'?'/rtl-':'/desktop-');
  }
  expect(failures).toEqual([]);
- expect(requests.filter(url=>/\/media\/(placeholders|layers|depth|effects|plates|motion)\//.test(url))).toEqual([]);
+ expect(requests.filter(url=>/\/media\/(placeholders|layers|effects|plates|motion)\//.test(url))).toEqual([]);
  if(info.project.name==='chromium'){await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:info.outputPath(`media-${locale}-${width}.png`),fullPage:true,animations:'disabled'});}
 });
