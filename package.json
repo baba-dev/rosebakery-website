@@ -12,6 +12,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:e2e": "playwright test",
     "validate:build": "node scripts/validate-build.mjs",
+    "brief": "node --experimental-strip-types scripts/content-brief.mjs",
     "format:check": "prettier --check docs/project-decisions.md"
   },
   "dependencies": {

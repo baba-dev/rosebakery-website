@@ -207,3 +207,13 @@ canvas[data-gl]{position:fixed;inset:0;inline-size:100vw;block-size:100vh;pointe
 [data-gl-refraction] .card::before{content:"";position:absolute;inset:0;background:radial-gradient(190px circle at var(--mx,50%) var(--my,50%),rgb(233 163 169/.42),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none}
 [data-gl-refraction] .card:hover::before{opacity:1}
 [data-gl-refraction] .card h3,[data-gl-refraction] .card .price{text-shadow:calc(var(--dx,0)*2px) calc(var(--dy,0)*2px) 0 rgb(233 163 169/.45),calc(var(--dx,0)*-2px) calc(var(--dy,0)*-2px) 0 rgb(150 190 255/.28)}
+
+/* Content review mode (?review): outline every content block and show the checklist */
+.review-on [data-content-id]{outline:1.5px dashed #d6247a;outline-offset:4px;position:relative;overflow:visible!important}
+.review-on [data-content-id]::before{content:attr(data-content-id) " · client to supply";position:absolute;inset-block-start:-1.35rem;inset-inline-start:0;z-index:50;font:600 .625rem/1 var(--font-body,sans-serif);letter-spacing:.04em;color:#fff;background:#d6247a;padding:.2rem .4rem;border-radius:.25rem;white-space:nowrap;pointer-events:none;text-transform:none;font-style:normal}
+[data-review-panel]{position:fixed;inset-block-end:1rem;inset-inline-end:1rem;z-index:2000;inline-size:min(24rem,calc(100vw - 2rem));max-block-size:60vh;overflow:auto;background:#fff;color:#1a1214;border:1px solid #d6247a;border-radius:.75rem;box-shadow:0 18px 50px rgb(0 0 0/.25);font:400 .75rem/1.35 system-ui,sans-serif}
+[data-review-panel] .review-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.65rem .8rem;position:sticky;inset-block-start:0;background:#fff;border-block-end:1px solid #eee}
+[data-review-panel] ol{margin:0;padding:.4rem .8rem .8rem;list-style:none;display:grid;gap:.45rem}
+[data-review-panel] li{display:grid;gap:.1rem}
+[data-review-panel] button{font:inherit;cursor:pointer;border:1px solid #d6247a;background:#fff;color:#d6247a;border-radius:999px;padding:.15rem .55rem;text-align:start;justify-self:start}
+[data-review-panel] li span{color:#6b5560}
