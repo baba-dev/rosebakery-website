@@ -63,6 +63,19 @@ for (const [locale, path] of paths) {
       "data-experience",
       "static",
     );
+    // The static page runs CSS entrance animations; axe must not sample a half-faded button.
+    await page.evaluate(() =>
+      Promise.all(
+        document
+          .getAnimations()
+          .filter(
+            (a) =>
+              a.timeline === document.timeline &&
+              a.effect?.getComputedTiming().iterations !== Infinity,
+          )
+          .map((a) => a.finished),
+      ),
+    );
     expect(await serious(page)).toEqual([]);
   });
 }
