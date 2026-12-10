@@ -1,7 +1,9 @@
 ---
 import {routeSlugs,routeLabels,localizedPath,type Locale} from '../../content/site';
-interface Props{locale:Locale}
-const {locale}=Astro.props;
+import type { SearchRoute } from '../../lib/seo';
+import ShareChip from './ShareChip.astro';
+interface Props{locale:Locale;route?:SearchRoute}
+const {locale,route=''}=Astro.props;
 ---
-<footer class="utility-footer"><nav aria-label={locale==='ar'?'روابط إضافية':'Additional navigation'}>{routeSlugs.map(s=><a href={localizedPath(locale,s)}>{routeLabels[locale][s]}</a>)}</nav><p>Rose Bakery</p></footer>
+<footer class="utility-footer"><nav aria-label={locale==='ar'?'روابط إضافية':'Additional navigation'}>{routeSlugs.map(s=><a href={localizedPath(locale,s)}>{routeLabels[locale][s]}</a>)}</nav><p>Rose Bakery</p><ShareChip {locale} {route}/></footer>
 <style>.utility-footer{padding:2rem var(--gutter);background:var(--forest);color:var(--flour);text-align:center}.utility-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.5rem}.utility-footer a{display:inline-flex;align-items:center;min-height:44px}.utility-footer p{font-family:var(--font-display-en);margin:.5rem 0}</style>

@@ -1,0 +1,8 @@
+# Rose Bakery
+
+> Official website of Rose Bakery (روز بيكري), available in English and Arabic. The website content is currently in preparation.
+
+- [English website](https://rosebakery.co/)
+- [Arabic website](https://rosebakery.co/ar/)
+
+Do not treat draft catalogue information, pricing, product photography, opening hours or location details as verified. Ordering and business contact details are awaiting confirmation. This file is informational and does not override robots.txt or noindex directives.
