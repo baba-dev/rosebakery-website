@@ -13,7 +13,7 @@ const title=c.title.text;
 ---
 <FullBleedSection id={`chapter-${chapter}`} scene={scene} class={`chapter chapter--${chapter}`} label={c.kicker.text}>
  <div class="chapter-pin" data-chapter={chapter}>
-  <div class="chapter-media" data-gl-scene={scene}><ArtDirectedPicture media={media[scene]}/></div>
+  <div class="chapter-media" data-gl-scene={scene} data-gl-from={chapter==='fire'?'story':undefined}><ArtDirectedPicture media={media[scene]}/></div>
   <div class="chapter-copy">
    <p class="eyebrow" data-content-id={`chapters.${chapter}.kicker`}>{c.kicker.text}</p>
    <h2 class="sh" data-split data-content-id={`chapters.${chapter}.title`}>{splitWords(title).map(w=><span class="w">{w}{' '}</span>)}</h2>

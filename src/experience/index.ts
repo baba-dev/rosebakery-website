@@ -2,6 +2,8 @@ import {readEnv,selectTier,tierConfig} from './capabilities';
 import {createScroll} from './scroll';
 import {runPreloader} from './preload';
 import {mountStage} from './gl/mount';
+import {mount as mountHero} from './choreography/hero';
+import {mount as mountChapters} from './choreography/chapters';
 import type {Ctx,Teardown} from './ctx';
 export type {Ctx,Teardown};
 export async function boot():Promise<void>{
@@ -16,7 +18,9 @@ export async function boot():Promise<void>{
   root.classList.add('js-experience');
   const scroll=createScroll(cfg);
   teardowns.push(()=>scroll.destroy());
-  const ctx:Ctx={tier,cfg,stage:null,scroll,locale:root.lang==='ar'?'ar':'en',dir:root.dir==='rtl'?'rtl':'ltr'};
+  let release:()=>void=()=>{};
+  const ready=new Promise<void>(resolve=>{release=resolve});
+  const ctx:Ctx={tier,cfg,stage:null,scroll,locale:root.lang==='ar'?'ar':'en',dir:root.dir==='rtl'?'rtl':'ltr',ready};
   let preloading=false;
   let pendingHash:string|null=null;
   const onClick=(event:MouseEvent)=>{
@@ -38,6 +42,7 @@ export async function boot():Promise<void>{
   teardowns.push(()=>document.removeEventListener('click',onClick));
   window.addEventListener('pagehide',()=>teardowns.splice(0).reverse().forEach(t=>t()),{once:true});
   if(main.dataset.experience!=='dom')main.dataset.experience=tier;
+  for(const mod of [mountHero,mountChapters]){try{teardowns.push(mod(ctx))}catch{/* module failure leaves the static page for that block */}}
   const preloader=document.querySelector<HTMLElement>('[data-preloader]');
   const heroImage=document.querySelector<HTMLImageElement>('#hero img');
   if(preloader){
@@ -49,6 +54,7 @@ export async function boot():Promise<void>{
    scroll.lenis?.start();
    if(pendingHash){scroll.scrollTo(pendingHash);pendingHash=null}
   }
+  release();
  }catch{
   teardowns.splice(0).reverse().forEach(t=>{try{t()}catch{/* keep static page */}});
   root.classList.remove('js-experience','preload-pending');

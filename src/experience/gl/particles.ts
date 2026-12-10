@@ -52,7 +52,7 @@ export class Particles {
  readonly count:number;
  constructor(private stage:GLStage,kind:'petals'|'flour',count:number){
   const gl=stage.gl;
-  this.count=Math.max(0,Math.min(Math.floor(count),stage.cfg.particles));
+  this.count=Math.max(0,Math.min(Math.floor(count),stage.particleBudget()));
   const seed=new Float32Array(this.count*4);
   for(let i=0;i<seed.length;i++)seed[i]=Math.random();
   const geometry=new Geometry(gl,{position:{size:3,data:new Float32Array(this.count*3)},aSeed:{size:4,data:seed}});

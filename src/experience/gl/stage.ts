@@ -27,6 +27,8 @@ export class GLStage {
  private vel=0;
  private velTarget=0;
  private planes=new Set<PlaneState>();
+ private handles=new Map<HTMLElement,PlaneHandle>();
+ private listeners=new Map<HTMLElement,Set<(h:PlaneHandle)=>void>>();
  private running=false;
  private lost=false;
  private frames=0;
@@ -48,6 +50,15 @@ export class GLStage {
  get contextLost():boolean{return this.lost}
  get gl(){return this.renderer.gl}
  report(key:string,value:string):void{this.canvas.dataset[key]=value}
+ particleBudget():number{return Math.max(0,this.cfg.particles-this.particles)}
+ withPlane(el:HTMLElement,cb:(h:PlaneHandle)=>void):()=>void{
+  let set=this.listeners.get(el);
+  if(!set){set=new Set();this.listeners.set(el,set)}
+  set.add(cb);
+  const existing=this.handles.get(el);
+  if(existing)cb(existing);
+  return ()=>{set.delete(cb)};
+ }
  particleTotal(delta:number):number{this.particles=Math.max(0,this.particles+delta);return this.particles}
  onFrame(cb:(time:number,dt:number)=>void):()=>void{this.frameCallbacks.add(cb);return ()=>{this.frameCallbacks.delete(cb)}}
  private createRenderer():Renderer{
@@ -79,11 +90,14 @@ export class GLStage {
   const state:PlaneState={opts:o,mesh,program,manualProgress:null,focus:focusOf(o.element),radius:radiusOf(o.element),removed:false};
   this.planes.add(state);
   o.element.setAttribute('data-gl-ready','');
-  return {
+  const handle:PlaneHandle={
    setProgress:p=>{state.manualProgress=p},
    setUniform:(name,value)=>{const u=state.program.uniforms[name];if(u)u.value=value},
-   remove:()=>{state.removed=true;this.planes.delete(state);mesh.setParent(null);o.element.removeAttribute('data-gl-ready')}
+   remove:()=>{state.removed=true;this.planes.delete(state);this.handles.delete(o.element);mesh.setParent(null);o.element.removeAttribute('data-gl-ready')}
   };
+  this.handles.set(o.element,handle);
+  this.listeners.get(o.element)?.forEach(cb=>cb(handle));
+  return handle;
  }
  setScroll(_y:number,velocity:number):void{if(this.cfg.distortion)this.velTarget=Math.max(-1,Math.min(1,velocity/40))}
  start():void{
@@ -115,6 +129,7 @@ export class GLStage {
    const near=rect.width>0&&rect.height>0&&rect.bottom>-vh*MARGIN&&rect.top<vh*(1+MARGIN);
    p.mesh.visible=near;
    if(!near)return;
+   if(el.hasAttribute('data-gl-live'))p.radius=radiusOf(el);
    const u=p.program.uniforms;
    u.uRect.value=[rect.left,rect.top,rect.width,rect.height];
    u.uView.value=[vw,vh];
@@ -135,6 +150,7 @@ export class GLStage {
   const options=[...this.planes].map(p=>p.opts);
   this.planes.forEach(p=>p.mesh.setParent(null));
   this.planes.clear();
+  this.handles.clear();
   clearTextures(this.renderer.gl);
   this.renderer=this.createRenderer();
   options.forEach(o=>{this.add(o).catch(()=>{})});
@@ -147,6 +163,8 @@ export class GLStage {
   window.removeEventListener('resize',this.onResize);
   this.planes.forEach(p=>p.opts.element.removeAttribute('data-gl-ready'));
   this.planes.clear();
+  this.handles.clear();
+  this.listeners.clear();
   this.renderer.gl.getExtension('WEBGL_lose_context')?.loseContext();
  }
 }

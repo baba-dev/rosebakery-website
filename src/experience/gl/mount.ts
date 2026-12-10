@@ -23,9 +23,10 @@ export function mountStage(cfg:TierConfig,scroll:ScrollHandle,dir:'ltr'|'rtl'):M
   }
  },{rootMargin:'150% 0px'});
  document.querySelectorAll<HTMLElement>('[data-gl-scene]').forEach(el=>observer.observe(el));
- const petals=cfg.particles>0?new Particles(stage,'petals',cfg.particles):null;
+ const petals=cfg.particles>0?new Particles(stage,'petals',Math.round(cfg.particles*0.7)):null;
+ if(petals)document.documentElement.classList.add('gl-particles');
  stage.start();
- return {stage,teardown:()=>{petals?.dispose();observer.disconnect();stopScroll();stage.dispose();canvas.remove()}};
+ return {stage,teardown:()=>{petals?.dispose();document.documentElement.classList.remove('gl-particles');observer.disconnect();stopScroll();stage.dispose();canvas.remove()}};
 }
 function addScene(stage:GLStage,element:HTMLElement,dir:'ltr'|'rtl'):void{
  const scene=element.dataset.glScene as SceneId;
@@ -33,5 +34,8 @@ function addScene(stage:GLStage,element:HTMLElement,dir:'ltr'|'rtl'):void{
  const src=img?.currentSrc||img?.src;
  if(!src)return;
  const variant=innerWidth<768?'mobile':dir==='rtl'&&scene==='hero'?'rtl':'desktop';
- stage.add({element,src,depth:depthFor(scene,variant)??undefined,grade:scene==='hero'?'rose':'none'}).catch(()=>{/* image stays visible */});
+ const fromScene=element.dataset.glFrom;
+ const fromImg=fromScene?document.querySelector<HTMLImageElement>(`[data-gl-scene="${fromScene}"] img`):null;
+ const next=fromImg?.currentSrc||fromImg?.src||undefined;
+ stage.add({element,src,next,depth:depthFor(scene,variant)??undefined,grade:scene==='hero'?'rose':'none'}).catch(()=>{/* image stays visible */});
 }
