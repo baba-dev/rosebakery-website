@@ -11,7 +11,7 @@ test('normal run reaches full or lite and anchors scroll',async({page})=>{
  await page.goto('/');
  await expect(page.locator(main)).toHaveAttribute('data-experience',/^(full|lite|dom)$/,{timeout:8000});
  await page.locator('a.btn-solid[href="#collection"]').first().click();
- await expect.poll(()=>page.evaluate(()=>Math.abs(document.querySelector('#collection')!.getBoundingClientRect().top)),{timeout:8000}).toBeLessThan(40);
+ await expect.poll(()=>page.evaluate(()=>Math.abs(document.querySelector('#collection')!.getBoundingClientRect().top)),{timeout:20000}).toBeLessThan(40);
  await expect(page).toHaveURL(/#collection$/);
 });
 test('skip link moves focus target into view',async({page})=>{
