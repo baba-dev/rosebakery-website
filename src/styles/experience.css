@@ -37,9 +37,8 @@
 
 /* Preloader (shown only when the experience has booted) */
 .preloader{display:none}
-.js-experience .preloader{position:fixed;inset:0;z-index:1000;background:var(--rose-bag);display:grid;place-items:center}
+.preloader[data-active]{position:fixed;inset:0;z-index:1000;background:var(--rose-bag);display:grid;place-items:center}
 .preloader img{inline-size:min(22rem,60vw);block-size:auto}
-.js-experience .preloader[data-done]{display:none}
 .r-ball{display:inline-block;inline-size:1.9rem;block-size:1.9rem;border-radius:50%;background:var(--ink)}
 .preloader .r-ball{position:absolute}
 

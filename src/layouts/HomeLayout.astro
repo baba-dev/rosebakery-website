@@ -15,3 +15,4 @@ interface Props {locale:Locale}
 const {locale}=Astro.props;
 ---
 <BaseLayout locale={locale} title={site.name[locale]}><div class="home"><Preloader/><HomeHeader locale={locale}/><main id="main" data-experience="static"><HomeHero locale={locale}/><Ticker locale={locale}/><Chapter locale={locale} chapter="dough"/><Chapter locale={locale} chapter="fire"/><Chapter locale={locale} chapter="finish"/><Prestige locale={locale}/><Collection locale={locale}/><Finale locale={locale}/></main><SiteFooter locale={locale}/></div></BaseLayout>
+<script>import('../experience/index').then(m=>m.boot()).catch(()=>{})</script>

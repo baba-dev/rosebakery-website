@@ -1,0 +1,36 @@
+import {readEnv,selectTier,tierConfig} from './capabilities';
+import {createScroll} from './scroll';
+import type {Ctx,Teardown} from './ctx';
+export type {Ctx,Teardown};
+export async function boot():Promise<void>{
+ const root=document.documentElement;
+ const main=document.querySelector<HTMLElement>('main[data-experience]');
+ if(!main)return;
+ const teardowns:Teardown[]=[];
+ try{
+  const tier=selectTier(readEnv(window));
+  const cfg=tierConfig(tier);
+  if(tier==='css'){main.dataset.experience='css';return}
+  root.classList.add('js-experience');
+  const scroll=createScroll(cfg);
+  teardowns.push(()=>scroll.destroy());
+  const ctx:Ctx={tier,cfg,stage:null,scroll,locale:root.lang==='ar'?'ar':'en',dir:root.dir==='rtl'?'rtl':'ltr'};
+  const onClick=(event:MouseEvent)=>{
+   const link=(event.target as Element|null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+   if(!link||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.button!==0)return;
+   const hash=link.getAttribute('href')??'';
+   if(hash.length<2||!document.querySelector(hash))return;
+   event.preventDefault();
+   history.pushState(null,'',hash);
+   ctx.scroll.scrollTo(hash);
+  };
+  document.addEventListener('click',onClick);
+  teardowns.push(()=>document.removeEventListener('click',onClick));
+  window.addEventListener('pagehide',()=>teardowns.splice(0).reverse().forEach(t=>t()),{once:true});
+  main.dataset.experience=tier;
+ }catch{
+  teardowns.splice(0).reverse().forEach(t=>{try{t()}catch{/* keep static page */}});
+  root.classList.remove('js-experience');
+  main.dataset.experience='static';
+ }
+}
