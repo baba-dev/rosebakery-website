@@ -1,5 +1,8 @@
 :root {
- --forest: #111f15; --green: #1d3828; --ivory: #eddfca; --espresso: #39271d; --gold: #a88b59; --terracotta: #a46253; --flour: #f8f3ea; --cocoa: #24160f;
+ --rose: #d297a1; --rose-bag: #e9a3a9; --cream: #f2e8cf; --ivory: #f8f5ec; --ink: #1a1214;
+ --foil: linear-gradient(100deg,#c98b8b 20%,#fbe3d6 40%,#e0a39a 50%,#fbe3d6 60%,#c98b8b 80%);
+ --font-display-en: 'Bodoni Moda',serif; --font-body-en: 'Manrope',sans-serif;
+ --forest: #111f15; --green: #1d3828; --espresso: #39271d; --gold: #a88b59; --terracotta: #a46253; --flour: #f8f3ea; --cocoa: #24160f;
  --color-forest-950:var(--forest); --color-forest-800:var(--green); --color-ivory-200:var(--ivory); --color-espresso-900:var(--espresso);
  --surface-editorial:var(--ivory); --surface-inverse:var(--forest); --surface-botanical:var(--green); --text-editorial:var(--espresso); --text-inverse:var(--flour); --accent-decoration:var(--gold); --focus-color:currentColor;
  --space-100:.25rem; --space-200:.5rem; --space-300:.75rem; --space-400:1rem; --space-600:1.5rem; --space-800:2rem; --space-1200:3rem; --space-1600:4rem; --space-2400:6rem; --space-3200:8rem;
