@@ -13,11 +13,15 @@ function focusOf(element:HTMLElement):[number,number]{
  const [x,y]=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);
  return [Number.isFinite(x)?x:.5,Number.isFinite(y)?y:.5];
 }
-function radiusOf(element:HTMLElement):[number,number,number,number]{
+function radiusOf(element:HTMLElement,scale=1):[number,number,number,number]{
  const s=getComputedStyle(element);
  const r=(v:string)=>Math.max(0,parseFloat(v)||0);
+ const tl=r(s.borderTopLeftRadius),tr=r(s.borderTopRightRadius),br=r(s.borderBottomRightRadius),bl=r(s.borderBottomLeftRadius);
+ // CSS scales all radii down together when neighbouring ones would overlap; mirror that so arches stay semicircles.
+ const w=element.offsetWidth||1,h=element.offsetHeight||1;
+ const f=Math.min(1,tl+tr>0?w/(tl+tr):1,bl+br>0?w/(bl+br):1,tl+bl>0?h/(tl+bl):1,tr+br>0?h/(tr+br):1);
  // order expected by the shader: top-right, bottom-right, top-left, bottom-left
- return [r(s.borderTopRightRadius),r(s.borderBottomRightRadius),r(s.borderTopLeftRadius),r(s.borderBottomLeftRadius)];
+ return [tr*f*scale,br*f*scale,tl*f*scale,bl*f*scale];
 }
 export class GLStage {
  private renderer:Renderer;
@@ -130,7 +134,7 @@ export class GLStage {
    const near=rect.width>0&&rect.height>0&&rect.bottom>-vh*MARGIN&&rect.top<vh*(1+MARGIN);
    p.mesh.visible=near;
    if(!near)return;
-   if(el.hasAttribute('data-gl-live'))p.radius=radiusOf(el);
+   if(el.hasAttribute('data-gl-live'))p.radius=radiusOf(el,rect.width/(el.offsetWidth||1));
    const u=p.program.uniforms;
    u.uRect.value=[rect.left,rect.top,rect.width,rect.height];
    u.uView.value=[vw,vh];

@@ -1,2 +1,4 @@
+> **Superseded (10 December 2026).** The homepage is rebuilt as a scroll-driven OGL experience: see `docs/superpowers/specs/2026-12-10-homepage-rebuild-design.md`. The rules below (opt-in motion, no scroll hijacking, one scene at a time, 30 fps canvas) no longer apply to the homepage; they are kept for history.
+
 # Progressive motion
 Static HTML is always visible. Optional scene enhancement uses data-scene and data-motion hooks. Future GSAP/Three modules register a start/pause/dispose contract; start and pause must be idempotent. Observe viewport and page visibility, respect reduced-motion and save-data, release listeners and GPU resources. Never scroll hijack. Decorative canvas pointer-events:none and aria-hidden. No WebGL runtime or cinematic autoplay in B01. Later loops longer than five seconds require pause controls where applicable.

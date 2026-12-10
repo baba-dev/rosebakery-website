@@ -11,7 +11,7 @@
     "check": "astro check",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:e2e": "playwright test",
-    "validate:build": "node scripts/validate-build.mjs",
+    "validate:build": "node scripts/validate-build.mjs && node scripts/validate-budget.mjs",
     "brief": "node --experimental-strip-types scripts/content-brief.mjs",
     "format:check": "prettier --check docs/project-decisions.md"
   },
