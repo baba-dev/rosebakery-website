@@ -30,9 +30,14 @@ export function mountStage(cfg:TierConfig,scroll:ScrollHandle,dir:'ltr'|'rtl'):M
 }
 async function sourceOf(img:HTMLImageElement|null):Promise<string|null>{
  if(!img)return null;
- if(img.currentSrc)return img.currentSrc;
- img.loading='eager';
- try{await img.decode()}catch{return null}
+ if(!img.complete){
+  // Let the browser's own lazy loading pick the responsive file; force it only if that stalls.
+  await Promise.race([new Promise<void>(resolve=>img.addEventListener('load',()=>resolve(),{once:true})),new Promise<void>(resolve=>setTimeout(resolve,2500))]);
+  if(!img.complete||!img.currentSrc){
+   img.loading='eager';
+   try{await img.decode()}catch{return null}
+  }
+ }
  return img.currentSrc||null;
 }
 async function addScene(stage:GLStage,element:HTMLElement,dir:'ltr'|'rtl'):Promise<void>{
