@@ -19,9 +19,9 @@ for(const locale of ['en','ar'])for(const slug of slugs){
   'property="og:image" content="'+origin+'/social-card.png"',
   'name="twitter:card" content="summary_large_image"',
   'href="/favicon.png"',
-  'href="/apple-touch-icon.png"',
-  'data-url="'+url+'"'
+  'href="/apple-touch-icon.png"'
  ])assert.ok(html.includes(expected),path+': '+expected);
+ assert.doesNotMatch(html,/data-share-chip|data-native-share|data-copy-share/);
  assert.equal((html.match(/<title>/g)||[]).length,1,path);
  assert.equal((html.match(/name="description"/g)||[]).length,1,path);
  const ld=html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);
@@ -45,4 +45,4 @@ assert.doesNotMatch(robots,/^Sitemap:/mi);
 assert.match(readFileSync('dist/_headers','utf8'),/X-Robots-Tag: noindex, nofollow/);
 assert.doesNotMatch(readFileSync('dist/sitemap.xml','utf8'),/<loc>/);
 assert.match(readFileSync('dist/llms.txt','utf8'),/in preparation/);
-console.log('Search metadata, brand assets, draft indexing safeguards and share links passed');
+console.log('Search metadata, brand assets, draft indexing safeguards and absence of share UI passed');
