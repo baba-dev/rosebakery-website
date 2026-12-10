@@ -5,6 +5,7 @@ import {mountStage} from './gl/mount';
 import {mount as mountHero} from './choreography/hero';
 import {mount as mountChapters} from './choreography/chapters';
 import {mount as mountCollection} from './choreography/collection';
+import {mount as mountFinale} from './choreography/finale';
 import type {Ctx,Teardown} from './ctx';
 export type {Ctx,Teardown};
 export async function boot():Promise<void>{
@@ -43,7 +44,7 @@ export async function boot():Promise<void>{
   teardowns.push(()=>document.removeEventListener('click',onClick));
   window.addEventListener('pagehide',()=>teardowns.splice(0).reverse().forEach(t=>t()),{once:true});
   if(main.dataset.experience!=='dom')main.dataset.experience=tier;
-  for(const mod of [mountHero,mountChapters,mountCollection]){try{teardowns.push(mod(ctx))}catch{/* module failure leaves the static page for that block */}}
+  for(const mod of [mountHero,mountChapters,mountCollection,mountFinale]){try{teardowns.push(mod(ctx))}catch{/* module failure leaves the static page for that block */}}
   const preloader=document.querySelector<HTMLElement>('[data-preloader]');
   const heroImage=document.querySelector<HTMLImageElement>('#hero img');
   if(preloader){

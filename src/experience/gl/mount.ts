@@ -24,6 +24,7 @@ export function mountStage(cfg:TierConfig,scroll:ScrollHandle,dir:'ltr'|'rtl'):M
  },{rootMargin:'150% 0px'});
  document.querySelectorAll<HTMLElement>('[data-gl-scene]').forEach(el=>observer.observe(el));
  const petals=cfg.particles>0?new Particles(stage,'petals',Math.round(cfg.particles*0.7)):null;
+ petals?.setIntensity(.55);
  if(petals)document.documentElement.classList.add('gl-particles');
  stage.start();
  return {stage,teardown:()=>{petals?.dispose();document.documentElement.classList.remove('gl-particles');observer.disconnect();stopScroll();stage.dispose();canvas.remove()}};

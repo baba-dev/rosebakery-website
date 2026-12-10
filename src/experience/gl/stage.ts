@@ -22,6 +22,7 @@ function radiusOf(element:HTMLElement):[number,number,number,number]{
 export class GLStage {
  private renderer:Renderer;
  readonly scene=new Transform();
+ readonly layers=new Map<string,{setIntensity(n:number):void;setEnergy(n:number):void}>();
  private frameCallbacks=new Set<(time:number,dt:number)=>void>();
  private particles=0;
  private vel=0;

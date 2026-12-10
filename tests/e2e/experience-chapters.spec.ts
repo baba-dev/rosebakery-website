@@ -49,3 +49,25 @@ test('the css tier has no pinned elements',async({browser})=>{
  await expect(page.locator('.pin-spacer')).toHaveCount(0);
  await context.close();
 });
+test('no approved quotes means no #quotes band in the DOM',async({page})=>{
+ await boot(page);
+ await expect(page.locator('#quotes')).toHaveCount(0);
+});
+test('finale wordmark and CTA arrive visible with a petal burst flag',async({page})=>{
+ await boot(page);
+ await page.keyboard.press('End');
+ await expect(page.locator('#finale')).toHaveAttribute('data-arrived','',{timeout:10000});
+ await expect(page.locator('.finale-logo')).toBeVisible();
+ await expect(page.locator('.finale .btn')).toBeVisible();
+ await expect.poll(()=>page.locator('.finale-logo').evaluate(el=>Number(getComputedStyle(el).opacity)),{timeout:8000}).toBeGreaterThan(0.95);
+});
+test('full tier with a fine pointer enables card refraction; lite does not',async({page,browser})=>{
+ await boot(page);
+ await expect(page.locator('#collection')).toHaveAttribute('data-gl-refraction','on');
+ const context=await browser.newContext();const lite=await context.newPage();
+ await lite.addInitScript(`Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>2});Object.defineProperty(navigator,'deviceMemory',{get:()=>2});`);
+ await lite.goto('/');
+ await expect(lite.locator('main[data-experience]')).toHaveAttribute('data-experience','lite',{timeout:12000});
+ await expect(lite.locator('#collection')).not.toHaveAttribute('data-gl-refraction',/.*/);
+ await context.close();
+});

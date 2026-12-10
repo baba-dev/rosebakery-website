@@ -197,3 +197,13 @@ canvas[data-gl]{position:fixed;inset:0;inline-size:100vw;block-size:100vh;pointe
 .collection[data-layout=rail] .card{flex:0 0 clamp(15rem,22vw,20rem)}
 .js-experience .card:hover{transform:none}
 .js-experience .card{transform-style:preserve-3d}
+
+/* Finale foil sweep: a rose-gold band masked by the wordmark itself */
+.finale{--foil:-.3}
+.finale-mark{position:relative;display:inline-block}
+.finale-mark .foil{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(/brand/rose-logo-transparent.webp) center/contain no-repeat;mask:url(/brand/rose-logo-transparent.webp) center/contain no-repeat;background:linear-gradient(105deg,transparent 35%,#f6d2c4 47%,#e0a97f 50%,#f6d2c4 53%,transparent 65%) calc(var(--foil)*100% - 50%) 0/220% 100% no-repeat;mix-blend-mode:screen}
+/* Card refraction: pointer-following glass highlight and split text shadow */
+[data-gl-refraction] .card{position:relative;overflow:hidden}
+[data-gl-refraction] .card::before{content:"";position:absolute;inset:0;background:radial-gradient(190px circle at var(--mx,50%) var(--my,50%),rgb(233 163 169/.42),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none}
+[data-gl-refraction] .card:hover::before{opacity:1}
+[data-gl-refraction] .card h3,[data-gl-refraction] .card .price{text-shadow:calc(var(--dx,0)*2px) calc(var(--dy,0)*2px) 0 rgb(233 163 169/.45),calc(var(--dx,0)*-2px) calc(var(--dy,0)*-2px) 0 rgb(150 190 255/.28)}

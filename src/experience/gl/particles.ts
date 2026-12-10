@@ -50,7 +50,11 @@ export class Particles {
  private program:Program;
  private off:()=>void;
  readonly count:number;
+ private energy=1;
+ private clock=0;
+ private kind:string;
  constructor(private stage:GLStage,kind:'petals'|'flour',count:number){
+  this.kind=kind;
   const gl=stage.gl;
   this.count=Math.max(0,Math.min(Math.floor(count),stage.particleBudget()));
   const seed=new Float32Array(this.count*4);
@@ -61,12 +65,15 @@ export class Particles {
   }});
   this.mesh=new Mesh(gl,{mode:gl.POINTS,geometry,program:this.program,frustumCulled:false});
   this.mesh.setParent(stage.scene);
-  this.off=stage.onFrame(time=>{this.program.uniforms.uTime.value=time});
+  this.off=stage.onFrame((_time,dt)=>{this.clock+=dt*this.energy;this.program.uniforms.uTime.value=this.clock});
+  stage.layers.set(kind,this);
   stage.report('glParticles',String(stage.particleTotal(this.count)));
  }
+ setEnergy(n:number):void{this.energy=Math.max(0,n)}
  setIntensity(n:number):void{this.program.uniforms.uIntensity.value=Math.min(1,Math.max(0,n))}
  dispose():void{
   this.off();
+  if(this.stage.layers.get(this.kind)===this)this.stage.layers.delete(this.kind);
   this.mesh.setParent(null);
   const gl=this.stage.gl;
   this.mesh.geometry.attributes&&Object.values(this.mesh.geometry.attributes).forEach(a=>{if(a.buffer)gl.deleteBuffer(a.buffer)});
