@@ -17,6 +17,8 @@ export async function boot():Promise<void>{
   const scroll=createScroll(cfg);
   teardowns.push(()=>scroll.destroy());
   const ctx:Ctx={tier,cfg,stage:null,scroll,locale:root.lang==='ar'?'ar':'en',dir:root.dir==='rtl'?'rtl':'ltr'};
+  let preloading=false;
+  let pendingHash:string|null=null;
   const onClick=(event:MouseEvent)=>{
    const link=(event.target as Element|null)?.closest<HTMLAnchorElement>('a[href^="#"]');
    if(!link||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.button!==0)return;
@@ -24,6 +26,7 @@ export async function boot():Promise<void>{
    if(hash.length<2||!document.querySelector(hash))return;
    event.preventDefault();
    history.pushState(null,'',hash);
+   if(preloading){pendingHash=hash;return}
    ctx.scroll.scrollTo(hash);
   };
   if(cfg.gl){
@@ -38,10 +41,13 @@ export async function boot():Promise<void>{
   const preloader=document.querySelector<HTMLElement>('[data-preloader]');
   const heroImage=document.querySelector<HTMLImageElement>('#hero img');
   if(preloader){
+   preloading=true;
    scroll.lenis?.stop();
    const assets=[heroImage?.currentSrc||heroImage?.src||'','/brand/rose-logo-transparent.webp'].filter(Boolean);
    await runPreloader(preloader,assets,tier);
+   preloading=false;
    scroll.lenis?.start();
+   if(pendingHash){scroll.scrollTo(pendingHash);pendingHash=null}
   }
  }catch{
   teardowns.splice(0).reverse().forEach(t=>{try{t()}catch{/* keep static page */}});
