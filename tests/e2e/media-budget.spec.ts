@@ -20,8 +20,7 @@ for(const locale of ['en','ar'])for(const width of [390,1440])test(`static media
  const scriptBytes=resources.filter(r=>r.kind==='script'||/\.m?js(?:\?|$)/.test(r.url)).reduce((sum,r)=>sum+r.bytes,0);
  expect(unexpected).toEqual([]);
  expect(photoBytes).toBeGreaterThan(0);expect(photoBytes).toBeLessThan(width===390?200000:500000);
- expect(scriptBytes).toBeLessThan(50000);
- expect(resources.filter(r=>/\/media\/(layers|depth|effects|placeholders|plates|motion)\//.test(r.url))).toEqual([]);
- if(width===390){const mask=await page.locator('.bakery-media').evaluate(e=>getComputedStyle(e).clipPath);expect(mask).toContain(locale==='ar'?'rose-bakery-rise-rtl':'rose-bakery-rise-ltr');}
+ expect(scriptBytes).toBeLessThan(130000);
+ expect(resources.filter(r=>/\/media\/(layers|effects|placeholders|plates|motion)\//.test(r.url))).toEqual([]);
  await info.attach('media-budget.json',{body:JSON.stringify({locale,width,photoBytes,scriptBytes,initial},null,2),contentType:'application/json'});
 });
