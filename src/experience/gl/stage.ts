@@ -3,7 +3,7 @@ import {gsap} from 'gsap';
 import type {TierConfig} from '../capabilities';
 import {loadTexture,clearTextures} from './textures';
 import {vertex,fragment} from './shaders';
-export interface PlaneOptions {element:HTMLElement;src:string;depth?:string;grade?:'rose'|'none';velocity?:boolean}
+export interface PlaneOptions {element:HTMLElement;src:string;depth?:string;next?:string;grade?:'rose'|'none';velocity?:boolean}
 export interface PlaneHandle {setProgress(p:number):void;setUniform(name:string,value:number):void;remove():void}
 interface PlaneState {opts:PlaneOptions;mesh:Mesh;program:Program;manualProgress:number|null;focus:[number,number];radius:[number,number,number,number];removed:boolean}
 const MARGIN=0.5;
@@ -21,17 +21,20 @@ function radiusOf(element:HTMLElement):[number,number,number,number]{
 }
 export class GLStage {
  private renderer:Renderer;
- private scene=new Transform();
+ readonly scene=new Transform();
+ private frameCallbacks=new Set<(time:number,dt:number)=>void>();
+ private particles=0;
+ private vel=0;
+ private velTarget=0;
  private planes=new Set<PlaneState>();
  private running=false;
  private lost=false;
  private frames=0;
- private velocity=0;
- private readonly onLost=(e:Event)=>{e.preventDefault();this.lost=true;this.halt();this.canvas.dataset.glState='lost'};
+  private readonly onLost=(e:Event)=>{e.preventDefault();this.lost=true;this.halt();this.canvas.dataset.glState='lost'};
  private readonly onRestored=()=>{this.rebuild();this.lost=false;if(!document.hidden)this.start();else this.canvas.dataset.glState='paused'};
  private readonly onVisibility=()=>{if(this.lost)return;if(document.hidden)this.stop();else this.start()};
  private readonly onResize=()=>{this.renderer.setSize(innerWidth,innerHeight);this.planes.forEach(p=>{p.radius=radiusOf(p.opts.element);p.focus=focusOf(p.opts.element)})};
- constructor(private canvas:HTMLCanvasElement,private cfg:TierConfig){
+ constructor(private canvas:HTMLCanvasElement,readonly cfg:TierConfig){
   this.renderer=this.createRenderer();
   canvas.addEventListener('webglcontextlost',this.onLost);
   canvas.addEventListener('webglcontextrestored',this.onRestored);
@@ -39,8 +42,14 @@ export class GLStage {
   window.addEventListener('resize',this.onResize);
   canvas.dataset.glState='paused';
   canvas.dataset.glFrames='0';
+  canvas.dataset.glDistortion=cfg.distortion?'on':'off';
+  canvas.dataset.glVelocity='0';
  }
  get contextLost():boolean{return this.lost}
+ get gl(){return this.renderer.gl}
+ report(key:string,value:string):void{this.canvas.dataset[key]=value}
+ particleTotal(delta:number):number{this.particles=Math.max(0,this.particles+delta);return this.particles}
+ onFrame(cb:(time:number,dt:number)=>void):()=>void{this.frameCallbacks.add(cb);return ()=>{this.frameCallbacks.delete(cb)}}
  private createRenderer():Renderer{
   const r=new Renderer({canvas:this.canvas,alpha:true,antialias:false,depth:false,dpr:Math.min(window.devicePixelRatio||1,this.cfg.dprCap)});
   r.setSize(innerWidth,innerHeight);
@@ -49,22 +58,22 @@ export class GLStage {
  }
  async add(o:PlaneOptions):Promise<PlaneHandle>{
   const gl=this.renderer.gl;
-  const loads:Promise<Texture|null>[]=[loadTexture(gl,o.src),o.depth?loadTexture(gl,o.depth):Promise.resolve(null)];
-  let map:Texture|null,depth:Texture|null;
-  try{[map,depth]=await Promise.all(loads)}catch(error){o.element.removeAttribute('data-gl-ready');throw error}
+  const loads:Promise<Texture|null>[]=[loadTexture(gl,o.src),o.depth?loadTexture(gl,o.depth):Promise.resolve(null),o.next?loadTexture(gl,o.next):Promise.resolve(null)];
+  let map:Texture|null,depth:Texture|null,next:Texture|null;
+  try{[map,depth,next]=await Promise.all(loads)}catch(error){o.element.removeAttribute('data-gl-ready');throw error}
   if(!map||this.renderer.gl!==gl)throw new Error('stage changed while loading');
   const image=map.image as HTMLImageElement;
   const program=new Program(gl,{
    vertex,fragment,transparent:true,cullFace:null,depthTest:false,depthWrite:false,
    uniforms:{
-    tMap:{value:map},tDepth:{value:depth??map},
+    tMap:{value:map},tDepth:{value:depth??map},tNext:{value:next??map},
     uImage:{value:[image.naturalWidth||1,image.naturalHeight||1]},
     uRect:{value:[0,0,1,1]},uView:{value:[innerWidth,innerHeight]},uSize:{value:[1,1]},
     uFocus:{value:[.5,.5]},uRadius:{value:[0,0,0,0]},
-    uProgress:{value:.5},uGrade:{value:o.grade==='rose'?1:0},uHasDepth:{value:depth?1:0},uReveal:{value:1},uVelocity:{value:0}
+    uProgress:{value:.5},uGrade:{value:o.grade==='rose'?1:0},uHasDepth:{value:depth?1:0},uReveal:{value:1},uVelocity:{value:0},uLiquid:{value:0},uFoil:{value:-1}
    }
   });
-  const mesh=new Mesh(gl,{geometry:new Plane(gl,{widthSegments:1,heightSegments:1}),program,frustumCulled:false});
+  const mesh=new Mesh(gl,{geometry:new Plane(gl,{widthSegments:20,heightSegments:20}),program,frustumCulled:false});
   mesh.visible=false;
   mesh.setParent(this.scene);
   const state:PlaneState={opts:o,mesh,program,manualProgress:null,focus:focusOf(o.element),radius:radiusOf(o.element),removed:false};
@@ -76,7 +85,7 @@ export class GLStage {
    remove:()=>{state.removed=true;this.planes.delete(state);mesh.setParent(null);o.element.removeAttribute('data-gl-ready')}
   };
  }
- setScroll(_y:number,velocity:number):void{this.velocity=velocity}
+ setScroll(_y:number,velocity:number):void{if(this.cfg.distortion)this.velTarget=Math.max(-1,Math.min(1,velocity/40))}
  start():void{
   if(this.running||this.lost)return;
   this.running=true;
@@ -92,7 +101,12 @@ export class GLStage {
   this.running=false;
   gsap.ticker.remove(this.tick);
  }
- private tick=():void=>{
+ private tick=(time:number,deltaTime:number):void=>{
+  const dt=Math.max(0,deltaTime)/1000;
+  this.velTarget*=Math.exp(-dt/0.2);
+  this.vel+=(this.velTarget-this.vel)*(1-Math.exp(-dt/0.1));
+  if(Math.abs(this.vel)<0.001)this.vel=0;
+  this.frameCallbacks.forEach(cb=>cb(time,dt));
   const vw=innerWidth,vh=innerHeight;
   let drawn=false;
   this.planes.forEach(p=>{
@@ -108,10 +122,11 @@ export class GLStage {
    u.uFocus.value=p.focus;
    u.uRadius.value=p.radius;
    u.uProgress.value=p.manualProgress??Math.min(1,Math.max(0,(vh-rect.top)/(vh+rect.height)));
-   if(p.opts.velocity)u.uVelocity.value=this.velocity;
+   if(p.opts.velocity!==false)u.uVelocity.value=this.vel;
    drawn=true;
   });
-  if(!drawn)return;
+  this.canvas.dataset.glVelocity=this.vel.toFixed(3);
+  if(!drawn&&this.particles===0)return;
   this.renderer.render({scene:this.scene,sort:false,frustumCull:false});
   this.frames++;
   this.canvas.dataset.glFrames=String(this.frames);

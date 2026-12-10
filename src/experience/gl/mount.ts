@@ -3,6 +3,7 @@ import type {ScrollHandle} from '../scroll';
 import type {SceneId} from '../../content/media.ts';
 import {depthFor} from '../assets';
 import {GLStage} from './stage';
+import {Particles} from './particles';
 export interface Mounted {stage:GLStage;teardown:()=>void}
 export function mountStage(cfg:TierConfig,scroll:ScrollHandle,dir:'ltr'|'rtl'):Mounted|null{
  const host=document.querySelector<HTMLElement>('.home');
@@ -22,8 +23,9 @@ export function mountStage(cfg:TierConfig,scroll:ScrollHandle,dir:'ltr'|'rtl'):M
   }
  },{rootMargin:'150% 0px'});
  document.querySelectorAll<HTMLElement>('[data-gl-scene]').forEach(el=>observer.observe(el));
+ const petals=cfg.particles>0?new Particles(stage,'petals',cfg.particles):null;
  stage.start();
- return {stage,teardown:()=>{observer.disconnect();stopScroll();stage.dispose();canvas.remove()}};
+ return {stage,teardown:()=>{petals?.dispose();observer.disconnect();stopScroll();stage.dispose();canvas.remove()}};
 }
 function addScene(stage:GLStage,element:HTMLElement,dir:'ltr'|'rtl'):void{
  const scene=element.dataset.glScene as SceneId;
