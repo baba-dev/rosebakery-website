@@ -4,9 +4,9 @@ import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
 import {media} from '../../content/media';
 import {homeContent} from '../../content/home';
 import type {Locale} from '../../content/site';
+import {splitWords} from '../../experience/split';
 interface Props {locale:Locale}
 const {locale}=Astro.props;const c=homeContent[locale].hero;const ar=locale==='ar';
-const words=(t:string)=>t.split(/\s+/).filter(Boolean);
 ---
 <FullBleedSection id="hero" scene="hero" class="px hero" label={c.eyebrow.text}>
  <div class="media-stage hero-media" data-gl-scene="hero"><ArtDirectedPicture media={media.hero} eager/></div>
@@ -15,7 +15,7 @@ const words=(t:string)=>t.split(/\s+/).filter(Boolean);
  <span class="r-ball hero-ball" aria-hidden="true"></span>
  <div class="hero-copy">
   <p class="eyebrow" data-content-id="hero.eyebrow">{c.eyebrow.text}</p>
-  <h1 class="hl" data-split>{c.headline.map((l,i)=><span class="line" data-content-id={`hero.headline.${i}`}><span class="line-inner">{words(l.text).map(w=><span class="w">{w}{' '}</span>)}</span></span>)}</h1>
+  <h1 class="hl" data-split>{c.headline.map((l,i)=><span class="line" data-content-id={`hero.headline.${i}`}><span class="line-inner">{splitWords(l.text).map(w=><span class="w">{w}{' '}</span>)}</span></span>)}</h1>
   <p class="lede" data-content-id="hero.lede">{c.lede.text}</p>
   <div class="cta-row"><a class="btn btn-solid" href="#collection" data-content-id="hero.cta">{c.cta.text}</a><a class="btn btn-ghost" href="#chapter-dough" data-content-id="hero.ctaStory">{c.ctaStory.text}</a></div>
  </div>

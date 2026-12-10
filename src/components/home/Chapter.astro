@@ -4,6 +4,7 @@ import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
 import {media} from '../../content/media';
 import {homeContent} from '../../content/home';
 import type {Locale} from '../../content/site';
+import {splitWords} from '../../experience/split';
 interface Props {locale:Locale;chapter:'dough'|'fire'|'finish'}
 const {locale,chapter}=Astro.props;
 const scene={dough:'story',fire:'pastry',finish:'bakery'}[chapter] as 'story'|'pastry'|'bakery';
@@ -15,7 +16,7 @@ const title=c.title.text;
   <div class="chapter-media" data-gl-scene={scene}><ArtDirectedPicture media={media[scene]}/></div>
   <div class="chapter-copy">
    <p class="eyebrow" data-content-id={`chapters.${chapter}.kicker`}>{c.kicker.text}</p>
-   <h2 class="sh" data-split data-content-id={`chapters.${chapter}.title`}>{title.split(/\s+/).filter(Boolean).map(w=><span class="w">{w}{' '}</span>)}</h2>
+   <h2 class="sh" data-split data-content-id={`chapters.${chapter}.title`}>{splitWords(title).map(w=><span class="w">{w}{' '}</span>)}</h2>
    <span class="rule" aria-hidden="true"></span>
    <p class="sp" data-content-id={`chapters.${chapter}.body`}>{c.body.text}</p>
   </div>
