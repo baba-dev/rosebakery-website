@@ -16,3 +16,5 @@ assert.ok(!existsSync('dist/media/masters'));assert.ok(!existsSync('dist/media/l
 const motion=JSON.parse(readFileSync('media/generated/motion.json','utf8'));const plates=JSON.parse(readFileSync('media/generated/plates.json','utf8'));for(const file of [...Object.values(motion).flatMap(x=>Object.values(x.files)),...Object.values(plates)]){const path='dist'+file.src;assert.ok(existsSync(path),path);assert.equal(statSync(path).size,file.bytes);}
 assert.ok(!existsSync('dist/media/plate-masks'));assert.ok(!existsSync('dist/media/clean-plate-candidates'));
 console.log('Static route, scene, locale, indexing and asset-size gates passed');
+
+await import('./validate-search.mjs');
