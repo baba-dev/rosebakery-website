@@ -16,6 +16,7 @@ for(const prefix of ['','ar/']){const visit=readFileSync('dist/'+prefix+'visit/i
  for(const needle of ['https://maps.app.goo.gl/68tLZ38sqnpH6KcC7','https://maps.app.goo.gl/qeSipxcCkojDv9ck6','destination=23.5865625,58.4226875','destination=23.6113274,58.4948924','https://wa.me/96871718871"','mailto:sales@rosebakery.co','https://www.instagram.com/rosebakery.om','https://www.facebook.com/rosebakery.om'])assert.ok(visit.includes(needle),prefix+'visit '+needle);
  assert.equal((visit.match(/data-branch=/g)||[]).length,2,'branch cards');
  const home=readFileSync('dist/'+prefix+'index.html','utf8');assert.ok(home.includes('maps.app.goo.gl/68tLZ38sqnpH6KcC7')||home.includes('destination=23.5865625'),'finale branch link');assert.doesNotMatch(home,/Address to come|العنوان قريبًا/);}
+for(const prefix of ['','ar/'])for(const route of ['','visit/','catalogue/'])assert.ok(readFileSync('dist/'+prefix+route+'index.html','utf8').includes('class="wa-fab"'),prefix+route+' floating WhatsApp button');
 assert.ok(!existsSync('dist/media/masters'));assert.ok(!existsSync('dist/media/layer-masters'));
 const motion=JSON.parse(readFileSync('media/generated/motion.json','utf8'));const plates=JSON.parse(readFileSync('media/generated/plates.json','utf8'));for(const file of [...Object.values(motion).flatMap(x=>Object.values(x.files)),...Object.values(plates)]){const path='dist'+file.src;assert.ok(existsSync(path),path);assert.equal(statSync(path).size,file.bytes);}
 assert.ok(!existsSync('dist/media/plate-masks'));assert.ok(!existsSync('dist/media/clean-plate-candidates'));
