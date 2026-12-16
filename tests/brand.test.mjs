@@ -11,6 +11,8 @@ const BRAND_FILES=[
  'src/components/visit/Door.astro',
  'src/components/visit/Reach.astro',
  'src/styles/visit.css',
+ 'src/experience/choreography/visit.ts',
+ 'src/experience/choreography/burst.ts',
 ];
 const ALLOWED=new Set(['#e9a3a9','#d297a1','#f6c8cb','#f8f5ec','#f2e8cf','#1a1214','#6b5560','#fff','#ffffff']);
 const files=()=>{

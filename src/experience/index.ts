@@ -6,12 +6,13 @@ import {mount as mountHero} from './choreography/hero';
 import {mount as mountChapters} from './choreography/chapters';
 import {mount as mountCollection} from './choreography/collection';
 import {mount as mountFinale} from './choreography/finale';
+import {mount as mountVisit} from './choreography/visit';
 import {pageModules,pageOf} from './pages';
 import type {Ctx,Teardown} from './ctx';
 export type {Ctx,Teardown};
 const mounts:Record<string,(ctx:Ctx)=>Teardown>={
  hero:mountHero,chapters:mountChapters,collection:mountCollection,finale:mountFinale,
- visit:()=>()=>{},// replaced by the visit choreography module in Task 5
+ visit:mountVisit,
  fab:()=>()=>{}// replaced by the floating WhatsApp button module in Task 7
 };
 export async function boot():Promise<void>{

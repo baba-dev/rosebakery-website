@@ -79,6 +79,8 @@ export class GLStage {
   try{[map,depth,next]=await Promise.all(loads)}catch(error){o.element.removeAttribute('data-gl-ready');throw error}
   if(!map||this.renderer.gl!==gl)throw new Error('stage changed while loading');
   const image=map.image as HTMLImageElement;
+  // A texture with no intrinsic size uploads nothing; keep the <img> visible instead of hiding it behind a blank plane.
+  if(!(image.naturalWidth>0&&image.naturalHeight>0))throw new Error('texture has no intrinsic size');
   const program=new Program(gl,{
    vertex,fragment,transparent:true,cullFace:null,depthTest:false,depthWrite:false,
    uniforms:{

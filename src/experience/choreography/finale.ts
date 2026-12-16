@@ -1,6 +1,7 @@
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import type {Ctx,Teardown} from '../ctx';
+import {petalBurst} from './burst';
 export function mount(ctx:Ctx):Teardown{
  const cleanups:Array<()=>void>=[];
  const scope=gsap.context(()=>{
@@ -27,12 +28,7 @@ export function mount(ctx:Ctx):Teardown{
     if(logo){
      tl.fromTo(finale,{'--foil':-.3},{'--foil':1.3,duration:1.6,ease:'power2.inOut'},.2);
     }
-    const petals=ctx.stage?.layers.get('petals');
-    if(petals){
-     const o={e:4,i:1};
-     petals.setEnergy(o.e);petals.setIntensity(o.i);
-     gsap.to(o,{e:1,i:.55,duration:3,ease:'power2.out',delay:.4,onUpdate:()=>{petals.setEnergy(o.e);petals.setIntensity(o.i)}});
-    }
+    petalBurst(ctx);
    };
    ScrollTrigger.create({trigger:finale,start:'top 70%',once:true,onEnter:arrive});
   }

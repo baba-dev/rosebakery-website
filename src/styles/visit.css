@@ -80,4 +80,6 @@
 
 /* Experience layer: GL planes draw under the page, so door backgrounds open up; desktop doors take a full screen to pin */
 .js-experience .door--corner{background:transparent}
+/* Reach us: once the choreography has armed the scene, the primary underline waits and draws on arrival */
+.reach[data-arm]:not([data-arrived]) .reach-line--primary::after{transform:scaleX(0)}
 @media(min-width:768px){.js-experience .door-pin{min-block-size:100svh}}
