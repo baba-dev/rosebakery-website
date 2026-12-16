@@ -1,6 +1,8 @@
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import type {Ctx,Teardown} from '../ctx';
+import {petalBurst} from './burst';
+import {attachMagnetic} from '../magnetic';
 export function mount(ctx:Ctx):Teardown{
  const cleanups:Array<()=>void>=[];
  const scope=gsap.context(()=>{
@@ -17,22 +19,22 @@ export function mount(ctx:Ctx):Teardown{
   const finale=document.querySelector<HTMLElement>('#finale');
   if(finale){
    const logo=finale.querySelector<HTMLElement>('.finale-logo');
-   const rest=finale.querySelectorAll('.finale-copy .sh,.finale-copy .btn,.finale-copy .address');
+   const rest=finale.querySelectorAll('.finale-copy .sh,.finale-copy .btn,.finale-copy p.address');
+   // The branch links fade word by word with opacity only, so they stay keyboard-focusable throughout.
+   const words=finale.querySelectorAll('.contact-finale .w');
    gsap.set([logo,...rest].filter(Boolean),{autoAlpha:0,y:30});
+   gsap.set(words,{opacity:0,y:14});
+   finale.querySelectorAll<HTMLElement>('.contact-finale a').forEach(a=>cleanups.push(attachMagnetic(a,ctx)));
    const arrive=()=>{
     finale.setAttribute('data-arrived','');
     const tl=gsap.timeline();
     if(logo)tl.to(logo,{autoAlpha:1,y:0,scale:1,duration:1,ease:'power3.out'},0).fromTo(logo,{scale:.88},{scale:1,duration:1.2,ease:'expo.out'},0);
     tl.to(rest,{autoAlpha:1,y:0,stagger:.14,duration:.8,ease:'power3.out'},.35);
+    tl.to(words,{opacity:1,y:0,stagger:.06,duration:.6,ease:'power3.out'},.9);
     if(logo){
      tl.fromTo(finale,{'--foil':-.3},{'--foil':1.3,duration:1.6,ease:'power2.inOut'},.2);
     }
-    const petals=ctx.stage?.layers.get('petals');
-    if(petals){
-     const o={e:4,i:1};
-     petals.setEnergy(o.e);petals.setIntensity(o.i);
-     gsap.to(o,{e:1,i:.55,duration:3,ease:'power2.out',delay:.4,onUpdate:()=>{petals.setEnergy(o.e);petals.setIntensity(o.i)}});
-    }
+    petalBurst(ctx);
    };
    ScrollTrigger.create({trigger:finale,start:'top 70%',once:true,onEnter:arrive});
   }

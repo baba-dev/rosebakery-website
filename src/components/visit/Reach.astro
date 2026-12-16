@@ -1,0 +1,31 @@
+---
+import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
+import {media} from '../../content/media';
+import {homeContent} from '../../content/home';
+import {site,contactCopy,whatsappContactUrl,type Locale} from '../../content/site';
+import {splitWords} from '../../experience/split';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const c=homeContent[locale].visit.reach;const t=contactCopy[locale];
+const wa=whatsappContactUrl();
+const ext={target:'_blank',rel:'noopener noreferrer'} as const;
+const social={target:'_blank',rel:'me noopener noreferrer'} as const;
+const lines=[
+ ...(wa?[{href:wa,label:t.whatsapp,value:site.phoneDisplay,attrs:ext,primary:true}]:[]),
+ {href:'mailto:'+site.email,label:t.email,value:site.email,attrs:{target:undefined,rel:undefined},primary:false},
+ {href:site.social.instagram,label:t.instagram,value:site.instagramHandle,attrs:social,primary:false},
+ {href:site.social.facebook,label:t.facebook,value:'rosebakery.om',attrs:social,primary:false}
+];
+---
+<section id="reach" class="px reach" data-reach data-fab-tuck aria-labelledby="reach-title">
+ <div class="finale-media reach-media" data-gl-scene="finale"><ArtDirectedPicture media={media.finale}/></div>
+ <div class="reach-copy">
+  <div class="reach-head">
+   <p class="eyebrow">{t.contact}</p>
+   <h2 id="reach-title" class="sh" data-split data-content-id="visit.reach.title">{splitWords(c.title.text).map(w=><span class="w">{w}{' '}</span>)}</h2>
+   <p class="reach-lede" data-content-id="visit.reach.lede">{c.lede.text}</p>
+  </div>
+  <ul class="reach-lines">
+   {lines.map(l=><li><a class:list={['reach-line',{'reach-line--primary':l.primary}]} href={l.href} data-primary={l.primary?'':undefined} {...l.attrs}><span class="reach-label">{l.label}</span><span class="reach-value" dir="ltr">{l.value}</span>{l.attrs.target&&<span class="visually-hidden"> {t.opensNewTab}</span>}</a></li>)}
+  </ul>
+ </div>
+</section>

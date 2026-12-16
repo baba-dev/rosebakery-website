@@ -1,0 +1,40 @@
+---
+import {site,contactCopy,whatsappContactUrl,type Locale} from '../../content/site';
+import {splitWords} from '../../experience/split';
+interface Props {locale:Locale;variant:'footer'|'finale'}
+const {locale,variant}=Astro.props;
+const t=contactCopy[locale];const wa=whatsappContactUrl();
+const ext={target:'_blank',rel:'noopener noreferrer'} as const;
+const hint=t.opensNewTab;
+const label=(b:(typeof site.branches)[number])=>t.branch+' '+b.name[locale];
+---
+{variant==='finale'&&
+ <nav class="contact-finale" aria-label={t.branches}>
+  {site.branches.map(b=><a href={b.directionsUrl} {...ext}><span class="cf-text">{splitWords(b.name[locale]).map(w=><span class="w">{w}{' '}</span>)}</span><span class="visually-hidden"> · {t.directions} {hint}</span></a>)}
+  {wa&&<a href={wa} {...ext}><span class="cf-text">{splitWords(t.whatsapp).map(w=><span class="w">{w}{' '}</span>)}</span><span class="visually-hidden"> {hint}</span></a>}
+ </nav>}
+{variant==='footer'&&
+ <div class="contact-footer">
+  <ul class="contact-branches" aria-label={t.branches}>{site.branches.map(b=><li><a href={b.mapUrl} {...ext}>{label(b)}<span class="visually-hidden"> · {t.viewMap} {hint}</span></a></li>)}</ul>
+  <ul class="contact-channels" aria-label={t.contact}>
+   {wa&&<li><a href={wa} {...ext}>{t.whatsapp}<span class="visually-hidden"> {hint}</span></a></li>}
+   <li><a href={'mailto:'+site.email}>{site.email}</a></li>
+   <li><a href={site.social.instagram} rel="me noopener noreferrer" target="_blank">{t.instagram}<span class="visually-hidden"> {hint}</span></a></li>
+   <li><a href={site.social.facebook} rel="me noopener noreferrer" target="_blank">{t.facebook}<span class="visually-hidden"> {hint}</span></a></li>
+  </ul>
+ </div>}
+<style is:global>
+.contact-finale{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.75rem}
+.contact-finale a,.contact-footer a{position:relative;display:inline-flex;align-items:center;min-block-size:44px;text-decoration:none;font-family:'Manrope',system-ui,sans-serif;font-weight:500;font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:inherit}
+:dir(rtl) .contact-finale a,:dir(rtl) .contact-footer a{letter-spacing:0;text-transform:none;font-family:'Noto Sans Arabic',system-ui,sans-serif}
+.contact-finale a::after,.contact-footer a::after{content:"";position:absolute;inset-inline:0;inset-block-end:.55rem;block-size:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+:dir(rtl) .contact-finale a::after,:dir(rtl) .contact-footer a::after{transform-origin:right}
+.contact-finale .w{display:inline-block}
+.contact-finale a::after{background:#f6c8cb;transform:scaleX(1);opacity:.45;transition:opacity .4s}
+.contact-finale a:hover::after,.contact-finale a:focus-visible::after{opacity:1}
+.contact-finale a:hover,.contact-finale a:focus-visible{color:#f6c8cb}
+.contact-footer a:hover::after,.contact-footer a:focus-visible::after{transform:scaleX(1)}
+.contact-footer a:focus-visible,.contact-finale a:focus-visible{outline:2px solid #e9a3a9;outline-offset:3px}
+.contact-footer{display:grid;gap:.25rem;justify-items:center}
+.contact-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.5rem}
+</style>

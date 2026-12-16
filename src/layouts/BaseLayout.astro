@@ -4,10 +4,11 @@ import '../styles/fonts-en.css';
 import '../styles/fonts-ar.css';
 import { locales, type Locale } from '../content/site';
 import type { SearchRoute } from '../lib/seo';
+import WhatsAppFab from '../components/contact/WhatsAppFab.astro';
 import SeoHead from '../components/SeoHead.astro';
 interface Props { locale:Locale; title?:string; description?:string; route?:SearchRoute }
 const {locale,title,description,route}=Astro.props;
 const {lang,dir}=locales[locale];
 ---
 <!doctype html>
-<html lang={lang} dir={dir}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><SeoHead {locale} {route} {title} {description}/><slot name="head"/></head><body><a class="skip-link" href="#main">{locale==='ar'?'انتقل إلى المحتوى':'Skip to content'}</a><slot /></body></html>
+<html lang={lang} dir={dir}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><SeoHead {locale} {route} {title} {description}/><slot name="head"/></head><body><a class="skip-link" href="#main">{locale==='ar'?'انتقل إلى المحتوى':'Skip to content'}</a><slot /><WhatsAppFab locale={locale}/></body></html>

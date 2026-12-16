@@ -8,7 +8,7 @@ import {splitWords} from '../../experience/split';
 interface Props {locale:Locale}
 const {locale}=Astro.props;const c=homeContent[locale].hero;const ar=locale==='ar';
 ---
-<FullBleedSection id="hero" scene="hero" class="px hero" label={c.eyebrow.text}>
+<FullBleedSection id="hero" scene="hero" data-fab-after class="px hero" label={c.eyebrow.text}>
  <div class="media-stage hero-media" data-gl-scene="hero"><ArtDirectedPicture media={media.hero} eager/></div>
  <div class="hero-tint" aria-hidden="true"></div>
  <div class="petals" aria-hidden="true">{[8,22,38,55,70,84,94].map((x,i)=><svg class="petal" style={`--x:${x}%;--s:${10+(i*7)%6}s;--d:${-i*2.3}s;--z:${16+(i*5)%14}px`} viewBox="0 0 30 40"><path d="M15 2C26 12 28 28 15 38 2 28 4 12 15 2z"/></svg>)}</div>

@@ -6,7 +6,7 @@ import {GLStage} from './stage';
 import {Particles} from './particles';
 export interface Mounted {stage:GLStage;teardown:()=>void}
 export function mountStage(cfg:TierConfig,scroll:ScrollHandle,dir:'ltr'|'rtl'):Mounted|null{
- const host=document.querySelector<HTMLElement>('.home');
+ const host=document.querySelector<HTMLElement>('[data-gl-host]');
  if(!host)return null;
  const canvas=document.createElement('canvas');
  canvas.setAttribute('data-gl','');

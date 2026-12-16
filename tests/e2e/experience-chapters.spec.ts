@@ -157,3 +157,38 @@ test("full tier with a fine pointer enables card refraction; lite does not", asy
   );
   await context.close();
 });
+test("finale branch links reveal and underline on hover", async ({ page }) => {
+  await boot(page);
+  await page.keyboard.press("End");
+  await expect(page.locator("#finale")).toHaveAttribute("data-arrived", "", {
+    timeout: 20000,
+  });
+  const links = page.locator(".contact-finale a");
+  await expect(links.first()).toBeVisible();
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll(".contact-finale .w")].every(
+            (w) => Number(getComputedStyle(w).opacity) > 0.95,
+          ),
+        ),
+      { timeout: 8000 },
+    )
+    .toBe(true);
+  const link = links.first();
+  const after = (prop: "transform" | "opacity") =>
+    link.evaluate((el, p) => getComputedStyle(el, "::after")[p], prop);
+  // resting: a visible (identity-scaled) but quiet underline, so touch and css tiers keep an affordance
+  expect(
+    (await after("transform")) === "none" ||
+      new RegExp("^matrix\\(1, 0, 0, 1").test(await after("transform")),
+  ).toBe(true);
+  const rest = Number(await after("opacity"));
+  expect(rest).toBeGreaterThan(0.3);
+  expect(rest).toBeLessThan(0.7);
+  await link.hover();
+  await expect
+    .poll(async () => Number(await after("opacity")))
+    .toBeGreaterThan(0.95);
+});

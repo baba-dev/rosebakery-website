@@ -11,6 +11,7 @@ export interface HomeContent {
  quotes:Field[];
  collection:{title:Field;lede:Field;cta:Field;soon:Field};
  finale:{title:Field;cta:Field;address:Field};
+ visit:{threshold:{eyebrow:Field;headline:[Field,Field];lede:Field;cue:Field};doorOne:{kicker:Field;body:Field};doorTwo:{kicker:Field;body:Field};reach:{title:Field;lede:Field}};
 }
 export const homeContent:Record<'en'|'ar',HomeContent>={
  "en": {
@@ -165,10 +166,66 @@ export const homeContent:Record<'en'|'ar',HomeContent>={
     "status": "placeholder"
    },
    "address": {
-    "text": "[Address to come]",
+    "text": "Al Khuwair · Al Qurm",
+    "status": "placeholder"
+   }
+  },
+  "visit": {
+  "threshold": {
+   "eyebrow": {
+    "text": "Two branches · Muscat",
+    "status": "placeholder"
+   },
+   "headline": [
+    {
+     "text": "Visit",
+     "status": "placeholder"
+    },
+    {
+     "text": "us.",
+     "status": "placeholder"
+    }
+   ],
+   "lede": {
+    "text": "Two doors in Muscat. Come in for something fresh from the oven.",
+    "status": "placeholder"
+   },
+   "cue": {
+    "text": "Scroll",
+    "status": "placeholder"
+   }
+  },
+  "doorOne": {
+   "kicker": {
+    "text": "Door one",
+    "status": "placeholder"
+   },
+   "body": {
+    "text": "Choose your pieces and we will prepare the box.",
+    "status": "placeholder"
+   }
+  },
+  "doorTwo": {
+   "kicker": {
+    "text": "Door two",
+    "status": "placeholder"
+   },
+   "body": {
+    "text": "Come by, pick your favourites and take them home.",
+    "status": "placeholder"
+   }
+  },
+  "reach": {
+   "title": {
+    "text": "Say hello.",
+    "status": "placeholder"
+   },
+   "lede": {
+    "text": "Message us on WhatsApp, or write to us.",
     "status": "placeholder"
    }
   }
+ }
  },
  "ar": {
   "nav": {
@@ -322,10 +379,66 @@ export const homeContent:Record<'en'|'ar',HomeContent>={
     "status": "placeholder"
    },
    "address": {
-    "text": "[العنوان قريبًا]",
+    "text": "الخويير · القرم",
+    "status": "placeholder"
+   }
+  },
+  "visit": {
+  "threshold": {
+   "eyebrow": {
+    "text": "فرعان · مسقط",
+    "status": "placeholder"
+   },
+   "headline": [
+    {
+     "text": "زوروا",
+     "status": "placeholder"
+    },
+    {
+     "text": "مخبزنا.",
+     "status": "placeholder"
+    }
+   ],
+   "lede": {
+    "text": "بابان في مسقط. تعالوا لشيء طازج من الفرن.",
+    "status": "placeholder"
+   },
+   "cue": {
+    "text": "مرّر",
+    "status": "placeholder"
+   }
+  },
+  "doorOne": {
+   "kicker": {
+    "text": "الباب الأول",
+    "status": "placeholder"
+   },
+   "body": {
+    "text": "اختاروا قطعكم ونحن نجهّز العلبة.",
+    "status": "placeholder"
+   }
+  },
+  "doorTwo": {
+   "kicker": {
+    "text": "الباب الثاني",
+    "status": "placeholder"
+   },
+   "body": {
+    "text": "مرّوا علينا، واختاروا المفضّل لديكم وخذوه معكم.",
+    "status": "placeholder"
+   }
+  },
+  "reach": {
+   "title": {
+    "text": "قولوا مرحبًا.",
+    "status": "placeholder"
+   },
+   "lede": {
+    "text": "راسلونا عبر واتساب أو اكتبوا لنا.",
     "status": "placeholder"
    }
   }
+ }
  }
 } as Record<'en'|'ar',HomeContent>;
 const isField=(v:unknown):v is Field=>!!v&&typeof v==='object'&&'text' in (v as object)&&'status' in (v as object);

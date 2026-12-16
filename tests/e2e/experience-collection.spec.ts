@@ -36,7 +36,7 @@ for (const [locale, path, price, soon] of [
       .locator("span[data-order-soon]")
       .allTextContents())
       expect(text.trim()).toBe(soon);
-    await expect(page.locator('a[href*="wa.me"]')).toHaveCount(0);
+    await expect(page.locator("#collection a[href*=\"wa.me\"]")).toHaveCount(0);
   });
 test("desktop collection is a pinned rail that slides sideways", async ({
   page,

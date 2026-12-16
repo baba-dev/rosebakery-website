@@ -1,0 +1,28 @@
+---
+import {homeContent} from '../../content/home';
+import {site,contactCopy,type Locale} from '../../content/site';
+import {splitWords} from '../../experience/split';
+type Branch=(typeof site.branches)[number];
+interface Props {locale:Locale;index:0|1;branch:Branch}
+const {locale,index,branch}=Astro.props;
+const key=index===0?'doorOne':'doorTwo';
+const c=homeContent[locale].visit[key];const t=contactCopy[locale];
+const name=branch.name[locale];
+const ext={target:'_blank',rel:'noopener noreferrer'} as const;
+---
+<section id={`door-${index}`} class:list={['door',index===0?'door--arch':'door--corner']} data-door={String(index)} data-branch={branch.id} aria-labelledby={`door-${index}-title`}>
+ <div class="door-pin">
+  <div class="door-media" data-gl-scene={`branch-${branch.id}`} data-gl-from={index===1?`branch-${site.branches[0].id}`:undefined}><img src={branch.image} alt="" width="1200" height="800" loading="lazy" decoding="async"/></div>
+  <div class="door-copy">
+   <p class="eyebrow" data-content-id={`visit.${key}.kicker`}>{c.kicker.text}</p>
+   <h2 id={`door-${index}-title`} class="sh" data-split>{splitWords(name).map(w=><span class="w">{w}{' '}</span>)}</h2>
+   <span class="rule" aria-hidden="true"></span>
+   <p class="sp" data-content-id={`visit.${key}.body`}>{c.body.text}</p>
+   <p class="door-note"><svg class="pin-glyph" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 22s7-6.4 7-12.2A7 7 0 0 0 5 9.8C5 15.6 12 22 12 22Zm0-15a2.6 2.6 0 1 1 0 5.2a2.6 2.6 0 0 1 0-5.2Z"/></svg><span>{t.hours}</span></p>
+   <div class="door-actions">
+    <a class="btn btn-light" href={branch.directionsUrl} {...ext}>{t.directions}<span class="visually-hidden"> · {name} {t.opensNewTab}</span></a>
+    <a class="btn btn-ghost" href={branch.mapUrl} {...ext}>{t.viewMap}<span class="visually-hidden"> · {name} {t.opensNewTab}</span></a>
+   </div>
+  </div>
+ </div>
+</section>

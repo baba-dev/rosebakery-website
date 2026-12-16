@@ -1,4 +1,25 @@
-export const site={name:{en:'Rose Bakery',ar:'روز بيكري'},whatsapp:null as string|null,address:null,openingHours:null,contentStatus:'placeholder'} as const;
+// Client-supplied contact details (Dec 2026). Street addresses and opening hours are still unconfirmed and stay null: never publish invented ones.
+const branch=(id:string,en:string,ar:string,mapUrl:string,lat:number,lng:number)=>({id,name:{en,ar},/** Placeholder art: swap the file at this path (keep the 3:2 ratio) when real photography exists. */image:`/media/placeholders/branch-${id}.svg`,mapUrl,geo:{lat,lng},directionsUrl:`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`});
+export const site={
+ name:{en:'Rose Bakery',ar:'روز بيكري'},
+ /** Digits only, international format without "+": the wa.me form. */
+ whatsapp:'96871718871' as string|null,
+ phoneDisplay:'+968 7171 8871',
+ email:'sales@rosebakery.co',
+ social:{instagram:'https://www.instagram.com/rosebakery.om',facebook:'https://www.facebook.com/rosebakery.om'},
+ instagramHandle:'@rosebakery.om',
+ branches:[
+  branch('al-khuwair','Al Khuwair','الخويير','https://maps.app.goo.gl/68tLZ38sqnpH6KcC7',23.5865625,58.4226875),
+  branch('al-qurm','Al Qurm','القرم','https://maps.app.goo.gl/qeSipxcCkojDv9ck6',23.6113274,58.4948924)
+ ],
+ address:null,openingHours:null,contentStatus:'placeholder'
+} as const;
+/** Plain contact link (no product text). Product order links come only from whatsappOrder(). */
+export const whatsappContactUrl=(number:string|null|undefined=site.whatsapp):string|null=>number&&/^\d{8,15}$/.test(number)?'https://wa.me/'+number:null;
+export const contactCopy={
+ en:{branch:'Branch',viewMap:'View on map',directions:'Get directions',hours:'Opening hours to be confirmed.',contact:'Contact',whatsapp:'WhatsApp',email:'Email',instagram:'Instagram',facebook:'Facebook',branches:'Our branches',opensNewTab:'(opens in a new tab)',chatWhatsApp:'Chat on WhatsApp'},
+ ar:{branch:'فرع',viewMap:'عرض على الخريطة',directions:'احصل على الاتجاهات',hours:'ساعات العمل بانتظار التأكيد.',contact:'تواصل معنا',whatsapp:'واتساب',email:'البريد الإلكتروني',instagram:'إنستغرام',facebook:'فيسبوك',branches:'فروعنا',opensNewTab:'(يفتح في نافذة جديدة)',chatWhatsApp:'تحدث معنا عبر واتساب'}
+} as const;
 export const locales={en:{lang:'en',dir:'ltr',prefix:''},ar:{lang:'ar',dir:'rtl',prefix:'/ar'}} as const;
 export type Locale=keyof typeof locales;
 export const routeSlugs=['our-story','the-bakery','our-craft','catalogue','visit'] as const;

@@ -82,7 +82,23 @@ Everything below is **demo content** written so the client can react to the page
 | --- | --- | --- | --- |
 | `finale.title` | Taste the rose. | تذوّق الورد. | ≤ 45 characters |
 | `finale.cta` | Order on WhatsApp | اطلب عبر واتساب | ≤ 24 characters |
-| `finale.address` | [Address to come] | [العنوان قريبًا] | 1 line: building, street, area |
+| `finale.address` | Al Khuwair · Al Qurm | الخويير · القرم | 1 line: building, street, area |
+
+### Visit page
+
+| Id | English demo text | Arabic demo text | Suggested length |
+| --- | --- | --- | --- |
+| `visit.threshold.eyebrow` | Two branches · Muscat | فرعان · مسقط | ≤ 30 characters |
+| `visit.threshold.headline.0` | Visit | زوروا | ≤ 60 characters |
+| `visit.threshold.headline.1` | us. | مخبزنا. | ≤ 60 characters |
+| `visit.threshold.lede` | Two doors in Muscat. Come in for something fresh from the oven. | بابان في مسقط. تعالوا لشيء طازج من الفرن. | ≤ 140 characters |
+| `visit.threshold.cue` | Scroll | مرّر | ≤ 60 characters |
+| `visit.doorOne.kicker` | Door one | الباب الأول | ≤ 24 characters |
+| `visit.doorOne.body` | Choose your pieces and we will prepare the box. | اختاروا قطعكم ونحن نجهّز العلبة. | ≤ 140 characters |
+| `visit.doorTwo.kicker` | Door two | الباب الثاني | ≤ 24 characters |
+| `visit.doorTwo.body` | Come by, pick your favourites and take them home. | مرّوا علينا، واختاروا المفضّل لديكم وخذوه معكم. | ≤ 140 characters |
+| `visit.reach.title` | Say hello. | قولوا مرحبًا. | ≤ 45 characters |
+| `visit.reach.lede` | Message us on WhatsApp, or write to us. | راسلونا عبر واتساب أو اكتبوا لنا. | ≤ 140 characters |
 
 ## Menu to confirm
 
@@ -118,9 +134,9 @@ The current scenes are AI-generated stand-ins. A real shoot should cover:
 
 ## Open items
 
-- WhatsApp ordering number (until then every Order control reads "Ordering opens soon").
+- Approve products so Order controls go live (the WhatsApp number is set; ordering links also require approved products).
 - Price confirmation, including tax treatment.
 - Real customer quotes the client approves for publication (the quotes band stays absent until then).
-- Address, opening hours and Instagram handle.
+- Street addresses and opening hours for both branches (map links, WhatsApp, email, Instagram and Facebook are in).
 - Approval or replacement of the AI-generated product photography.
 - Native-speaker review of every Arabic line.

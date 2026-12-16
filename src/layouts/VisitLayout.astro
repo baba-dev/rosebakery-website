@@ -1,0 +1,15 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/experience.css';
+import '../styles/visit.css';
+import HomeHeader from '../components/home/HomeHeader.astro';
+import Threshold from '../components/visit/Threshold.astro';
+import Door from '../components/visit/Door.astro';
+import Reach from '../components/visit/Reach.astro';
+import SiteFooter from '../components/footer/SiteFooter.astro';
+import {site,type Locale} from '../content/site';
+interface Props {locale:Locale}
+const {locale}=Astro.props;
+---
+<BaseLayout locale={locale} route="visit"><div class="home" data-gl-host><HomeHeader locale={locale} route="visit"/><main id="main" class="visit" data-experience="static" data-experience-page="visit" data-visit><Threshold locale={locale}/>{site.branches.map((branch,i)=><Door locale={locale} index={i as 0|1} branch={branch}/>)}<Reach locale={locale}/></main><SiteFooter locale={locale}/></div></BaseLayout>
+<script>import('../experience/index').then(m=>m.boot()).catch(()=>{})</script>

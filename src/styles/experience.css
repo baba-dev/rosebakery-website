@@ -136,6 +136,7 @@ a.mini:hover{background:var(--ink);color:var(--ivory)}
 .finale-logo{inline-size:min(20rem,70vw);block-size:auto;filter:invert(1)}
 .finale .sh em{color:#f6c8cb}
 .address{margin:0;font-size:.8125rem;letter-spacing:.2em}
+:root[dir=rtl] .address{letter-spacing:0}
 .utility-footer{background:var(--ink)!important;color:var(--ivory)!important}
 
 /* Responsive */
