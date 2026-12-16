@@ -177,20 +177,18 @@ test("finale branch links reveal and underline on hover", async ({ page }) => {
     )
     .toBe(true);
   const link = links.first();
-  const underline = () =>
-    link.evaluate((el) => getComputedStyle(el, "::after").transform);
-  const before = await underline();
+  const after = (prop: "transform" | "opacity") =>
+    link.evaluate((el, p) => getComputedStyle(el, "::after")[p], prop);
+  // resting: a visible (identity-scaled) but quiet underline, so touch and css tiers keep an affordance
+  expect(
+    (await after("transform")) === "none" ||
+      new RegExp("^matrix\\(1, 0, 0, 1").test(await after("transform")),
+  ).toBe(true);
+  const rest = Number(await after("opacity"));
+  expect(rest).toBeGreaterThan(0.3);
+  expect(rest).toBeLessThan(0.7);
   await link.hover();
-  await expect.poll(underline, { timeout: 3000 }).not.toBe(before);
   await expect
-    .poll(
-      () =>
-        link.evaluate(
-          (el) => new DOMMatrix(getComputedStyle(el, "::after").transform).a,
-        ),
-      {
-        timeout: 3000,
-      },
-    )
+    .poll(async () => Number(await after("opacity")))
     .toBeGreaterThan(0.95);
 });

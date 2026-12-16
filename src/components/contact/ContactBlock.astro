@@ -30,8 +30,8 @@ const label=(b:(typeof site.branches)[number])=>t.branch+' '+b.name[locale];
 .contact-finale a::after,.contact-footer a::after{content:"";position:absolute;inset-inline:0;inset-block-end:.55rem;block-size:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
 :dir(rtl) .contact-finale a::after,:dir(rtl) .contact-footer a::after{transform-origin:right}
 .contact-finale .w{display:inline-block}
-.contact-finale a::after{background:#f6c8cb}
-.contact-finale a:hover::after,.contact-finale a:focus-visible::after{transform:scaleX(1)}
+.contact-finale a::after{background:#f6c8cb;transform:scaleX(1);opacity:.45;transition:opacity .4s}
+.contact-finale a:hover::after,.contact-finale a:focus-visible::after{opacity:1}
 .contact-finale a:hover,.contact-finale a:focus-visible{color:#f6c8cb}
 .contact-footer a:hover::after,.contact-footer a:focus-visible::after{transform:scaleX(1)}
 .contact-footer a:focus-visible,.contact-finale a:focus-visible{outline:2px solid #e9a3a9;outline-offset:3px}

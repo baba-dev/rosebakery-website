@@ -6,11 +6,15 @@ export function pull(dx:number,dy:number,w:number,h:number,strength=.35,max=12):
  if(!w||!h)return {x:0,y:0};
  return {x:clamp(dx*strength,max)+0,y:clamp(dy*strength,max)+0};
 }
-// Fine pointers only; the css tier never boots the engine, but is guarded anyway. Returns a cleanup that clears the transform.
+// Fine pointers only; the css tier never boots the engine, but is guarded anyway.
+// The pull drives the CSS `translate` property (not `transform`), so it composes with the .btn hover lift
+// and with any scrubbed timeline tween on x/y. Returns a cleanup that clears it.
 export function attachMagnetic(el:HTMLElement,ctx:Ctx):()=>void{
  if(ctx.tier==='css'||!matchMedia('(pointer: fine)').matches)return ()=>{};
- const x=gsap.quickTo(el,'x',{duration:.5,ease:'power3.out'});
- const y=gsap.quickTo(el,'y',{duration:.5,ease:'power3.out'});
+ const o={x:0,y:0};
+ const write=()=>{el.style.translate=o.x||o.y?`${o.x}px ${o.y}px`:''};
+ const x=gsap.quickTo(o,'x',{duration:.5,ease:'power3.out',onUpdate:write});
+ const y=gsap.quickTo(o,'y',{duration:.5,ease:'power3.out',onUpdate:write});
  const move=(e:PointerEvent)=>{
   const r=el.getBoundingClientRect();
   const p=pull(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2),r.width,r.height);
@@ -22,7 +26,7 @@ export function attachMagnetic(el:HTMLElement,ctx:Ctx):()=>void{
  return ()=>{
   el.removeEventListener('pointermove',move);
   el.removeEventListener('pointerleave',leave);
-  gsap.killTweensOf(el,'x,y');
-  gsap.set(el,{clearProps:'x,y,transform'});
+  gsap.killTweensOf(o);
+  el.style.removeProperty('translate');
  };
 }

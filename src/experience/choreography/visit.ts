@@ -30,7 +30,7 @@ function details(tl:gsap.core.Timeline,p:Door,at:number,rtl:boolean){
  if(p.eyebrow)tl.from(p.eyebrow,{y:18,autoAlpha:0,duration:.25,ease:'power2.out'},Math.max(0,at-.06));
  if(p.glyph)tl.fromTo(p.glyph,{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.32,ease:'power1.inOut'},at+.38);
  if(p.hours)tl.from(p.hours,{x:rtl?14:-14,autoAlpha:0,duration:.25,ease:'power2.out'},at+.46);
- if(p.actions.length)tl.from(p.actions,{y:24,opacity:0,stagger:.08,duration:.3,ease:'power3.out'},at+.5);
+ if(p.actions.length)tl.from(p.actions,{y:24,opacity:0,stagger:.08,duration:.3,ease:'power3.out',clearProps:'transform'},at+.5);
 }
 export function mount(ctx:Ctx):Teardown{
  const main=document.querySelector<HTMLElement>('main[data-visit]');

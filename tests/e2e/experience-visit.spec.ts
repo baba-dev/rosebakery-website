@@ -31,6 +31,41 @@ async function scrollThrough(page: Page, door: number) {
   await page.evaluate((y) => scrollTo(0, y), top + vh * 1.45);
 }
 test.describe("visit choreography (chromium, full tier)", () => {
+  test("door primary button keeps its CSS hover lift and gains a magnetic pull on translate", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page);
+    await scrollThrough(page, 0);
+    const btn = page.locator("#door-0 .door-actions .btn.btn-light");
+    await expect
+      .poll(() => btn.evaluate((el) => Number(getComputedStyle(el).opacity)))
+      .toBeGreaterThan(0.95);
+    const box = (await btn.boundingBox())!;
+    await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.5, {
+      steps: 4,
+    });
+    // hover lift (CSS transform) still applies
+    await expect
+      .poll(() =>
+        btn.evaluate((el) => {
+          const m = new DOMMatrix(getComputedStyle(el).transform);
+          return m.d > 1.02 && m.f < -2;
+        }),
+      )
+      .toBe(true);
+    // magnet owns `translate`, not `transform`
+    await expect
+      .poll(() => btn.evaluate((el) => getComputedStyle(el).translate))
+      .not.toMatch(/^(none|0px( 0px)?)$/);
+    await page.mouse.move(5, 5);
+    await expect
+      .poll(() => btn.evaluate((el) => getComputedStyle(el).translate))
+      .toMatch(/^(none|0px( 0px)?)$/);
+  });
+  test.beforeEach(({ browserName }) => {
+    test.skip(browserName !== "chromium", "full tier needs WebGL");
+  });
   test.beforeEach(({ browserName }) => {
     test.skip(browserName !== "chromium", "full tier needs WebGL");
   });
