@@ -46,8 +46,8 @@ const label=(b:(typeof site.branches)[number])=>t.branch+' '+b.name[locale];
  </div>}
 <style is:global>
 .contact-finale{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.75rem}
-.contact-finale a,.contact-footer a{position:relative;display:inline-flex;align-items:center;min-block-size:44px;text-decoration:none;font-family:var(--font-body,'Manrope',system-ui,sans-serif);font-weight:500;font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:inherit}
-:dir(rtl) .contact-finale a,:dir(rtl) .contact-footer a{letter-spacing:0;text-transform:none;font-family:var(--font-body-ar,'Noto Sans Arabic',system-ui,sans-serif)}
+.contact-finale a,.contact-footer a{position:relative;display:inline-flex;align-items:center;min-block-size:44px;text-decoration:none;font-family:'Manrope',system-ui,sans-serif;font-weight:500;font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:inherit}
+:dir(rtl) .contact-finale a,:dir(rtl) .contact-footer a{letter-spacing:0;text-transform:none;font-family:'Noto Sans Arabic',system-ui,sans-serif}
 .contact-finale a::after,.contact-footer a::after{content:"";position:absolute;inset-inline:0;inset-block-end:.55rem;block-size:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
 :dir(rtl) .contact-finale a::after,:dir(rtl) .contact-footer a::after{transform-origin:right}
 .contact-finale a::after{background:#f6c8cb;transform:scaleX(1)}
@@ -60,7 +60,10 @@ const label=(b:(typeof site.branches)[number])=>t.branch+' '+b.name[locale];
 .branch-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
 .branch-card{padding:clamp(1.25rem,3vw,2rem);border:1px solid #d297a1;background:#f2e8cf;border-radius:1.25rem;display:grid;gap:.75rem;align-content:start}
 .branch-image{inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover;border-radius:.75rem}
-.branch-card h2,.contact-details h2{margin:0;font-family:var(--font-display,'Bodoni Moda',Georgia,serif);font-style:italic;font-weight:500;font-size:clamp(1.5rem,3vw,2rem)}
+.branch-card h2,.contact-details h2{margin:0;font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.5rem,3vw,2rem)}
+:dir(rtl) .branch-card h2,:dir(rtl) .contact-details h2{font-family:'Noto Naskh Arabic',serif;font-style:normal;font-weight:700}
+.contact-visit{font-family:'Manrope',system-ui,sans-serif}
+:dir(rtl) .contact-visit{font-family:'Noto Sans Arabic',system-ui,sans-serif}
 .branch-note{margin:0;font-size:.875rem;color:#6b5560}
 .branch-actions{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}
 .contact-btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:44px;padding:.95rem 1.9rem;border-radius:999px;background:#e9a3a9;color:#1a1214;text-decoration:none;font-weight:700;font-size:.8125rem;letter-spacing:.08em;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
