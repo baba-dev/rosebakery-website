@@ -17,8 +17,8 @@ export const site={
 /** Plain contact link (no product text). Product order links come only from whatsappOrder(). */
 export const whatsappContactUrl=(number:string|null|undefined=site.whatsapp):string|null=>number&&/^\d{8,15}$/.test(number)?'https://wa.me/'+number:null;
 export const contactCopy={
- en:{visitTitle:'Visit us',visitLede:'Two branches in Muscat. Find the one nearest you and come in for something fresh from the oven.',branch:'Branch',viewMap:'View on map',directions:'Get directions',hours:'Opening hours to be confirmed.',contact:'Contact',whatsapp:'WhatsApp',email:'Email',follow:'Follow us',instagram:'Instagram',facebook:'Facebook',branches:'Our branches',opensNewTab:'(opens in a new tab)',chatWhatsApp:'Chat on WhatsApp'},
- ar:{visitTitle:'زورونا',visitLede:'فرعان في مسقط. اختاروا الأقرب إليكم وتفضلوا بزيارتنا لتجدوا الطازج من الفرن.',branch:'فرع',viewMap:'عرض على الخريطة',directions:'احصل على الاتجاهات',hours:'ساعات العمل بانتظار التأكيد.',contact:'تواصل معنا',whatsapp:'واتساب',email:'البريد الإلكتروني',follow:'تابعونا',instagram:'إنستغرام',facebook:'فيسبوك',branches:'فروعنا',opensNewTab:'(يفتح في نافذة جديدة)',chatWhatsApp:'تحدث معنا عبر واتساب'}
+ en:{branch:'Branch',viewMap:'View on map',directions:'Get directions',hours:'Opening hours to be confirmed.',contact:'Contact',whatsapp:'WhatsApp',email:'Email',instagram:'Instagram',facebook:'Facebook',branches:'Our branches',opensNewTab:'(opens in a new tab)',chatWhatsApp:'Chat on WhatsApp'},
+ ar:{branch:'فرع',viewMap:'عرض على الخريطة',directions:'احصل على الاتجاهات',hours:'ساعات العمل بانتظار التأكيد.',contact:'تواصل معنا',whatsapp:'واتساب',email:'البريد الإلكتروني',instagram:'إنستغرام',facebook:'فيسبوك',branches:'فروعنا',opensNewTab:'(يفتح في نافذة جديدة)',chatWhatsApp:'تحدث معنا عبر واتساب'}
 } as const;
 export const locales={en:{lang:'en',dir:'ltr',prefix:''},ar:{lang:'ar',dir:'rtl',prefix:'/ar'}} as const;
 export type Locale=keyof typeof locales;
