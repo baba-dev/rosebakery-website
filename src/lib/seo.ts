@@ -9,7 +9,7 @@ const descriptions: Record<Locale, Record<SearchRoute, string>> = {
   'the-bakery': 'Explore Rose Bakery. Details about the bakery are in preparation.',
   'our-craft': 'Discover the baking craft at Rose Bakery. More details are coming soon.',
   catalogue: 'Explore the Rose Bakery catalogue. Product information and ordering details are in preparation.',
-  visit: 'Find out how to visit Rose Bakery. Location, opening hours and contact details are awaiting confirmation.'
+  visit: 'Visit Rose Bakery at Al Khuwair or Al Qurm in Muscat. Get directions, WhatsApp and email contact details. Opening hours are awaiting confirmation.'
  },
  ar: {
   '': 'تعرّف على روز بيكري واستكشف قصته وحرفة الخَبز والمنتجات باللغتين العربية والإنجليزية. الموقع قيد الإعداد.',
@@ -17,7 +17,7 @@ const descriptions: Record<Locale, Record<SearchRoute, string>> = {
   'the-bakery': 'استكشف روز بيكري. تفاصيل المخبز قيد الإعداد.',
   'our-craft': 'اكتشف حرفة الخَبز في روز بيكري. المزيد من التفاصيل قريبًا.',
   catalogue: 'استكشف منتجات روز بيكري. معلومات المنتجات والطلب قيد الإعداد.',
-  visit: 'تعرّف على كيفية زيارة روز بيكري. الموقع وساعات العمل وبيانات التواصل بانتظار التأكيد.'
+  visit: 'زوروا روز بيكري في الخويير أو القرم في مسقط. احصلوا على الاتجاهات وبيانات التواصل عبر واتساب والبريد. ساعات العمل بانتظار التأكيد.'
  }
 };
 export function getSeo(locale: Locale, route: SearchRoute = '') {
@@ -28,7 +28,7 @@ export function getSeo(locale: Locale, route: SearchRoute = '') {
  const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-   {'@type':'Organization','@id':origin+'/#organization',name:'Rose Bakery',alternateName:'روز بيكري',url:origin+'/',logo:origin+'/brand/rose-logo-transparent.webp'},
+   {'@type':'Organization','@id':origin+'/#organization',name:'Rose Bakery',alternateName:'روز بيكري',url:origin+'/',logo:origin+'/brand/rose-logo-transparent.webp',sameAs:[site.social.instagram,site.social.facebook],contactPoint:{'@type':'ContactPoint',contactType:'customer service',email:site.email,telephone:'+'+site.whatsapp,availableLanguage:['en','ar']}},
    {'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'Rose Bakery',alternateName:'روز بيكري',inLanguage:['en','ar'],publisher:{'@id':origin+'/#organization'}},
    {'@type':'WebPage','@id':url+'#webpage',url,name:title,description,inLanguage:locale,isPartOf:{'@id':origin+'/#website'},about:{'@id':origin+'/#organization'}}
   ]

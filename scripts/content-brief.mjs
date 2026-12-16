@@ -51,10 +51,10 @@ lines.push('3. **Interior** · the counter and display case in daylight, wide an
 lines.push('4. **Packaging flat-lay** · the pink box, ribbon and bag from above.');
 lines.push('5. **Hands at work** · dough, lamination and piping, for the pinned chapters.','');
 lines.push('## Open items','');
-lines.push('- WhatsApp ordering number (until then every Order control reads "Ordering opens soon").');
+lines.push('- Approve products so Order controls go live (the WhatsApp number is set; ordering links also require approved products).');
 lines.push('- Price confirmation, including tax treatment.');
 lines.push('- Real customer quotes the client approves for publication (the quotes band stays absent until then).');
-lines.push('- Address, opening hours and Instagram handle.');
+lines.push('- Street addresses and opening hours for both branches (map links, WhatsApp, email, Instagram and Facebook are in).');
 lines.push('- Approval or replacement of the AI-generated product photography.');
 lines.push('- Native-speaker review of every Arabic line.','');
 writeFileSync(out,lines.join('\n'));

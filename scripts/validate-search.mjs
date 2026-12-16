@@ -30,7 +30,11 @@ for(const locale of ['en','ar'])for(const slug of slugs){
  assert.deepEqual(graph.map(x=>x['@type']),['Organization','WebSite','WebPage']);
  assert.equal(graph[2].url,url);
  assert.equal(graph[2].inLanguage,locale);
- assert.doesNotMatch(ld[1],/"(?:aggregateRating|review|price|address|telephone|openingHours|sameAs)"/);
+ assert.doesNotMatch(ld[1],/"(?:aggregateRating|review|price|address|openingHours)"/);
+ const org=graph[0];
+ assert.deepEqual(org.sameAs,['https://www.instagram.com/rosebakery.om','https://www.facebook.com/rosebakery.om'],path);
+ assert.equal(org.contactPoint.email,'sales@rosebakery.co',path);
+ assert.equal(org.contactPoint.telephone,'+96871718871',path);
 }
 for(const [file,w,h] of [['favicon.png',96,96],['apple-touch-icon.png',180,180],['social-card.png',1200,630]]){
  const png=readFileSync('dist/'+file);

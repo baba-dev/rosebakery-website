@@ -165,7 +165,7 @@ export const homeContent:Record<'en'|'ar',HomeContent>={
     "status": "placeholder"
    },
    "address": {
-    "text": "[Address to come]",
+    "text": "Al Khuwair · Al Qurm",
     "status": "placeholder"
    }
   }
@@ -322,7 +322,7 @@ export const homeContent:Record<'en'|'ar',HomeContent>={
     "status": "placeholder"
    },
    "address": {
-    "text": "[العنوان قريبًا]",
+    "text": "الخويير · القرم",
     "status": "placeholder"
    }
   }

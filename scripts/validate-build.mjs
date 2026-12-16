@@ -1,6 +1,6 @@
 import {readFileSync,existsSync,readdirSync,statSync} from 'node:fs';
 import assert from 'node:assert/strict';
-for(const prefix of ['','ar/'])for(const route of ['','our-story/','the-bakery/','our-craft/','catalogue/','visit/']){const path='dist/'+prefix+route+'index.html';assert.ok(existsSync(path),path);const html=readFileSync(path,'utf8');assert.match(html,/noindex,nofollow/);assert.match(html,prefix?/dir="rtl"/:/dir="ltr"/);assert.doesNotMatch(html,/wa\.me\//);}
+for(const prefix of ['','ar/'])for(const route of ['','our-story/','the-bakery/','our-craft/','catalogue/','visit/']){const path='dist/'+prefix+route+'index.html';assert.ok(existsSync(path),path);const html=readFileSync(path,'utf8');assert.match(html,/noindex,nofollow/);assert.match(html,prefix?/dir="rtl"/:/dir="ltr"/);assert.doesNotMatch(html,/wa\.me\/\d+\?text=/);}
 for(const path of ['dist/__design-system','dist/__media-review'])assert.ok(!existsSync(path),path);assert.ok(existsSync('dist/robots.txt'));
 for(const file of readdirSync('dist',{recursive:true})){const path='dist/'+file;if(statSync(path).isFile())assert.ok(statSync(path).size<25*1024*1024,path);}
 for(const prefix of ['','ar/']){const html=readFileSync('dist/'+prefix+'index.html','utf8');for(const scene of ['hero','story','pastry','bakery','ingredients','finale'])assert.ok(html.includes('data-scene="'+scene+'"'),scene);}
@@ -11,7 +11,11 @@ for(const prefix of ['','ar/']){const html=readFileSync('dist/'+prefix+'index.ht
  assert.ok(html.includes('id="collection"'));
  assert.equal((html.match(/data-card(?=[\s>=])/g)||[]).length,15,'cards');
  assert.equal((html.match(/data-order-soon(?=[\s>=])/g)||[]).length,15,'order-soon controls');
- assert.doesNotMatch(html,/wa\.me\//);}
+ assert.doesNotMatch(html,/wa\.me\/\d+\?text=/);}
+for(const prefix of ['','ar/']){const visit=readFileSync('dist/'+prefix+'visit/index.html','utf8');
+ for(const needle of ['https://maps.app.goo.gl/68tLZ38sqnpH6KcC7','https://maps.app.goo.gl/qeSipxcCkojDv9ck6','destination=23.5865625,58.4226875','destination=23.6113274,58.4948924','https://wa.me/96871718871"','mailto:sales@rosebakery.co','https://www.instagram.com/rosebakery.om','https://www.facebook.com/rosebakery.om'])assert.ok(visit.includes(needle),prefix+'visit '+needle);
+ assert.equal((visit.match(/data-branch=/g)||[]).length,2,'branch cards');
+ const home=readFileSync('dist/'+prefix+'index.html','utf8');assert.ok(home.includes('maps.app.goo.gl/68tLZ38sqnpH6KcC7')||home.includes('destination=23.5865625'),'finale branch link');assert.doesNotMatch(home,/Address to come|العنوان قريبًا/);}
 assert.ok(!existsSync('dist/media/masters'));assert.ok(!existsSync('dist/media/layer-masters'));
 const motion=JSON.parse(readFileSync('media/generated/motion.json','utf8'));const plates=JSON.parse(readFileSync('media/generated/plates.json','utf8'));for(const file of [...Object.values(motion).flatMap(x=>Object.values(x.files)),...Object.values(plates)]){const path='dist'+file.src;assert.ok(existsSync(path),path);assert.equal(statSync(path).size,file.bytes);}
 assert.ok(!existsSync('dist/media/plate-masks'));assert.ok(!existsSync('dist/media/clean-plate-candidates'));
