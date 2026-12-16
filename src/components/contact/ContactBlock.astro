@@ -1,5 +1,6 @@
 ---
 import {site,contactCopy,whatsappContactUrl,type Locale} from '../../content/site';
+import {splitWords} from '../../experience/split';
 interface Props {locale:Locale;variant:'footer'|'finale'}
 const {locale,variant}=Astro.props;
 const t=contactCopy[locale];const wa=whatsappContactUrl();
@@ -9,8 +10,8 @@ const label=(b:(typeof site.branches)[number])=>t.branch+' '+b.name[locale];
 ---
 {variant==='finale'&&
  <nav class="contact-finale" aria-label={t.branches}>
-  {site.branches.map(b=><a href={b.directionsUrl} {...ext}>{b.name[locale]}<span class="visually-hidden"> · {t.directions} {hint}</span></a>)}
-  {wa&&<a href={wa} {...ext}>{t.whatsapp}<span class="visually-hidden"> {hint}</span></a>}
+  {site.branches.map(b=><a href={b.directionsUrl} {...ext}><span class="cf-text">{splitWords(b.name[locale]).map(w=><span class="w">{w}{' '}</span>)}</span><span class="visually-hidden"> · {t.directions} {hint}</span></a>)}
+  {wa&&<a href={wa} {...ext}><span class="cf-text">{splitWords(t.whatsapp).map(w=><span class="w">{w}{' '}</span>)}</span><span class="visually-hidden"> {hint}</span></a>}
  </nav>}
 {variant==='footer'&&
  <div class="contact-footer">
@@ -28,7 +29,9 @@ const label=(b:(typeof site.branches)[number])=>t.branch+' '+b.name[locale];
 :dir(rtl) .contact-finale a,:dir(rtl) .contact-footer a{letter-spacing:0;text-transform:none;font-family:'Noto Sans Arabic',system-ui,sans-serif}
 .contact-finale a::after,.contact-footer a::after{content:"";position:absolute;inset-inline:0;inset-block-end:.55rem;block-size:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
 :dir(rtl) .contact-finale a::after,:dir(rtl) .contact-footer a::after{transform-origin:right}
-.contact-finale a::after{background:#f6c8cb;transform:scaleX(1)}
+.contact-finale .w{display:inline-block}
+.contact-finale a::after{background:#f6c8cb}
+.contact-finale a:hover::after,.contact-finale a:focus-visible::after{transform:scaleX(1)}
 .contact-finale a:hover,.contact-finale a:focus-visible{color:#f6c8cb}
 .contact-footer a:hover::after,.contact-footer a:focus-visible::after{transform:scaleX(1)}
 .contact-footer a:focus-visible,.contact-finale a:focus-visible{outline:2px solid #e9a3a9;outline-offset:3px}

@@ -4,6 +4,7 @@ import type {Ctx,Teardown} from '../ctx';
 import type {PlaneHandle} from '../gl/stage';
 import {Particles} from '../gl/particles';
 import {petalBurst} from './burst';
+import {attachMagnetic} from '../magnetic';
 // The Visit page ("Two doors"): a threshold, two pinned branch doors and a closing "reach us" scene,
 // told in the homepage's idiom (hero line masks, dough arch, fire liquid dissolve, finish corner, finale burst).
 interface Door {section:HTMLElement;pin:HTMLElement;media:HTMLElement;copy:HTMLElement;words:Element[];rule:Element|null;body:Element|null;eyebrow:Element|null;glyph:SVGPathElement|null;hours:Element|null;actions:Element[]}
@@ -45,6 +46,7 @@ export function mount(ctx:Ctx):Teardown{
  const listen=(el:EventTarget,type:string,fn:EventListener)=>{el.addEventListener(type,fn);cleanups.push(()=>el.removeEventListener(type,fn))};
  doors.forEach(d=>listen(d.copy,'focusin',()=>reveal.get(d.copy)?.()));
  doors.forEach(d=>d.media.setAttribute('data-gl-live',''));
+ doors.forEach(d=>{const b=d.copy.querySelector<HTMLElement>('.door-actions .btn.btn-light');if(b)cleanups.push(attachMagnetic(b,ctx))});
  // Door two opens on door one's image: a decorative copy of it sits over door two's own and dissolves away.
  // The DOM crossfade always runs; on GL tiers the plane's liquid transition (uLiquid, as the homepage "fire") carries it.
  let ghost:HTMLElement|null=null;
