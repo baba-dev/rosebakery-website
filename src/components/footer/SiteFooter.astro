@@ -5,4 +5,16 @@ interface Props{locale:Locale}
 const {locale}=Astro.props;
 ---
 <footer class="utility-footer"><nav aria-label={locale==='ar'?'روابط إضافية':'Additional navigation'}>{routeSlugs.map(s=><a href={localizedPath(locale,s)}>{routeLabels[locale][s]}</a>)}</nav><ContactBlock locale={locale} variant="footer"/><p>Rose Bakery</p></footer>
-<style>.utility-footer{padding:2rem var(--gutter);background:var(--forest);color:var(--flour);text-align:center}.utility-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.5rem}.utility-footer a{display:inline-flex;align-items:center;min-height:44px}.utility-footer p{font-family:var(--font-display-en);margin:.5rem 0}</style>
+<style>
+.utility-footer{padding:2.5rem var(--gutter);background:var(--ink);color:var(--ivory);text-align:center;font-family:'Manrope',system-ui,sans-serif}
+.utility-footer:dir(rtl){font-family:'Noto Sans Arabic',system-ui,sans-serif}
+.utility-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.5rem}
+.utility-footer nav a{position:relative;display:inline-flex;align-items:center;min-block-size:44px;text-decoration:none;font-weight:500;font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ivory)}
+.utility-footer:dir(rtl) nav a{letter-spacing:0;text-transform:none}
+.utility-footer nav a::after{content:"";position:absolute;inset-inline:0;inset-block-end:.55rem;block-size:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.utility-footer:dir(rtl) nav a::after{transform-origin:right}
+.utility-footer nav a:hover::after,.utility-footer nav a:focus-visible::after{transform:scaleX(1)}
+.utility-footer nav a:focus-visible{outline:2px solid var(--rose-bag);outline-offset:3px}
+.utility-footer p{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-weight:500;font-size:1.5rem;margin:.75rem 0 0}
+.utility-footer:dir(rtl) p{font-family:'Noto Naskh Arabic',serif;font-style:normal;font-weight:700}
+</style>
