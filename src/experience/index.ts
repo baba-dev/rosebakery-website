@@ -7,13 +7,14 @@ import {mount as mountChapters} from './choreography/chapters';
 import {mount as mountCollection} from './choreography/collection';
 import {mount as mountFinale} from './choreography/finale';
 import {mount as mountVisit} from './choreography/visit';
+import {mount as mountFab} from './fab';
 import {pageModules,pageOf} from './pages';
 import type {Ctx,Teardown} from './ctx';
 export type {Ctx,Teardown};
 const mounts:Record<string,(ctx:Ctx)=>Teardown>={
  hero:mountHero,chapters:mountChapters,collection:mountCollection,finale:mountFinale,
  visit:mountVisit,
- fab:()=>()=>{}// replaced by the floating WhatsApp button module in Task 7
+ fab:mountFab
 };
 export async function boot():Promise<void>{
  const root=document.documentElement;

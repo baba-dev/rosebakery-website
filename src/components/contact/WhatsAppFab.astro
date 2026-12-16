@@ -14,4 +14,18 @@ const {locale}=Astro.props;const href=whatsappContactUrl();const t=contactCopy[l
 .wa-fab-label{display:none}
 @media(min-width:768px){.wa-fab-label{display:inline}}
 @media(prefers-reduced-motion:no-preference){.wa-fab{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.wa-fab:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 36px rgb(0 0 0/.3)}}
+/* Engine states (absent data-fab = plainly visible). Hidden and tucked are visibility:hidden so they never take focus. */
+.wa-fab[data-fab=hidden],.wa-fab[data-fab=tucked]{opacity:0;visibility:hidden;transform:translateY(12px) scale(.9)}
+.wa-fab[data-fab]{gap:0}
+.wa-fab[data-fab] .wa-fab-label{max-inline-size:0;overflow:hidden;white-space:nowrap;opacity:0}
+@keyframes wa-fab-pulse{0%{box-shadow:0 14px 30px rgb(0 0 0/.25),0 0 0 0 rgb(233 163 169/.7)}100%{box-shadow:0 14px 30px rgb(0 0 0/.25),0 0 0 22px rgb(233 163 169/0)}}
+@media(prefers-reduced-motion:no-preference){
+.wa-fab[data-fab]{transition:opacity .4s ease,visibility 0s linear .4s,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.wa-fab[data-fab=shown]{transition:opacity .4s ease,visibility 0s,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.wa-fab[data-fab] .wa-fab-label{transition:max-inline-size .4s cubic-bezier(.2,.8,.2,1),opacity .3s,margin-inline-start .4s}
+.wa-fab.is-pulsing{animation:wa-fab-pulse 1.4s ease-out 2}
+}
+@media(min-width:768px){
+.wa-fab[data-fab]:hover .wa-fab-label,.wa-fab[data-fab]:focus-visible .wa-fab-label{max-inline-size:10rem;opacity:1;margin-inline-start:.5rem}
+}
 </style>

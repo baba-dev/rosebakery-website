@@ -355,3 +355,70 @@ for (const [label, viewport, mobile] of [
     expect(await page.evaluate(() => document.activeElement?.classList.contains("reach-line--primary"))).toBe(true);
     await context.close();
   });
+
+const fabHidden = (page: Page) =>
+  page.locator(".wa-fab").evaluate((el) => getComputedStyle(el).visibility === "hidden");
+test("fab is hidden at the top of the homepage and shown after the hero", async ({ page }) => {
+  test.skip(page.context().browser()?.browserType().name() !== "chromium", "full tier needs WebGL");
+  await boot(page, "/");
+  await expect(page.locator(".wa-fab")).toHaveAttribute("data-fab", "hidden");
+  expect(await fabHidden(page)).toBe(true);
+  // an invisible control must not take keyboard focus
+  const focused = await page.locator(".wa-fab").evaluate((el: HTMLElement) => {
+    el.focus();
+    return document.activeElement === el;
+  });
+  expect(focused).toBe(false);
+  await page.evaluate(() => {
+    const h = document.querySelector("#hero") as HTMLElement;
+    scrollTo(0, h.offsetTop + h.offsetHeight + 400);
+  });
+  await expect(page.locator(".wa-fab")).toHaveAttribute("data-fab", "shown", { timeout: 8000 });
+  await expect.poll(() => fabHidden(page)).toBe(false);
+  await expect
+    .poll(() => page.locator(".wa-fab").evaluate((el) => Number(getComputedStyle(el).opacity)))
+    .toBeGreaterThan(0.95);
+  const focusedShown = await page.locator(".wa-fab").evaluate((el: HTMLElement) => {
+    el.focus();
+    return document.activeElement === el;
+  });
+  expect(focusedShown).toBe(true);
+});
+test("fab tucks away in the visit reach section", async ({ page }) => {
+  test.skip(page.context().browser()?.browserType().name() !== "chromium", "full tier needs WebGL");
+  await boot(page, "/visit/");
+  await page.evaluate(() => {
+    const t = document.querySelector("[data-threshold]") as HTMLElement;
+    scrollTo(0, t.offsetTop + t.offsetHeight + 200);
+  });
+  await expect(page.locator(".wa-fab")).toHaveAttribute("data-fab", "shown", { timeout: 8000 });
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect(page.locator(".wa-fab")).toHaveAttribute("data-fab", "tucked", { timeout: 8000 });
+  await expect.poll(() => fabHidden(page)).toBe(true);
+});
+test("fab stays visible with reduced motion", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator(main)).toHaveAttribute("data-experience", "css");
+  await expect(page.locator(".wa-fab")).not.toHaveAttribute("data-fab", /.*/);
+  await expect(page.locator(".wa-fab")).toBeVisible();
+  await context.close();
+});
+test("fab has no data-fab attribute without the engine", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/visit/");
+  await expect(page.locator(".wa-fab")).not.toHaveAttribute("data-fab", /.*/);
+  await expect(page.locator(".wa-fab")).toBeVisible();
+  await context.close();
+});
+test("pagehide teardown leaves the fab visible", async ({ page }) => {
+  test.skip(page.context().browser()?.browserType().name() !== "chromium", "full tier needs WebGL");
+  await boot(page, "/");
+  await expect(page.locator(".wa-fab")).toHaveAttribute("data-fab", "hidden");
+  await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
+  await expect(page.locator(".wa-fab")).not.toHaveAttribute("data-fab", /.*/);
+  expect(await fabHidden(page)).toBe(false);
+  expect(await page.locator(".wa-fab").evaluate((el) => el.getAttribute("style") ?? "")).not.toMatch(/opacity|transform|translate/);
+});
