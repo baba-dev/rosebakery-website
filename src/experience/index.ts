@@ -6,8 +6,14 @@ import {mount as mountHero} from './choreography/hero';
 import {mount as mountChapters} from './choreography/chapters';
 import {mount as mountCollection} from './choreography/collection';
 import {mount as mountFinale} from './choreography/finale';
+import {pageModules,pageOf} from './pages';
 import type {Ctx,Teardown} from './ctx';
 export type {Ctx,Teardown};
+const mounts:Record<string,(ctx:Ctx)=>Teardown>={
+ hero:mountHero,chapters:mountChapters,collection:mountCollection,finale:mountFinale,
+ visit:()=>()=>{},// replaced by the visit choreography module in Task 5
+ fab:()=>()=>{}// replaced by the floating WhatsApp button module in Task 7
+};
 export async function boot():Promise<void>{
  const root=document.documentElement;
  const main=document.querySelector<HTMLElement>('main[data-experience]');
@@ -44,7 +50,7 @@ export async function boot():Promise<void>{
   teardowns.push(()=>document.removeEventListener('click',onClick));
   window.addEventListener('pagehide',()=>teardowns.splice(0).reverse().forEach(t=>t()),{once:true});
   if(main.dataset.experience!=='dom')main.dataset.experience=tier;
-  for(const mod of [mountHero,mountChapters,mountCollection,mountFinale]){try{teardowns.push(mod(ctx))}catch{/* module failure leaves the static page for that block */}}
+  for(const name of pageModules[pageOf(main)]){try{teardowns.push(mounts[name](ctx))}catch{/* module failure leaves the static page for that block */}}
   const preloader=document.querySelector<HTMLElement>('[data-preloader]');
   const heroImage=document.querySelector<HTMLImageElement>('#hero img');
   if(preloader){
