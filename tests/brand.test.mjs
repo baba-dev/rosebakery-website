@@ -13,6 +13,10 @@ const BRAND_FILES=[
  'src/styles/visit.css',
  'src/experience/choreography/visit.ts',
  'src/experience/choreography/burst.ts',
+ 'src/experience/fab.ts',
+ 'src/experience/magnetic.ts',
+ 'src/components/home/Finale.astro',
+ 'src/components/home/HomeHeader.astro',
 ];
 const ALLOWED=new Set(['#e9a3a9','#d297a1','#f6c8cb','#f8f5ec','#f2e8cf','#1a1214','#6b5560','#fff','#ffffff']);
 const files=()=>{

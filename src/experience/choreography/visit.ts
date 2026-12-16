@@ -122,7 +122,7 @@ export function mount(ctx:Ctx):Teardown{
   }
  });
  // II–III. Desktop: each door pins while its arch opens and its copy is choreographed against the scroll.
- mm.add(ctx.cfg.pin?'(min-width: 768px)':'not all',()=>{
+ mm.add(ctx.cfg.pin?'(min-width: 768px) and (min-height: 600px)':'not all',()=>{
   const extras:Array<()=>void>=[];
   doors.forEach((door,i)=>{
    const tl=gsap.timeline({defaults:{ease:'none'}});
@@ -156,7 +156,7 @@ export function mount(ctx:Ctx):Teardown{
   return ()=>{reveal.clear();extras.splice(0).forEach(fn=>fn())};
  });
  // Mobile and coarse narrow screens: no pins. A short scrubbed arch morph and batched copy reveals; no skew.
- mm.add(ctx.cfg.pin?'(max-width: 767px)':'all',()=>{
+ mm.add(ctx.cfg.pin?'(max-width: 767px), (max-height: 599px)':'all',()=>{
   const reveals=new Map<Element,gsap.core.Timeline>();
   doors.forEach((door,i)=>{
    const morph=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:door.media,start:'top 95%',end:'top 35%',scrub:.6,invalidateOnRefresh:true}});

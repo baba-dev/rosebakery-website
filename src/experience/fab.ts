@@ -17,7 +17,11 @@ export function mount(ctx:Ctx):Teardown{
  let alive=true,ready=false,entered=false,pastIntro=!after,reachInView=false;
  const observers:IntersectionObserver[]=[];
  let tween:gsap.core.Tween|null=null;
+ // First application of "hidden": no fade (the button would otherwise flash visible, then fade, on every load).
+ fab.style.transition='none';
  fab.dataset.fab='hidden';
+ void fab.offsetWidth;
+ fab.style.removeProperty('transition');
  const apply=()=>{
   if(!ready)return;
   const next=fabState({pastIntro,reachInView});

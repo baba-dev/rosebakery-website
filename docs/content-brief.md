@@ -82,7 +82,7 @@ Everything below is **demo content** written so the client can react to the page
 | --- | --- | --- | --- |
 | `finale.title` | Taste the rose. | تذوّق الورد. | ≤ 45 characters |
 | `finale.cta` | Order on WhatsApp | اطلب عبر واتساب | ≤ 24 characters |
-| `finale.address` | Al Khuwair · Al Qurm | الخويير · القرم | 1 line: building, street, area |
+| `finale.address` | Al Khuwair · Al Qurm | الخوير · القرم | 1 line: building, street, area |
 
 ### Visit page
 

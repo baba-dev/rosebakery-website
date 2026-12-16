@@ -12,7 +12,7 @@ Branch `claude/gracious-johnson-5uusqx`. Scope: static contact data with footer,
 | `npx playwright test --project=chromium --trace off` (software WebGL) | Run 1: 108 passed, 1 failed. Run 2: 109 passed, 0 failed |
 
 ### The one e2e failure (flaky, not skipped)
-Run 1: `experience-visit.spec.ts:361 fab is hidden at the top of the homepage and shown after the hero` failed at line 365 (`fabHidden` expected true, received false: computed `visibility` was not yet `hidden` although `data-fab="hidden"` was already set). Re-run alone 3 of 3 passed; the full suite re-run passed 109 of 109. Likely a race under load (the test reads computed visibility immediately after the attribute assertion, while the fade/visibility transition is still settling). No test was skipped or loosened and no product code was changed; the race is recorded here for the final review (the assertion could poll like the shown-state assertions below it do).
+Run 1: `experience-visit.spec.ts:361 fab is hidden at the top of the homepage and shown after the hero` failed at line 365 (`fabHidden` expected true, received false: computed `visibility` was not yet `hidden` although `data-fab="hidden"` was already set). Re-run alone 3 of 3 passed; the full suite re-run passed 109 of 109. Final review found this was a real product flash, not a test race: the button shipped visible, `fab.mount` set `data-fab="hidden"`, and the hidden rule faded opacity with a delayed visibility change, so it was briefly visible on every load of an engine page without a preloader. Fixed in the follow-up (the first application of `hidden` now skips the transition); the `fabHidden` assertions also poll, and a regression test samples the computed style as soon as `data-fab="hidden"` is set.
 
 Cleanup in this commit: removed the unused `contactCopy` keys `visitTitle`, `visitLede`, `follow` (en and ar) after a grep found no use in src/, tests/ or scripts/.
 
@@ -20,7 +20,7 @@ Cleanup in this commit: removed the unused `contactCopy` keys `visitTitle`, `vis
 Screenshots of `/visit/` and `/ar/visit/` at 1280 and 390 wide through threshold, door one, door two and reach, from the built site via `astro preview` with a forced full-tier boot (software WebGL, so layout/colour/type only). At 1280 the engine booted `full` (pinned doors); at 390 it booted `lite` (stacked, no pin). Horizontal overflow (scrollWidth minus innerWidth) was 0 in all four combinations.
 
 Findings:
-- Pink: primary buttons, the awning in the placeholder door art, the WhatsApp finale heading and the floating WhatsApp button all use the #e9a3a9 family; ivory and espresso surfaces sit beside them without clashing.
+- Pink: primary buttons, the awning in the placeholder door art, the WhatsApp finale heading and the floating WhatsApp button all use the #e9a3a9 family; ivory and dark ink surfaces sit beside them without clashing.
 - Type: English headings are Bodoni Moda italic, body and eyebrow are Manrope. Arabic headings and body render in Noto Naskh / Noto Sans Arabic, right aligned, with the eyebrow, rule, buttons and hours line mirrored.
 - Door two mirrors correctly: media left and text right in Arabic at 1280, mirrored arch curve at 390. English door two has media right.
 - Threshold (hero) reads well on the bakery photograph at both widths; the nav switches to the menu button at 390.
