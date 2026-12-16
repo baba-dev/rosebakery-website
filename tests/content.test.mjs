@@ -13,3 +13,12 @@ test('menu has 15 items and formats OMR',()=>{assert.equal(menuItems.length,15);
 test('whatsapp link is null until a number and approval exist',()=>{assert.equal(whatsappOrder(menuItems[0],1,'en'),null);assert.equal(whatsappOrder(menuItems[0],0,'en'),null);assert.equal(whatsappOrder(menuItems[0],100,'en'),null);});
 test('whatsappContactUrl returns null for null, short and non-digit numbers',()=>{assert.equal(whatsappContactUrl(null),null);assert.equal(whatsappContactUrl('1234'),null);assert.equal(whatsappContactUrl('+968 7171 8871'),null);});
 test('whatsappContactUrl returns https://wa.me/96871718871 for the client number',()=>{assert.equal(whatsappContactUrl('96871718871'),'https://wa.me/96871718871');assert.equal(whatsappContactUrl(),'https://wa.me/96871718871');});
+test('visit content exists in both locales with two-line headline',()=>{
+ for(const loc of ['en','ar']){
+  const v=homeContent[loc].visit;
+  assert.ok(v,loc+' visit missing');
+  assert.equal(v.threshold.headline.length,2);
+  for(const f of [v.threshold.eyebrow,...v.threshold.headline,v.threshold.lede,v.threshold.cue,v.doorOne.kicker,v.doorOne.body,v.doorTwo.kicker,v.doorTwo.body,v.reach.title,v.reach.lede]){assert.equal(f.status,'placeholder');assert.ok(f.text.length>0);}
+ }
+ assert.ok(placeholderFields().some(f=>f.id==='visit.threshold.headline.0'));
+});

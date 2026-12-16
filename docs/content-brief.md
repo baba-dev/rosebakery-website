@@ -84,6 +84,22 @@ Everything below is **demo content** written so the client can react to the page
 | `finale.cta` | Order on WhatsApp | اطلب عبر واتساب | ≤ 24 characters |
 | `finale.address` | Al Khuwair · Al Qurm | الخويير · القرم | 1 line: building, street, area |
 
+### Visit page
+
+| Id | English demo text | Arabic demo text | Suggested length |
+| --- | --- | --- | --- |
+| `visit.threshold.eyebrow` | Two branches · Muscat | فرعان · مسقط | ≤ 30 characters |
+| `visit.threshold.headline.0` | Visit | زوروا | ≤ 60 characters |
+| `visit.threshold.headline.1` | us. | مخبزنا. | ≤ 60 characters |
+| `visit.threshold.lede` | Two doors in Muscat. Come in for something fresh from the oven. | بابان في مسقط. تعالوا لشيء طازج من الفرن. | ≤ 140 characters |
+| `visit.threshold.cue` | Scroll | مرّر | ≤ 60 characters |
+| `visit.doorOne.kicker` | Door one | الباب الأول | ≤ 24 characters |
+| `visit.doorOne.body` | Choose your pieces and we will prepare the box. | اختاروا قطعكم ونحن نجهّز العلبة. | ≤ 140 characters |
+| `visit.doorTwo.kicker` | Door two | الباب الثاني | ≤ 24 characters |
+| `visit.doorTwo.body` | Come by, pick your favourites and take them home. | مرّوا علينا، واختاروا المفضّل لديكم وخذوه معكم. | ≤ 140 characters |
+| `visit.reach.title` | Say hello. | قولوا مرحبًا. | ≤ 45 characters |
+| `visit.reach.lede` | Message us on WhatsApp, or write to us. | راسلونا عبر واتساب أو اكتبوا لنا. | ≤ 140 characters |
+
 ## Menu to confirm
 
 Names and prices come from the client menu card. Confirm each one, and confirm whether prices include tax.

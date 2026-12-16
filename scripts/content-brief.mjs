@@ -14,6 +14,7 @@ const where=id=>{
  if(a==='quotes')return 'Quotes band (only renders when approved)';
  if(a==='collection')return 'Collection gallery';
  if(a==='finale')return 'Finale';
+ if(a==='visit')return 'Visit page';
  return a;
 };
 const length=id=>{
