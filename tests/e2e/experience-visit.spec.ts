@@ -286,3 +286,37 @@ test("reduced motion shows everything without js-experience", async ({
   expect(await page.locator(".pin-spacer").count()).toBe(0);
   await context.close();
 });
+for (const [label, viewport, mobile] of [
+  ["desktop", { width: 1280, height: 800 }, false],
+  ["mobile 390", { width: 390, height: 800 }, true],
+] as const)
+  test(`${label}: contact lines and door actions take keyboard focus before they are scrolled into view`, async ({
+    browser,
+    browserName,
+  }) => {
+    test.skip(browserName !== "chromium", "motion tier needs WebGL");
+    const context = await browser.newContext({ viewport, hasTouch: mobile, isMobile: mobile });
+    const page = await context.newPage();
+    await page.addInitScript(forceFull);
+    await page.goto("/visit/");
+    await expect(page.locator(main)).toHaveAttribute("data-experience", /^(full|lite|dom)$/, { timeout: 12000 });
+    await page.waitForTimeout(500);
+    for (const sel of [".reach-line--primary", "#door-1 .door-actions .btn-light", "#door-0 .door-actions .btn-ghost"]) {
+      await page.evaluate(() => scrollTo(0, 0));
+      const landed = await page.locator(sel).evaluate((el: HTMLElement) => {
+        el.focus();
+        return document.activeElement === el;
+      });
+      expect(landed, sel).toBe(true);
+      // once focused, the scene must show it (it arrives instead of staying faded)
+      await expect
+        .poll(() => page.locator(sel).evaluate((el) => Number(getComputedStyle(el).opacity)), { timeout: 8000 })
+        .toBeGreaterThan(0.95);
+    }
+    // keyboard: Tab from the last door action reaches the WhatsApp line
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.locator("#door-1 .door-actions .btn-ghost").evaluate((el: HTMLElement) => el.focus());
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => document.activeElement?.classList.contains("reach-line--primary"))).toBe(true);
+    await context.close();
+  });

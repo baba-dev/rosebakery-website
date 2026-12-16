@@ -22,12 +22,14 @@ function copyIn(tl:gsap.core.Timeline,p:Door,at:number,rtl:boolean){
  if(p.rule)tl.from(p.rule,{scaleX:0,transformOrigin:rtl?'right center':'left center',duration:.2,ease:'power2.out'},at+.25);
  if(p.body)tl.from(p.body,{y:26,autoAlpha:0,duration:.3,ease:'power2.out'},at+.3);
 }
+// Interactive elements (door actions, reach lines) fade with opacity only, never visibility, so they stay in the tab order;
+// focusing one brings its scene in (see the focusin handlers in mount).
 // The door's own details: the kicker leads, the map pin draws itself, the hours slide in from the inline start, the actions settle.
 function details(tl:gsap.core.Timeline,p:Door,at:number,rtl:boolean){
  if(p.eyebrow)tl.from(p.eyebrow,{y:18,autoAlpha:0,duration:.25,ease:'power2.out'},Math.max(0,at-.06));
  if(p.glyph)tl.fromTo(p.glyph,{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.32,ease:'power1.inOut'},at+.38);
  if(p.hours)tl.from(p.hours,{x:rtl?14:-14,autoAlpha:0,duration:.25,ease:'power2.out'},at+.46);
- if(p.actions.length)tl.from(p.actions,{y:24,autoAlpha:0,stagger:.08,duration:.3,ease:'power3.out'},at+.5);
+ if(p.actions.length)tl.from(p.actions,{y:24,opacity:0,stagger:.08,duration:.3,ease:'power3.out'},at+.5);
 }
 export function mount(ctx:Ctx):Teardown{
  const main=document.querySelector<HTMLElement>('main[data-visit]');
@@ -38,6 +40,10 @@ export function mount(ctx:Ctx):Teardown{
  const doors=[...main.querySelectorAll<HTMLElement>('[data-door]')].map(doorOf).filter((d):d is Door=>!!d);
  const reach=main.querySelector<HTMLElement>('[data-reach]');
  const cleanups:Array<()=>void>=[];
+ // How each door shows its finished state when keyboard focus lands in it; set by the active matchMedia variant.
+ const reveal=new Map<HTMLElement,()=>void>();
+ const listen=(el:EventTarget,type:string,fn:EventListener)=>{el.addEventListener(type,fn);cleanups.push(()=>el.removeEventListener(type,fn))};
+ doors.forEach(d=>listen(d.copy,'focusin',()=>reveal.get(d.copy)?.()));
  doors.forEach(d=>d.media.setAttribute('data-gl-live',''));
  // Door two opens on door one's image: a decorative copy of it sits over door two's own and dissolves away.
  // The DOM crossfade always runs; on GL tiers the plane's liquid transition (uLiquid, as the homepage "fire") carries it.
@@ -72,13 +78,13 @@ export function mount(ctx:Ctx):Teardown{
    const cue=threshold.querySelector('.cue-line');
    const origin=rtl?'right center':'left center';
    gsap.set(words,{y:46,autoAlpha:0});
-   gsap.set(fades,{autoAlpha:0,y:28});
+   gsap.set(fades,{opacity:0,y:28});// the cue is a link: opacity only, it stays focusable
    const pulse=cue?gsap.timeline({paused:true,repeat:-1,repeatDelay:.5})
     .fromTo(cue,{scaleX:0,autoAlpha:1,transformOrigin:origin},{scaleX:1,duration:1.2,ease:'power2.inOut'})
     .to(cue,{autoAlpha:0,duration:.6,ease:'power1.out'}):null;
    const intro=gsap.timeline({paused:true,onComplete:()=>{pulse?.play()}})
     .to(words,{y:0,autoAlpha:1,duration:1.1,stagger:.05,ease:'expo.out'})
-    .to(fades,{autoAlpha:1,y:0,duration:.9,stagger:.12,ease:'power3.out'},.45);
+    .to(fades,{opacity:1,y:0,duration:.9,stagger:.12,ease:'power3.out'},.45);
    void ctx.ready.then(()=>intro.play());
    const copy=threshold.querySelector('.threshold-copy');
    if(copy)gsap.to(copy,{yPercent:-14,autoAlpha:.15,ease:'none',scrollTrigger:{trigger:threshold,start:'top top',end:'bottom top',scrub:true}});
@@ -98,16 +104,19 @@ export function mount(ctx:Ctx):Teardown{
    reach.setAttribute('data-arm','');
    gsap.set(words,{y:46,autoAlpha:0});
    gsap.set(fades,{y:24,autoAlpha:0});
-   gsap.set(lines,{y:30,autoAlpha:0});
+   gsap.set(lines,{y:30,opacity:0});
    const arrival=gsap.timeline({paused:true})
     .to(words,{y:0,autoAlpha:1,stagger:.05,duration:1,ease:'expo.out'},0)
     .to(fades,{y:0,autoAlpha:1,stagger:.12,duration:.8,ease:'power3.out'},.2)
-    .to(lines,{y:0,autoAlpha:1,stagger:.12,duration:.8,ease:'power3.out'},.45);
-   ScrollTrigger.create({trigger:reach,start:'top 70%',once:true,refreshPriority:-1,onEnter:()=>{
+    .to(lines,{y:0,opacity:1,stagger:.12,duration:.8,ease:'power3.out'},.45);
+   const arrive=()=>{
+    if(reach.hasAttribute('data-arrived'))return;
     reach.setAttribute('data-arrived','');
     petalBurst(ctx);
     arrival.play();
-   }});
+   };
+   ScrollTrigger.create({trigger:reach,start:'top 70%',once:true,refreshPriority:-1,onEnter:arrive});
+   listen(reach,'focusin',arrive);
   }
  });
  // II–III. Desktop: each door pins while its arch opens and its copy is choreographed against the scroll.
@@ -138,9 +147,11 @@ export function mount(ctx:Ctx):Teardown{
    }
    // a short hold so the finished composition rests before the pin releases
    tl.to({},{duration:.15});
-   ScrollTrigger.create({trigger:door.pin,start:'top top',end:coarse()?'+=100%':'+=150%',pin:true,pinSpacing:true,anticipatePin:1,scrub:.6,animation:tl,invalidateOnRefresh:true});
+   const st=ScrollTrigger.create({trigger:door.pin,start:'top top',end:coarse()?'+=100%':'+=150%',pin:true,pinSpacing:true,anticipatePin:1,scrub:.6,animation:tl,invalidateOnRefresh:true});
+   // keyboard focus inside a door that has not played yet: scroll to its finished, still-pinned composition
+   reveal.set(door.copy,()=>{if(st.progress<.9)ctx.scroll.scrollTo(st.start+(st.end-st.start)*.95)});
   });
-  return ()=>extras.splice(0).forEach(fn=>fn());
+  return ()=>{reveal.clear();extras.splice(0).forEach(fn=>fn())};
  });
  // Mobile and coarse narrow screens: no pins. A short scrubbed arch morph and batched copy reveals; no skew.
  mm.add(ctx.cfg.pin?'(max-width: 767px)':'all',()=>{
@@ -157,8 +168,10 @@ export function mount(ctx:Ctx):Teardown{
    details(tl,door,0,rtl);
    tl.timeScale(.55);
    reveals.set(door.copy,tl);
+   reveal.set(door.copy,()=>{tl.delay(0).play()});
   });
   ScrollTrigger.batch([...reveals.keys()],{start:'top 85%',once:true,onEnter:batch=>batch.forEach((el,i)=>{reveals.get(el)?.delay(i*.12).play()})});
+  return ()=>reveal.clear();
  });
  const refresh=()=>ScrollTrigger.refresh();
  window.addEventListener('resize',refresh);
