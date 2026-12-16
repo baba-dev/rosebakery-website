@@ -1,6 +1,6 @@
 ---
 import {site,contactCopy,whatsappContactUrl,type Locale} from '../../content/site';
-interface Props {locale:Locale;variant:'footer'|'visit'|'finale'}
+interface Props {locale:Locale;variant:'footer'|'finale'}
 const {locale,variant}=Astro.props;
 const t=contactCopy[locale];const wa=whatsappContactUrl();
 const ext={target:'_blank',rel:'noopener noreferrer'} as const;
@@ -22,28 +22,6 @@ const label=(b:(typeof site.branches)[number])=>t.branch+' '+b.name[locale];
    <li><a href={site.social.facebook} rel="me noopener noreferrer" target="_blank">{t.facebook}<span class="visually-hidden"> {hint}</span></a></li>
   </ul>
  </div>}
-{variant==='visit'&&
- <div class="contact-visit">
-  <ul class="branch-cards">{site.branches.map(b=>
-   <li class="branch-card" data-branch={b.id}>
-    <img class="branch-image" src={b.image} alt="" width="1200" height="800" loading="lazy" decoding="async"/>
-    <h2>{label(b)}</h2>
-    <p class="branch-note">{t.hours}</p>
-    <p class="branch-actions"><a class="contact-btn" href={b.directionsUrl} {...ext}>{t.directions}<span class="visually-hidden"> {hint}</span></a><a class="contact-link" href={b.mapUrl} {...ext}>{t.viewMap}<span class="visually-hidden"> {hint}</span></a></p>
-   </li>)}</ul>
-  <section class="contact-details" aria-labelledby="contact-heading">
-   <h2 id="contact-heading">{t.contact}</h2>
-   <ul>
-    {wa&&<li><span>{t.whatsapp}</span><a href={wa} {...ext} dir="ltr">{site.phoneDisplay}<span class="visually-hidden"> {hint}</span></a></li>}
-    <li><span>{t.email}</span><a href={'mailto:'+site.email} dir="ltr">{site.email}</a></li>
-   </ul>
-   <h2 id="follow-heading">{t.follow}</h2>
-   <ul aria-labelledby="follow-heading">
-    <li><span>{t.instagram}</span><a href={site.social.instagram} rel="me noopener noreferrer" target="_blank" dir="ltr">{site.instagramHandle}<span class="visually-hidden"> {hint}</span></a></li>
-    <li><span>{t.facebook}</span><a href={site.social.facebook} rel="me noopener noreferrer" target="_blank" dir="ltr">rosebakery.om<span class="visually-hidden"> {hint}</span></a></li>
-   </ul>
-  </section>
- </div>}
 <style is:global>
 .contact-finale{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.75rem}
 .contact-finale a,.contact-footer a{position:relative;display:inline-flex;align-items:center;min-block-size:44px;text-decoration:none;font-family:'Manrope',system-ui,sans-serif;font-weight:500;font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:inherit}
@@ -56,22 +34,4 @@ const label=(b:(typeof site.branches)[number])=>t.branch+' '+b.name[locale];
 .contact-footer a:focus-visible,.contact-finale a:focus-visible{outline:2px solid #e9a3a9;outline-offset:3px}
 .contact-footer{display:grid;gap:.25rem;justify-items:center}
 .contact-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.5rem}
-.contact-visit{display:grid;gap:clamp(2rem,5vw,3.5rem);margin-block-start:2rem;color:#1a1214}
-.branch-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
-.branch-card{padding:clamp(1.25rem,3vw,2rem);border:1px solid #d297a1;background:#f2e8cf;border-radius:1.25rem;display:grid;gap:.75rem;align-content:start}
-.branch-image{inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover;border-radius:.75rem}
-.branch-card h2,.contact-details h2{margin:0;font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.5rem,3vw,2rem)}
-:dir(rtl) .branch-card h2,:dir(rtl) .contact-details h2{font-family:'Noto Naskh Arabic',serif;font-style:normal;font-weight:700}
-.contact-visit{font-family:'Manrope',system-ui,sans-serif}
-:dir(rtl) .contact-visit{font-family:'Noto Sans Arabic',system-ui,sans-serif}
-.branch-note{margin:0;font-size:.875rem;color:#6b5560}
-.branch-actions{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem}
-.contact-btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:44px;padding:.95rem 1.9rem;border-radius:999px;background:#e9a3a9;color:#1a1214;text-decoration:none;font-weight:700;font-size:.8125rem;letter-spacing:.08em;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.contact-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 30px rgb(0 0 0/.25)}
-.contact-link{display:inline-flex;align-items:center;min-block-size:44px;color:#1a1214}
-.contact-details ul{list-style:none;margin:.5rem 0 1.5rem;padding:0;display:grid;gap:.25rem}
-.contact-details li{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center}
-.contact-details li span{min-inline-size:6.5rem;color:#6b5560;font-size:.875rem}
-.contact-details a{display:inline-flex;align-items:center;min-block-size:44px;color:#1a1214}
-@media(max-width:767px){.branch-cards{grid-template-columns:minmax(0,1fr)}}
 </style>

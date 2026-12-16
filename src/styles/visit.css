@@ -1,0 +1,83 @@
+/* Rose Bakery Visit page ("Two doors"): the homepage Blush Atelier recipes from experience.css,
+   applied to a threshold, two branch doors and a closing "reach us" scene. Static-first:
+   every word, link and image is visible without JavaScript; the experience layer only enhances. */
+
+/* Threshold: the hero tint and line-mask headline over the bakery plate */
+.threshold{min-block-size:clamp(34rem,100svh,60rem);color:#fff;display:grid;align-items:end}
+.threshold .hl{font-size:clamp(3.2rem,8vw,7rem)}
+.threshold-cue{display:inline-flex;align-items:center;gap:1rem;min-block-size:44px;color:#fff;text-decoration:none;font-size:.75rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase}
+:root[dir=rtl] .threshold-cue{letter-spacing:0;text-transform:none;font-size:.9rem}
+.cue-line{display:block;inline-size:4rem;block-size:1px;background:currentColor;transform-origin:left}
+:root[dir=rtl] .cue-line{transform-origin:right}
+/* A top veil keeps the white header legible over the bright bakery plate */
+.threshold .hero-tint{background:linear-gradient(180deg,rgb(60 20 32/.5),transparent 26%),linear-gradient(90deg,rgb(60 20 32/.72),rgb(60 20 32/.05) 65%),linear-gradient(0deg,rgb(210 151 161/.5),transparent 45%)}
+:root[dir=rtl] .threshold .hero-tint{background:linear-gradient(180deg,rgb(60 20 32/.5),transparent 26%),linear-gradient(270deg,rgb(60 20 32/.72),rgb(60 20 32/.05) 65%),linear-gradient(0deg,rgb(210 151 161/.5),transparent 45%)}
+/* The plates overscan for parallax; the picture's own height:100% would otherwise leave a band at the bottom */
+.threshold .hero-media img,.reach .finale-media img{block-size:124%}
+
+/* Doors: one scene per branch */
+.door{position:relative;min-block-size:36rem}
+.door-pin{display:grid;min-block-size:inherit;align-items:center}
+.door-media{position:relative;overflow:hidden;background:var(--cream)}
+.door-media img{position:absolute;inset-inline:0;inset-block-start:-10%;inline-size:100%;block-size:120%;object-fit:cover}
+.door-copy{position:relative;z-index:var(--z-copy)}
+.door-note{display:flex;align-items:center;gap:.6rem;margin:1.5rem 0 0;font-size:.8125rem;color:var(--mut,#6b5560)}
+.pin-glyph{flex:none;fill:none;stroke:var(--rose);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.door-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-block-start:2rem}
+/* Door one: the "dough" arch, media at the inline start, on ivory */
+.door--arch .door-pin{grid-template-columns:.95fr 1.05fr;gap:clamp(2rem,6vw,6rem);padding:clamp(4rem,9vw,8rem) clamp(1.25rem,7vw,7rem)}
+.door--arch .door-media{border-radius:20rem 20rem 0 0;aspect-ratio:1/1.05}
+/* Door two: the "finish" corner, media bleeding to the inline end, on cream.
+   The logical start-start corner faces the copy in both directions, so RTL mirrors without an override. */
+.door--corner{background:var(--cream)}
+.door--corner .door-pin{grid-template-columns:1fr 1.15fr;gap:clamp(2rem,6vw,6rem);padding-inline-start:clamp(1.25rem,7vw,7rem)}
+.door--corner .door-media{order:2;align-self:stretch;min-block-size:36rem;border-start-start-radius:22rem}
+.door--corner .door-copy{padding-block:clamp(4rem,9vw,8rem)}
+
+/* Reach us: the finale overlay with large editorial contact lines */
+.reach{min-block-size:clamp(34rem,95vh,52rem);color:#fff;display:grid;place-items:center;text-align:center}
+.reach-copy{position:relative;z-index:var(--z-copy);display:grid;justify-items:center;gap:clamp(2rem,4vw,3rem);padding:clamp(5rem,10vw,8rem) clamp(1.25rem,7vw,7rem)}
+.reach-lede{margin:1.25rem auto 0;max-inline-size:28rem;line-height:1.7;color:rgb(255 255 255/.88)}
+.reach-lines{list-style:none;margin:0;padding:0;display:grid;justify-items:center;gap:clamp(.5rem,1.4vw,1rem)}
+.reach-line{position:relative;display:inline-flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.25rem 1.25rem;min-block-size:44px;padding-block:.25rem .5rem;color:#fff;text-decoration:none}
+.reach-line::before,.reach-line::after{content:"";position:absolute;inset-inline:0;inset-block-end:0;block-size:1px}
+.reach-line::before{background:rgb(255 255 255/.35)}
+.reach-line::after{background:#f6c8cb;transform:scaleX(0);transform-origin:left}
+:root[dir=rtl] .reach-line::after{transform-origin:right}
+.reach-label{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(2rem,4.6vw,3.75rem);line-height:1.05}
+:root[dir=rtl] .reach-label{font-family:'Noto Naskh Arabic',serif;font-style:normal;font-weight:700;line-height:1.45}
+.reach-value{font-family:'Manrope',system-ui,sans-serif;font-size:.8125rem;font-weight:500;letter-spacing:.14em;color:rgb(255 255 255/.85)}
+.reach-line--primary .reach-label{font-size:clamp(2.6rem,6.4vw,5.25rem);color:#f6c8cb}
+.reach-line--primary .reach-value{color:#f6c8cb}
+.reach-line--primary::after,.reach-line:hover::after,.reach-line:focus-visible::after{transform:scaleX(1)}
+.reach-line:hover .reach-label,.reach-line:focus-visible .reach-label{color:#f6c8cb}
+
+/* Focus: a two-tone ring that reads on ivory, cream and the dark scenes */
+.visit :is(a,button):focus-visible{outline:2px solid #1a1214;outline-offset:2px;box-shadow:0 0 0 2px #f8f5ec}
+
+/* Responsive: one column, no pin-dependent layout */
+@media(max-width:767px){
+ .threshold{min-block-size:40rem}
+ .door--arch .door-pin,.door--corner .door-pin{grid-template-columns:1fr}
+ .door--arch .door-media{border-radius:12rem 12rem 0 0}
+ .door--corner .door-media{order:0;min-block-size:20rem;border-start-start-radius:8rem}
+ .door--corner .door-copy{padding:2.5rem clamp(1.25rem,7vw,7rem) 4rem 0}
+ .reach-line{flex-direction:column;align-items:center}
+}
+
+/* Motion: the static page gets the homepage's CSS-only reveals. Off for reduced motion. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes cue{0%{transform:scaleX(0)}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+ html:not(.js-experience) :is(.threshold .eyebrow,.threshold .lede,.threshold-cue){animation:rise 1s .6s both}
+ html:not(.js-experience) .cue-line{animation:cue 2.4s 1.6s ease-in-out infinite}
+ .reach-line::after{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+ .reach-label{transition:color .3s}
+ @supports (animation-timeline:view()){
+  .door-media img{animation:par linear both;animation-timeline:view();animation-range:cover}
+  html:not(.js-experience) :is(.door-media,.door-copy>*,.reach-head>*,.reach-lines>li){animation:pop linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+ }
+}
+
+/* Experience layer: GL planes draw under the page, so door backgrounds open up; desktop doors take a full screen to pin */
+.js-experience .door--corner{background:transparent}
+@media(min-width:768px){.js-experience .door-pin{min-block-size:100svh}}
