@@ -9,7 +9,7 @@ export const site={
  social:{instagram:'https://www.instagram.com/rosebakery.om',facebook:'https://www.facebook.com/rosebakery.om'},
  instagramHandle:'@rosebakery.om',
  branches:[
-  branch('al-khuwair','Al Khuwair','الخويير','https://maps.app.goo.gl/68tLZ38sqnpH6KcC7',23.5865625,58.4226875),
+  branch('al-khuwair','Al Khuwair','الخوير','https://maps.app.goo.gl/68tLZ38sqnpH6KcC7',23.5865625,58.4226875),
   branch('al-qurm','Al Qurm','القرم','https://maps.app.goo.gl/qeSipxcCkojDv9ck6',23.6113274,58.4948924)
  ],
  address:null,openingHours:null,contentStatus:'placeholder'

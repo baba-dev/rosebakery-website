@@ -362,7 +362,7 @@ test("fab is hidden at the top of the homepage and shown after the hero", async 
   test.skip(page.context().browser()?.browserType().name() !== "chromium", "full tier needs WebGL");
   await boot(page, "/");
   await expect(page.locator(".wa-fab")).toHaveAttribute("data-fab", "hidden");
-  expect(await fabHidden(page)).toBe(true);
+  await expect.poll(() => fabHidden(page)).toBe(true);
   // an invisible control must not take keyboard focus
   const focused = await page.locator(".wa-fab").evaluate((el: HTMLElement) => {
     el.focus();
@@ -419,6 +419,69 @@ test("pagehide teardown leaves the fab visible", async ({ page }) => {
   await expect(page.locator(".wa-fab")).toHaveAttribute("data-fab", "hidden");
   await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
   await expect(page.locator(".wa-fab")).not.toHaveAttribute("data-fab", /.*/);
-  expect(await fabHidden(page)).toBe(false);
+  await expect.poll(() => fabHidden(page)).toBe(false);
   expect(await page.locator(".wa-fab").evaluate((el) => el.getAttribute("style") ?? "")).not.toMatch(/opacity|transform|translate/);
 });
+
+test("fab is never painted visible after the engine marks it hidden (no flash then fade)", async ({ page }) => {
+  test.skip(page.context().browser()?.browserType().name() !== "chromium", "full tier needs WebGL");
+  await page.addInitScript(() => {
+    const w = window as unknown as { __fabSamples: Array<{ v: string; o: number }> };
+    w.__fabSamples = [];
+    new MutationObserver(() => {
+      const el = document.querySelector<HTMLElement>(".wa-fab");
+      if (!el || el.dataset.fab !== "hidden") return;
+      const cs = getComputedStyle(el);
+      w.__fabSamples.push({ v: cs.visibility, o: Number(cs.opacity) });
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ["data-fab"] });
+  });
+  await boot(page, "/visit/");
+  await expect(page.locator(".wa-fab")).toHaveAttribute("data-fab", "hidden");
+  const samples = await page.evaluate(
+    () => (window as unknown as { __fabSamples: Array<{ v: string; o: number }> }).__fabSamples,
+  );
+  expect(samples.length).toBeGreaterThan(0);
+  // the first application of "hidden" must already be invisible, not mid-fade
+  expect(samples[0].v === "hidden" || samples[0].o === 0).toBe(true);
+});
+test("phone landscape: doors are not pinned and their buttons stay inside the viewport", async ({ page }) => {
+  test.skip(page.context().browser()?.browserType().name() !== "chromium", "full tier needs WebGL");
+  await page.setViewportSize({ width: 844, height: 390 });
+  await boot(page);
+  expect(await page.locator(".pin-spacer").count()).toBe(0);
+  for (const d of [0, 1]) {
+    const btn = page.locator(`#door-${d} .door-actions .btn`).first();
+    await btn.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    const r = await btn.evaluate((el) => {
+      const b = el.getBoundingClientRect();
+      return { top: b.top, bottom: b.bottom, vh: innerHeight };
+    });
+    expect(r.top).toBeGreaterThanOrEqual(0);
+    expect(r.bottom).toBeLessThanOrEqual(r.vh);
+  }
+});
+for (const [lang, path] of [["en", "/"], ["ar", "/ar/"]] as const) {
+  for (const js of [true, false]) {
+    test(`finale branch names keep a gap between words (${lang}, js ${js ? "on" : "off"})`, async ({ browser }) => {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, javaScriptEnabled: js });
+      const page = await context.newPage();
+      await page.goto(path);
+      const gaps = await page.evaluate(() => {
+        const out: number[] = [];
+        document.querySelectorAll(".contact-finale a").forEach((a) => {
+          const ws = [...a.querySelectorAll<HTMLElement>(".w")];
+          for (let i = 1; i < ws.length; i++) {
+            const p = ws[i - 1].getBoundingClientRect(), c = ws[i].getBoundingClientRect();
+            out.push(document.dir === "rtl" || getComputedStyle(a).direction === "rtl" ? p.left - c.right : c.left - p.right);
+          }
+        });
+        return out;
+      });
+      // Arabic finale labels are all single words today, so only English must yield word pairs
+      if (lang === "en") expect(gaps.length).toBeGreaterThan(0);
+      for (const g of gaps) expect(g).toBeGreaterThan(0);
+      await context.close();
+    });
+  }
+}

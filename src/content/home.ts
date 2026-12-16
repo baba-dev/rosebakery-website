@@ -379,7 +379,7 @@ export const homeContent:Record<'en'|'ar',HomeContent>={
     "status": "placeholder"
    },
    "address": {
-    "text": "الخويير · القرم",
+    "text": "الخوير · القرم",
     "status": "placeholder"
    }
   },

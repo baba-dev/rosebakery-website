@@ -10,7 +10,7 @@ const {locale}=Astro.props;const href=whatsappContactUrl();const t=contactCopy[l
 <style is:global>
 .wa-fab{position:fixed;inset-inline-end:max(1rem,env(safe-area-inset-right));inset-block-end:max(1rem,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-block-size:56px;min-inline-size:56px;padding-inline:1rem;border-radius:999px;background:#e9a3a9;color:#1a1214;border:0;box-shadow:0 14px 30px rgb(0 0 0/.25);text-decoration:none;font-family:'Manrope',system-ui,sans-serif;font-weight:700;font-size:.8125rem;letter-spacing:.08em}
 :dir(rtl) .wa-fab{font-family:'Noto Sans Arabic',system-ui,sans-serif;letter-spacing:0}
-.wa-fab:focus-visible{outline:2px solid #1a1214;outline-offset:3px}
+.wa-fab:focus-visible{outline:2px solid #1a1214;outline-offset:3px;box-shadow:0 0 0 5px #f8f5ec}
 .wa-fab-label{display:none}
 @media(min-width:768px){.wa-fab-label{display:inline}}
 @media(prefers-reduced-motion:no-preference){.wa-fab{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.wa-fab:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 36px rgb(0 0 0/.3)}}
