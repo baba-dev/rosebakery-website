@@ -72,8 +72,8 @@ Everything below is **demo content** written so the client can react to the page
 | Id | English demo text | Arabic demo text | Suggested length |
 | --- | --- | --- | --- |
 | `collection.title` | The Collection | المجموعة | ≤ 45 characters |
-| `collection.lede` | Choose your pieces and we will prepare the box. Order on WhatsApp in three taps. | اختر قطعك ونحن نجهّز العلبة. اطلب عبر واتساب في ثلاث نقرات. | ≤ 140 characters |
-| `collection.cta` | Order on WhatsApp | اطلب عبر واتساب | ≤ 24 characters |
+| `collection.lede` | Choose your pieces, add them to your order, and send it to us on WhatsApp. | اختر قطعك، أضفها إلى طلبك، وأرسله إلينا عبر واتساب. | ≤ 140 characters |
+| `collection.cta` | Add to order | أضف إلى الطلب | ≤ 24 characters |
 | `collection.soon` | Ordering opens soon | الطلب يبدأ قريبًا | ≤ 24 characters |
 
 ### Finale

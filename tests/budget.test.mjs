@@ -32,3 +32,9 @@ test('remote script or font URLs fail',()=>{
  const errors=checkDist(fixture({head:'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=X"><script src="https://cdn.example.com/x.js"></script>'}));
  assert.ok(errors.some(e=>/remote/i.test(e)),errors.join('\n'));
 });
+test('lazy cart-ui chunk is excluded from the first-screen budget',()=>{
+ const dir=fixture();
+ writeFileSync(join(dir,'_astro/cart-ui.zzz.js'),randomBytes(300000).toString('base64'));
+ writeFileSync(join(dir,'_astro/entry.abc.js'),'import("./cart-ui.zzz.js");console.log(1)');
+ assert.deepEqual(checkDist(dir),[]);
+});

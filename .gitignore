@@ -7,3 +7,4 @@ playwright-report/
 test-results/
 .wrangler/
 .superpowers/
+dist-cart-demo/

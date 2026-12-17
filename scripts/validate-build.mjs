@@ -1,6 +1,7 @@
 import {readFileSync,existsSync,readdirSync,statSync} from 'node:fs';
 import assert from 'node:assert/strict';
-for(const prefix of ['','ar/'])for(const route of ['','our-story/','the-bakery/','our-craft/','catalogue/','visit/']){const path='dist/'+prefix+route+'index.html';assert.ok(existsSync(path),path);const html=readFileSync(path,'utf8');assert.match(html,/noindex,nofollow/);assert.match(html,prefix?/dir="rtl"/:/dir="ltr"/);assert.doesNotMatch(html,/wa\.me\/\d+\?text=/);}
+for(const prefix of ['','ar/'])for(const route of ['','our-story/','the-bakery/','our-craft/','catalogue/','visit/']){const path='dist/'+prefix+route+'index.html';assert.ok(existsSync(path),path);const html=readFileSync(path,'utf8');assert.match(html,/noindex,nofollow/);assert.match(html,prefix?/dir="rtl"/:/dir="ltr"/);assert.doesNotMatch(html,/wa\.me\/\d+\?text=/);
+ assert.doesNotMatch(html,/data-cart-add|data-cart-panel/,'cart must stay off until menu items are approved (demo flag leaked?)');}
 for(const path of ['dist/__design-system','dist/__media-review'])assert.ok(!existsSync(path),path);assert.ok(existsSync('dist/robots.txt'));
 for(const file of readdirSync('dist',{recursive:true})){const path='dist/'+file;if(statSync(path).isFile())assert.ok(statSync(path).size<25*1024*1024,path);}
 for(const prefix of ['','ar/']){const html=readFileSync('dist/'+prefix+'index.html','utf8');for(const scene of ['hero','story','pastry','bakery','ingredients','finale'])assert.ok(html.includes('data-scene="'+scene+'"'),scene);}
@@ -11,7 +12,8 @@ for(const prefix of ['','ar/']){const html=readFileSync('dist/'+prefix+'index.ht
  assert.ok(html.includes('id="collection"'));
  assert.equal((html.match(/data-card(?=[\s>=])/g)||[]).length,15,'cards');
  assert.equal((html.match(/data-order-soon(?=[\s>=])/g)||[]).length,15,'order-soon controls');
- assert.doesNotMatch(html,/wa\.me\/\d+\?text=/);}
+ assert.doesNotMatch(html,/wa\.me\/\d+\?text=/);
+ assert.doesNotMatch(html,/data-cart-add|data-cart-panel/,'cart must stay off until menu items are approved (demo flag leaked?)');}
 for(const prefix of ['','ar/']){const visit=readFileSync('dist/'+prefix+'visit/index.html','utf8');
  for(const needle of ['data-experience-page="visit"','data-gl-host','https://maps.app.goo.gl/68tLZ38sqnpH6KcC7','https://maps.app.goo.gl/qeSipxcCkojDv9ck6','destination=23.5865625,58.4226875','destination=23.6113274,58.4948924','https://wa.me/96871718871"','mailto:sales@rosebakery.co','https://www.instagram.com/rosebakery.om','https://www.facebook.com/rosebakery.om',prefix?'href="/ar/#collection"':'href="/#collection"',prefix?'href="/visit/"':'href="/ar/visit/"'])assert.ok(visit.includes(needle),prefix+'visit '+needle);
  assert.equal((visit.match(/data-door=/g)||[]).length,2,prefix+'visit doors');

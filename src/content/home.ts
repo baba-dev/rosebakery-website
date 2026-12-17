@@ -144,11 +144,11 @@ export const homeContent:Record<'en'|'ar',HomeContent>={
     "status": "placeholder"
    },
    "lede": {
-    "text": "Choose your pieces and we will prepare the box. Order on WhatsApp in three taps.",
+    "text": "Choose your pieces, add them to your order, and send it to us on WhatsApp.",
     "status": "placeholder"
    },
    "cta": {
-    "text": "Order on WhatsApp",
+    "text": "Add to order",
     "status": "placeholder"
    },
    "soon": {
@@ -357,11 +357,11 @@ export const homeContent:Record<'en'|'ar',HomeContent>={
     "status": "placeholder"
    },
    "lede": {
-    "text": "اختر قطعك ونحن نجهّز العلبة. اطلب عبر واتساب في ثلاث نقرات.",
+    "text": "اختر قطعك، أضفها إلى طلبك، وأرسله إلينا عبر واتساب.",
     "status": "placeholder"
    },
    "cta": {
-    "text": "اطلب عبر واتساب",
+    "text": "أضف إلى الطلب",
     "status": "placeholder"
    },
    "soon": {

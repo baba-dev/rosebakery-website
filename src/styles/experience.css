@@ -122,9 +122,9 @@
 .card h3{font-size:1.55rem;min-block-size:3.2rem}
 .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;margin-block-start:1.5rem}
 .price{font-weight:700;white-space:nowrap}
-.mini{display:inline-flex;align-items:center;min-block-size:44px;padding:.4rem 1rem;border-radius:999px;border:1.5px solid currentColor;font-size:.75rem;font-weight:700;text-decoration:none}
+.mini{font-family:inherit;background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;min-block-size:44px;padding:.4rem 1rem;border-radius:999px;border:1.5px solid currentColor;font-size:.75rem;font-weight:700;text-decoration:none}
 .mini-soon{opacity:.7;font-weight:500}
-a.mini:hover{background:var(--ink);color:var(--ivory)}
+a.mini:hover,button.mini:hover{background:var(--ink);color:var(--ivory)}
 .note{font-size:.75rem;color:#6b5560;margin-block-start:1.5rem}
 
 /* Finale */

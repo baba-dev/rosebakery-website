@@ -22,3 +22,18 @@ test('visit content exists in both locales with two-line headline',()=>{
  }
  assert.ok(placeholderFields().some(f=>f.id==='visit.threshold.headline.0'));
 });
+import {cartCopy} from '../src/content/cart.ts';
+test('cart copy has identical keys in both locales and no empty strings',()=>{
+ assert.deepEqual(Object.keys(cartCopy.en).sort(),Object.keys(cartCopy.ar).sort());
+ for(const loc of ['en','ar'])for(const [k,v] of Object.entries(cartCopy[loc])){
+  const s=typeof v==='function'?(k==='items'?v(2):v('X')):v;
+  assert.ok(typeof s==='string'&&s.length>0,loc+'.'+k);
+ }
+ for(const [k,v] of Object.entries(cartCopy.ar)){const s=typeof v==='function'?(k==='items'?v(2):v('X')):v;assert.match(s,/[\u0600-\u06FF]/,'ar.'+k)}
+});
+test('collection copy describes adding to an order, not a single-item WhatsApp link',()=>{
+ assert.equal(homeContent.en.collection.cta.text,'Add to order');
+ assert.doesNotMatch(homeContent.en.collection.lede.text,/three taps/i);
+ assert.doesNotMatch(homeContent.ar.collection.lede.text,/ثلاث نقرات/);
+ assert.equal(homeContent.ar.collection.cta.text,'أضف إلى الطلب');
+});

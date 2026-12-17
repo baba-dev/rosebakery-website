@@ -1,0 +1,64 @@
+---
+import {cartCopy} from '../../content/cart';
+import {menuItems} from '../../content/menu';
+import {isOrderable} from '../../content/catalogue';
+import {site,type Locale} from '../../content/site';
+import {defaultPickup,LIMITS} from '../../lib/order';
+interface Props {locale:Locale}
+const {locale}=Astro.props;const t=cartCopy[locale];
+const orderable=menuItems.filter(i=>isOrderable(i));
+const i18n={qty:t.qty('{n}'),added:t.added('{n}'),remove:t.remove,open:t.open,items1:t.items(1),itemsN:t.items(2).replace('2','{c}')};
+const json=(v:unknown)=>JSON.stringify(v).replace(/</g,'\\u003c');
+---
+{orderable.length>0&&<>
+<dialog class="cart" data-cart-panel data-lenis-prevent aria-labelledby="cart-title">
+<div class="cart-body">
+ <div class="cart-head"><h2 id="cart-title" tabindex="-1">{t.title}</h2><button type="button" class="cart-x" data-cart-close aria-label={t.close}><span aria-hidden="true">×</span></button></div>
+ <p class="cart-empty" data-cart-empty>{t.empty}</p>
+ <ul class="cart-lines" data-cart-lines></ul>
+ <p class="cart-total"><span>{t.total}</span><strong data-cart-total></strong></p>
+ <p class="cart-tax">{t.tax}</p>
+ <form class="cart-form" data-cart-form>
+  <label>{t.name}<input name="name" required maxlength={LIMITS.name} autocomplete="name"/></label>
+  <fieldset><legend>{t.branch}</legend>{site.branches.map(b=><label class="cart-radio"><input type="radio" name="branch" value={b.id} required/>{b.name[locale]}</label>)}</fieldset>
+  <label>{t.pickup}<input name="pickup" maxlength={LIMITS.pickup} value={defaultPickup(locale)}/></label>
+  <label>{t.note}<textarea name="note" rows="2" maxlength={LIMITS.note}></textarea></label>
+  <p class="cart-error" role="alert" data-cart-error hidden>{t.tooLong}</p>
+  <button type="submit" class="btn btn-solid" data-cart-send>{t.send}</button>
+ </form>
+</div>
+</dialog>
+<button type="button" class="cart-open cart-fab" data-cart-open hidden aria-label={t.open}><span>{t.view}</span><span class="cart-fab-count" data-cart-count></span></button>
+<div class="cart-live" role="status" aria-live="polite" data-cart-live></div>
+<script type="application/json" data-cart-i18n set:html={json(i18n)}></script>
+<script type="application/json" data-cart-catalogue set:html={json(orderable)}></script>
+</>}
+<style is:global>
+.cart{inline-size:min(30rem,100vw);max-inline-size:100vw;block-size:100dvh;max-block-size:100dvh;margin:0;margin-inline-start:auto;padding:0;border:0;background:var(--ivory);color:var(--ink);overflow:auto;font-family:'Manrope',system-ui,sans-serif}
+:root[dir=rtl] .cart{margin-inline-start:0;margin-inline-end:auto;font-family:'Noto Sans Arabic',system-ui,sans-serif}
+.cart-body{padding:1.5rem;min-block-size:100%;box-sizing:border-box}
+.cart-head h2:focus{outline:none}
+.cart::backdrop{background:rgb(17 31 21/.55)}
+.cart-head{display:flex;justify-content:space-between;align-items:center;margin-block-end:1rem}
+.cart-head h2{margin:0;font-size:1.5rem}
+.cart-x{min-inline-size:44px;min-block-size:44px;border:0;background:transparent;font-size:1.75rem;cursor:pointer;color:inherit}
+.cart-lines{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:center;padding-block-end:.75rem;border-block-end:1px solid rgb(26 18 20/.15)}
+.cart-line-ctl{display:flex;align-items:center;gap:.5rem;grid-column:1/-1}
+.cart-line-ctl button{min-inline-size:44px;min-block-size:44px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.cart-line-ctl .cart-rm{margin-inline-start:auto;border:0;text-decoration:underline;font-size:.8125rem}
+.cart-total{display:flex;justify-content:space-between;margin-block:1rem .25rem;font-size:1.125rem}
+.cart-tax{margin:0 0 1rem;font-size:.8125rem;opacity:.75}
+.cart-form{display:grid;gap:.9rem}
+.cart-form label,.cart-form legend{display:grid;gap:.3rem;font-size:.8125rem;font-weight:600}
+.cart-form input:not([type=radio]),.cart-form textarea{min-block-size:44px;padding:.6rem .8rem;border:1.5px solid rgb(26 18 20/.4);border-radius:.6rem;background:#fff;color:inherit;font:inherit}
+.cart-form fieldset{border:0;margin:0;padding:0;display:grid;gap:.4rem}
+.cart-radio{display:flex!important;align-items:center;gap:.6rem;min-block-size:44px;font-weight:500!important}
+.cart-error{margin:0;color:#8a1c1c;font-size:.875rem}
+.cart-form .btn:disabled{opacity:.5;cursor:not-allowed}
+.cart-live{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cart-open{position:relative;display:inline-flex;align-items:center;justify-content:center;min-inline-size:44px;min-block-size:44px;padding-inline:.6rem;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer}
+.cart-open[hidden]{display:none}
+.cart-fab{position:fixed;inset-inline-end:max(1rem,env(safe-area-inset-right));inset-block-end:calc(max(1rem,env(safe-area-inset-bottom)) + 56px + .75rem);z-index:60;gap:.5rem;min-block-size:48px;padding-inline:1.1rem;background:var(--ink);color:var(--ivory);border-color:var(--ink);box-shadow:0 14px 30px rgb(0 0 0/.25)}
+.cart-fab-count{display:inline-grid;place-items:center;min-inline-size:1.5rem;block-size:1.5rem;border-radius:999px;background:var(--rose-bag);color:var(--ink);font-size:.75rem}
+</style>
