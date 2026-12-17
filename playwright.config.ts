@@ -16,7 +16,8 @@ export default defineConfig({
     {
       // Demo build: every menu item orderable so the cart can be exercised. Never deployed.
       command:
-        "PUBLIC_CART_DEMO=1 npx astro build --outDir dist-cart-demo && PUBLIC_CART_DEMO=1 npx astro preview --outDir dist-cart-demo --host 127.0.0.1 --port 4322",
+        // Waits for the main server (its build is finished then) so two astro builds never run at once; the demo flag redirects output to dist-cart-demo (scripts/demo-guard.mjs).
+        "until curl -sf http://127.0.0.1:4321 >/dev/null; do sleep 2; done; PUBLIC_CART_DEMO=1 npx astro build && PUBLIC_CART_DEMO=1 npx astro preview --host 127.0.0.1 --port 4322",
       url: "http://127.0.0.1:4322",
       reuseExistingServer: false,
       timeout: 180000,

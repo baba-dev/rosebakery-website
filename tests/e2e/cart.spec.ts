@@ -9,7 +9,7 @@ async function spyOpen(page: Page) {
     (window as any).__opened = [];
     window.open = ((u: string) => {
       (window as any).__opened.push(u);
-      return null;
+      return {};
     }) as any;
   });
 }
@@ -98,4 +98,45 @@ test("keyboard: opens, traps in the dialog, Escape returns focus; no serious axe
   await page.keyboard.press("Escape");
   await expect(page.locator("[data-cart-panel]")).toBeHidden();
   await expect(opener).toBeFocused();
+});
+
+test("a visible order button appears after adding and stays in view", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".cart-fab")).toBeHidden();
+  await addByName(page, "Rose Latte");
+  await expect(page.locator(".cart-fab")).toBeInViewport();
+  await expect(page.locator(".cart-fab")).toContainText("1");
+  await page.locator(".cart-fab").click();
+  await expect(page.locator("[data-cart-panel]")).toBeVisible();
+});
+test("keyboard focus stays in the cart after +, and after Remove", async ({ page }) => {
+  await page.goto("/");
+  await addByName(page, "Rose Latte");
+  await openCart(page);
+  await page.locator('.cart-line [data-act="inc"]').first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator('.cart-line [data-act="inc"]').first()).toBeFocused();
+  await page.locator('.cart-line [data-act="rm"]').first().focus();
+  await page.keyboard.press("Enter");
+  expect(await page.evaluate(() => !!document.activeElement?.closest("[data-cart-panel]"))).toBe(true);
+});
+test("tapping inside the panel padding does not close it", async ({ page }) => {
+  await page.goto("/");
+  await addByName(page, "Rose Latte");
+  await openCart(page);
+  await page.locator("[data-cart-panel]").click({ position: { x: 8, y: 300 } });
+  await expect(page.locator("[data-cart-panel]")).toBeVisible();
+});
+test("a blocked popup falls back to opening WhatsApp in the same tab", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.open = (() => null) as any;
+  });
+  await page.route("https://wa.me/**", (r) => r.fulfill({ contentType: "text/html", body: "<title>wa</title>ok" }));
+  await page.goto("/");
+  await addByName(page, "Rose Latte");
+  await openCart(page);
+  await page.getByLabel("Your name").fill("Aisha");
+  await page.getByLabel("Al Qurm").check();
+  await page.locator("[data-cart-send]").click();
+  await page.waitForURL(/^https:\/\/wa\.me\//);
 });

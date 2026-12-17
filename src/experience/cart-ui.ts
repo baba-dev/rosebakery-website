@@ -15,6 +15,7 @@ export function mountCart():()=>void{
  const catalogue=json<Product[]>('[data-cart-catalogue]');
  const q=<E extends Element>(sel:string)=>panel.querySelector<E>(sel)!;
  const listEl=q<HTMLUListElement>('[data-cart-lines]'),emptyEl=q<HTMLElement>('[data-cart-empty]'),totalEl=q('[data-cart-total]'),form=q<HTMLFormElement>('[data-cart-form]'),sendBtn=q<HTMLButtonElement>('[data-cart-send]'),errorEl=q<HTMLElement>('[data-cart-error]');
+ const titleEl=q<HTMLElement>('#cart-title');
  const live=document.querySelector<HTMLElement>('[data-cart-live]');
  const openers=[...document.querySelectorAll<HTMLElement>('[data-cart-open]')];
  const store=(()=>{try{return window.localStorage}catch{return null}})();
@@ -24,6 +25,8 @@ export function mountCart():()=>void{
  const itemsText=(n:number)=>n===1?t.items1:fill(t.itemsN,{c:n});
  function render(){
   const rows=resolve(lines,catalogue),n=count(lines);
+  const active=document.activeElement as HTMLElement|null;
+  const keep=active&&listEl.contains(active)?{slug:active.dataset.slug??'',act:active.dataset.act??''}:null;
   listEl.replaceChildren(...rows.map(r=>{
    const li=document.createElement('li');li.className='cart-line';li.dataset.slug=r.product.slug;
    const name=document.createElement('span');name.textContent=r.product.name[locale];
@@ -36,10 +39,11 @@ export function mountCart():()=>void{
    li.append(name,price,ctl);return li;
   }));
   emptyEl.hidden=rows.length>0;listEl.hidden=rows.length===0;
+  if(keep){(listEl.querySelector<HTMLElement>(`[data-slug="${CSS.escape(keep.slug)}"][data-act="${keep.act}"]`)??listEl.querySelector<HTMLElement>('[data-act]')??titleEl)?.focus()}
   totalEl.textContent=formatOmr(totalBaisa(rows)/1000,locale);
   sendBtn.disabled=rows.length===0||!numberOk;
   for(const o of openers){
-   o.hidden=false;const badge=o.querySelector<HTMLElement>('[data-cart-count]');
+   o.hidden=o.classList.contains('cart-fab')&&n===0;const badge=o.querySelector<HTMLElement>('[data-cart-count]');
    if(badge){badge.textContent=n?new Intl.NumberFormat(locale==='ar'?'ar-OM-u-nu-arab':'en').format(n):''}
    o.setAttribute('aria-label',n?`${t.open} (${itemsText(n)})`:t.open);
   }
@@ -65,7 +69,7 @@ export function mountCart():()=>void{
   const rows=resolve(lines,catalogue);if(!rows.length)return;
   const fd=new FormData(form);
   const draft:OrderDraft={ref:newOrderRef(),locale,lines:rows.map(r=>({name:r.product.name,qty:r.qty,unitBaisa:Math.round(r.product.price!.amount*1000)})),totalBaisa:totalBaisa(rows),customer:{name:String(fd.get('name')??''),branchId:String(fd.get('branch')??''),pickup:String(fd.get('pickup')??''),note:String(fd.get('note')??'')}};
-  const url=submitOrder(draft,{open:u=>{window.open(u,'_blank','noopener')}});
+  const url=submitOrder(draft,{open:u=>{const w=window.open(u,'_blank');if(w)w.opener=null;else location.href=u}});
   errorEl.hidden=url!==null;
   if(url)panel.close();
  };

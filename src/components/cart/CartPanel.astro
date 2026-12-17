@@ -12,7 +12,8 @@ const json=(v:unknown)=>JSON.stringify(v).replace(/</g,'\\u003c');
 ---
 {orderable.length>0&&<>
 <dialog class="cart" data-cart-panel data-lenis-prevent aria-labelledby="cart-title">
- <div class="cart-head"><h2 id="cart-title">{t.title}</h2><button type="button" class="cart-x" data-cart-close aria-label={t.close}><span aria-hidden="true">×</span></button></div>
+<div class="cart-body">
+ <div class="cart-head"><h2 id="cart-title" tabindex="-1">{t.title}</h2><button type="button" class="cart-x" data-cart-close aria-label={t.close}><span aria-hidden="true">×</span></button></div>
  <p class="cart-empty" data-cart-empty>{t.empty}</p>
  <ul class="cart-lines" data-cart-lines></ul>
  <p class="cart-total"><span>{t.total}</span><strong data-cart-total></strong></p>
@@ -25,14 +26,18 @@ const json=(v:unknown)=>JSON.stringify(v).replace(/</g,'\\u003c');
   <p class="cart-error" role="alert" data-cart-error hidden>{t.tooLong}</p>
   <button type="submit" class="btn btn-solid" data-cart-send>{t.send}</button>
  </form>
+</div>
 </dialog>
+<button type="button" class="cart-open cart-fab" data-cart-open hidden aria-label={t.open}><span>{t.view}</span><span class="cart-fab-count" data-cart-count></span></button>
 <div class="cart-live" role="status" aria-live="polite" data-cart-live></div>
 <script type="application/json" data-cart-i18n set:html={json(i18n)}></script>
 <script type="application/json" data-cart-catalogue set:html={json(orderable)}></script>
 </>}
 <style is:global>
-.cart{inline-size:min(30rem,100vw);max-inline-size:100vw;block-size:100dvh;max-block-size:100dvh;margin:0;margin-inline-start:auto;padding:1.5rem;border:0;background:var(--ivory);color:var(--ink);overflow:auto;font-family:'Manrope',system-ui,sans-serif}
+.cart{inline-size:min(30rem,100vw);max-inline-size:100vw;block-size:100dvh;max-block-size:100dvh;margin:0;margin-inline-start:auto;padding:0;border:0;background:var(--ivory);color:var(--ink);overflow:auto;font-family:'Manrope',system-ui,sans-serif}
 :root[dir=rtl] .cart{margin-inline-start:0;margin-inline-end:auto;font-family:'Noto Sans Arabic',system-ui,sans-serif}
+.cart-body{padding:1.5rem;min-block-size:100%;box-sizing:border-box}
+.cart-head h2:focus{outline:none}
 .cart::backdrop{background:rgb(17 31 21/.55)}
 .cart-head{display:flex;justify-content:space-between;align-items:center;margin-block-end:1rem}
 .cart-head h2{margin:0;font-size:1.5rem}
@@ -54,4 +59,6 @@ const json=(v:unknown)=>JSON.stringify(v).replace(/</g,'\\u003c');
 .cart-live{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cart-open{position:relative;display:inline-flex;align-items:center;justify-content:center;min-inline-size:44px;min-block-size:44px;padding-inline:.6rem;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.8125rem;font-weight:700;cursor:pointer}
 .cart-open[hidden]{display:none}
+.cart-fab{position:fixed;inset-inline-end:max(1rem,env(safe-area-inset-right));inset-block-end:calc(max(1rem,env(safe-area-inset-bottom)) + 56px + .75rem);z-index:60;gap:.5rem;min-block-size:48px;padding-inline:1.1rem;background:var(--ink);color:var(--ivory);border-color:var(--ink);box-shadow:0 14px 30px rgb(0 0 0/.25)}
+.cart-fab-count{display:inline-grid;place-items:center;min-inline-size:1.5rem;block-size:1.5rem;border-radius:999px;background:var(--rose-bag);color:var(--ink);font-size:.75rem}
 </style>
