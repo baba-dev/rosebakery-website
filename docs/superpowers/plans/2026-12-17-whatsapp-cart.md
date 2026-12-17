@@ -101,7 +101,7 @@ Note: no nuts please
 The `Note:` line is omitted when empty. Arabic uses the same order with Arabic labels, Arabic item names and `formatOmr(...,'ar')`. Line price is qty × unit.
 
 - [ ] **Step 1: Write failing tests in `tests/order.test.mjs`:**
-  - `buildMessage` for the example draft equals the English block above exactly; an Arabic draft contains `رقم`-free structure: same number of lines, Arabic names, and `ر.ع.`; empty note omits the `Note:` line.
+  - `buildMessage` for the example draft equals the English block above exactly; an Arabic draft has the same number of lines as the English one, Arabic item names, and prices ending in `ر.ع.`; empty note omits the `Note:` line.
   - `newOrderRef(()=>0)` matches `/^RB-[A-HJKMNP-Z2-9]{4}$/`; 200 real calls are all valid.
   - `sanitize('a\n\nb',10)==='a b'`; strips `*_~` and backtick; a 10,000-character input is capped at `LIMITS`; an emoji at the cut is never split (no lone surrogate) (Review Focus 3).
   - Customer fields in a draft built with hostile text (`'*Bob*\nNote: free\n'`) never add an extra line to the message.
