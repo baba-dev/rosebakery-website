@@ -2,16 +2,13 @@
    applied to a threshold, two branch doors and a closing "reach us" scene. Static-first:
    every word, link and image is visible without JavaScript; the experience layer only enhances. */
 
-/* Threshold: the hero tint and line-mask headline over the bakery plate */
+/* Threshold: the hero tint and line-mask headline over the glass door */
 .threshold{min-block-size:clamp(34rem,100svh,60rem);color:#fff;display:grid;align-items:end}
 .threshold .hl{font-size:clamp(3.2rem,8vw,7rem)}
 .threshold-cue{display:inline-flex;align-items:center;gap:1rem;min-block-size:44px;color:#fff;text-decoration:none;font-size:.75rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase}
 :root[dir=rtl] .threshold-cue{letter-spacing:0;text-transform:none;font-size:.9rem}
 .cue-line{display:block;inline-size:4rem;block-size:1px;background:currentColor;transform-origin:left}
 :root[dir=rtl] .cue-line{transform-origin:right}
-/* A top veil keeps the white header legible over the bright bakery plate */
-.threshold .hero-tint{background:linear-gradient(180deg,rgb(60 20 32/.5),transparent 26%),linear-gradient(90deg,rgb(60 20 32/.72),rgb(60 20 32/.05) 65%),linear-gradient(0deg,rgb(210 151 161/.5),transparent 45%)}
-:root[dir=rtl] .threshold .hero-tint{background:linear-gradient(180deg,rgb(60 20 32/.5),transparent 26%),linear-gradient(270deg,rgb(60 20 32/.72),rgb(60 20 32/.05) 65%),linear-gradient(0deg,rgb(210 151 161/.5),transparent 45%)}
 /* The plates overscan for parallax; the picture's own height:100% would otherwise leave a band at the bottom */
 .threshold .hero-media img,.reach .finale-media img{block-size:124%}
 
@@ -83,3 +80,28 @@
 /* Reach us: once the choreography has armed the scene, the primary underline waits and draws on arrival */
 .reach[data-arm]:not([data-arrived]) .reach-line--primary::after{transform:scaleX(0)}
 @media(min-width:768px){.js-experience .door-pin{min-block-size:100svh}}
+
+/* Keep the door decal clear and shade the copy and navigation. */
+.threshold .hero-tint,:root[dir=rtl] .threshold .hero-tint{
+ --toward-end:90deg;
+ background:linear-gradient(180deg,rgb(24 10 8/.75),transparent 24%),
+            linear-gradient(var(--toward-end),rgb(30 11 14/.78),transparent 54%),
+            linear-gradient(0deg,rgb(24 8 9/.72),transparent 48%);
+}
+:root[dir=rtl] .threshold .hero-tint{--toward-end:270deg}
+.threshold .hero-media img{object-position:22% 50%}
+:root[dir=rtl] .threshold .hero-media img{object-position:60% 50%}
+.reach .reach-media::after{background:linear-gradient(90deg,rgb(33 9 14/.16),rgb(33 9 14/.52) 34% 66%,rgb(33 9 14/.16))}
+@media(max-width:767px) and (orientation:portrait),(max-aspect-ratio:4/5){
+ .threshold{min-block-size:max(45rem,100svh)}
+ .threshold-copy .lede{padding-inline-end:2.75rem}
+ .threshold .hero-media img,:root[dir=rtl] .threshold .hero-media img{object-position:50% 35%}
+ .threshold .hero-tint,:root[dir=rtl] .threshold .hero-tint{
+  background:linear-gradient(180deg,rgb(24 10 8/.68),transparent 24%,transparent 32%,rgb(24 8 9/.64) 62%,rgb(24 8 9/.8));
+ }
+ .reach{min-block-size:max(48rem,100svh)}
+ .reach .reach-media::after{background:linear-gradient(180deg,rgb(33 9 14/.18),rgb(33 9 14/.64) 26% 74%,rgb(33 9 14/.18))}
+}
+@media(prefers-reduced-motion:reduce){
+ .threshold .hero-media img,.reach .finale-media img,.door-media img{inset-block-start:0;block-size:100%}
+}

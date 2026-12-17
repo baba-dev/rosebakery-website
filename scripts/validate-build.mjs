@@ -14,6 +14,11 @@ for(const prefix of ['','ar/']){const html=readFileSync('dist/'+prefix+'index.ht
  assert.doesNotMatch(html,/wa\.me\/\d+\?text=/);}
 for(const prefix of ['','ar/']){const visit=readFileSync('dist/'+prefix+'visit/index.html','utf8');
  for(const needle of ['data-experience-page="visit"','data-gl-host','https://maps.app.goo.gl/68tLZ38sqnpH6KcC7','https://maps.app.goo.gl/qeSipxcCkojDv9ck6','destination=23.5865625,58.4226875','destination=23.6113274,58.4948924','https://wa.me/96871718871"','mailto:sales@rosebakery.co','https://www.instagram.com/rosebakery.om','https://www.facebook.com/rosebakery.om',prefix?'href="/ar/#collection"':'href="/#collection"',prefix?'href="/visit/"':'href="/ar/visit/"'])assert.ok(visit.includes(needle),prefix+'visit '+needle);
+ assert.doesNotMatch(visit,/\/media\/placeholders\//);
+ for(const shot of ['arrival','arrival-portrait','al-khuwair','al-qurm','coffee','coffee-portrait']){
+  const path='/media/visit/'+shot+'.webp';
+  assert.ok(visit.includes(path)&&existsSync('dist'+path),prefix+'visit missing '+path);
+ }
  assert.equal((visit.match(/data-door=/g)||[]).length,2,prefix+'visit doors');
  assert.equal((visit.match(/data-branch=/g)||[]).length,2,prefix+'visit branch doors');
  assert.equal((visit.match(/data-threshold(?=[\s>=])/g)||[]).length,1,prefix+'visit threshold');

@@ -1,0 +1,13 @@
+---
+interface Props { scene: 'arrival' | 'coffee' }
+const { scene } = Astro.props;
+const base = '/media/visit/' + scene;
+const eager = scene === 'arrival';
+---
+<picture data-media-status="generated">
+  <source media="(max-width: 767px) and (orientation: portrait), (max-aspect-ratio: 4/5)" srcset={base + '-portrait.webp'} width="941" height="1672" />
+  <img src={base + '.webp'} width="1672" height="941" alt="" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+</picture>
+<style>
+  picture,img {display:block;width:100%;height:100%}
+</style>
