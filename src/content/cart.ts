@@ -1,0 +1,7 @@
+// Cart and checkout copy. Arabic wording is a first draft for the client to review before launch.
+import type {Locale} from './site.ts';
+export interface CartCopy{open:string;title:string;empty:string;add:string;remove:string;qty:(name:string)=>string;total:string;tax:string;name:string;branch:string;pickup:string;note:string;send:string;tooLong:string;close:string;added:(name:string)=>string;items:(n:number)=>string}
+export const cartCopy:Record<Locale,CartCopy>={
+ en:{open:'Open your order',title:'Your order',empty:'Your order is empty. Add something from the collection.',add:'Add to order',remove:'Remove',qty:n=>`Quantity of ${n}`,total:'Total',tax:'Prices in OMR, excluding tax.',name:'Your name',branch:'Pickup branch',pickup:'Pickup time',note:'Note (optional)',send:'Send order on WhatsApp',tooLong:'This order is too long to send in one message. Please remove a few items or split it into two orders.',close:'Close',added:n=>`${n} added to your order`,items:n=>n===1?'1 item':`${n} items`},
+ ar:{open:'افتح طلبك',title:'طلبك',empty:'طلبك فارغ. أضف شيئاً من المجموعة.',add:'أضف إلى الطلب',remove:'إزالة',qty:n=>`كمية ${n}`,total:'الإجمالي',tax:'الأسعار بالريال العُماني غير شاملة الضريبة.',name:'اسمك',branch:'فرع الاستلام',pickup:'وقت الاستلام',note:'ملاحظة (اختياري)',send:'أرسل الطلب عبر واتساب',tooLong:'هذا الطلب أطول من أن يُرسل في رسالة واحدة. يرجى إزالة بعض الأصناف أو تقسيمه إلى طلبين.',close:'إغلاق',added:n=>`تمت إضافة ${n} إلى طلبك`,items:n=>n===1?'صنف واحد':`${n} أصناف`}
+};
