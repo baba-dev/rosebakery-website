@@ -12,7 +12,7 @@ const ext={target:'_blank',rel:'noopener noreferrer'} as const;
 ---
 <section id={`door-${index}`} class:list={['door',index===0?'door--arch':'door--corner']} data-door={String(index)} data-branch={branch.id} aria-labelledby={`door-${index}-title`}>
  <div class="door-pin">
-  <div class="door-media" data-gl-scene={`branch-${branch.id}`} data-gl-from={index===1?`branch-${site.branches[0].id}`:undefined}><img src={branch.image} alt="" width="1200" height="800" loading="lazy" decoding="async"/></div>
+  <div class="door-media" data-gl-scene={`branch-${branch.id}`} data-gl-from={index===1?`branch-${site.branches[0].id}`:undefined}><img src={branch.image} alt="" width="1122" height="1402" loading="lazy" decoding="async"/></div>
   <div class="door-copy">
    <p class="eyebrow" data-content-id={`visit.${key}.kicker`}>{c.kicker.text}</p>
    <h2 id={`door-${index}-title`} class="sh" data-split>{splitWords(name).map(w=><span class="w">{w}{' '}</span>)}</h2>

@@ -1,6 +1,5 @@
 ---
-import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
-import {media} from '../../content/media';
+import VisitPicture from './VisitPicture.astro';
 import {homeContent} from '../../content/home';
 import {site,contactCopy,whatsappContactUrl,type Locale} from '../../content/site';
 import {splitWords} from '../../experience/split';
@@ -17,7 +16,7 @@ const lines=[
 ];
 ---
 <section id="reach" class="px reach" data-reach data-fab-tuck aria-labelledby="reach-title">
- <div class="finale-media reach-media" data-gl-scene="finale"><ArtDirectedPicture media={media.finale}/></div>
+ <div class="finale-media reach-media" data-gl-scene="visit-coffee"><VisitPicture scene="coffee"/></div>
  <div class="reach-copy">
   <div class="reach-head">
    <p class="eyebrow">{t.contact}</p>

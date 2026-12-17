@@ -1,6 +1,5 @@
 ---
-import ArtDirectedPicture from '../media/ArtDirectedPicture.astro';
-import {media} from '../../content/media';
+import VisitPicture from './VisitPicture.astro';
 import {homeContent} from '../../content/home';
 import type {Locale} from '../../content/site';
 import {splitWords} from '../../experience/split';
@@ -8,7 +7,7 @@ interface Props {locale:Locale}
 const {locale}=Astro.props;const c=homeContent[locale].visit.threshold;
 ---
 <section id="threshold" class="px threshold" data-threshold data-fab-after aria-labelledby="threshold-title">
- <div class="media-stage hero-media" data-gl-scene="bakery"><ArtDirectedPicture media={media.bakery} sizes="100vw" eager/></div>
+ <div class="media-stage hero-media" data-gl-scene="visit-arrival"><VisitPicture scene="arrival"/></div>
  <div class="hero-tint" aria-hidden="true"></div>
  <div class="petals" aria-hidden="true">{[12,30,47,63,78,91].map((x,i)=><svg class="petal" style={`--x:${x}%;--s:${11+(i*7)%6}s;--d:${-i*2.1}s;--z:${15+(i*5)%14}px`} viewBox="0 0 30 40"><path d="M15 2C26 12 28 28 15 38 2 28 4 12 15 2z"/></svg>)}</div>
  <div class="hero-copy threshold-copy">

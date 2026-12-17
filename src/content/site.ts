@@ -1,5 +1,5 @@
 // Client-supplied contact details (Dec 2026). Street addresses and opening hours are still unconfirmed and stay null: never publish invented ones.
-const branch=(id:string,en:string,ar:string,mapUrl:string,lat:number,lng:number)=>({id,name:{en,ar},/** Placeholder art: swap the file at this path (keep the 3:2 ratio) when real photography exists. */image:`/media/placeholders/branch-${id}.svg`,mapUrl,geo:{lat,lng},directionsUrl:`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`});
+const branch=(id:string,en:string,ar:string,mapUrl:string,lat:number,lng:number)=>({id,name:{en,ar},image:`/media/visit/${id}.webp`,mapUrl,geo:{lat,lng},directionsUrl:`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`});
 export const site={
  name:{en:'Rose Bakery',ar:'روز بيكري'},
  /** Digits only, international format without "+": the wa.me form. */
