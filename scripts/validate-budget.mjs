@@ -4,7 +4,7 @@ import {join,dirname,resolve} from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {pathToFileURL} from 'node:url';
 const BUDGET=120*1000;
-const LAZY=/(^|\/)review\./;
+const LAZY=/(^|\/)(review|cart-ui)\./;
 function walk(dir,out=[]){for(const name of readdirSync(dir)){const p=join(dir,name);if(statSync(p).isDirectory())walk(p,out);else out.push(p)}return out}
 function closure(dist,entries){
  const seen=new Set();const queue=[...entries];

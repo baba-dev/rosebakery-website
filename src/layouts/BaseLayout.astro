@@ -6,9 +6,19 @@ import { locales, type Locale } from '../content/site';
 import type { SearchRoute } from '../lib/seo';
 import WhatsAppFab from '../components/contact/WhatsAppFab.astro';
 import SeoHead from '../components/SeoHead.astro';
+import CartPanel from '../components/cart/CartPanel.astro';
 interface Props { locale:Locale; title?:string; description?:string; route?:SearchRoute }
 const {locale,title,description,route}=Astro.props;
 const {lang,dir}=locales[locale];
 ---
 <!doctype html>
-<html lang={lang} dir={dir}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><SeoHead {locale} {route} {title} {description}/><slot name="head"/></head><body><a class="skip-link" href="#main">{locale==='ar'?'انتقل إلى المحتوى':'Skip to content'}</a><slot /><WhatsAppFab locale={locale}/></body></html>
+<html lang={lang} dir={dir}><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><SeoHead {locale} {route} {title} {description}/><slot name="head"/></head><body><a class="skip-link" href="#main">{locale==='ar'?'انتقل إلى المحتوى':'Skip to content'}</a><slot /><WhatsAppFab locale={locale}/><CartPanel locale={locale}/></body></html>
+<script>
+if(document.querySelector('[data-cart-panel]')){
+ const sel='[data-cart-add],[data-cart-open]';let mounted=false,loading:Promise<void>|null=null;
+ const load=()=>loading??=import('../experience/cart-ui').then(m=>{m.mountCart();mounted=true}).catch(()=>{loading=null});
+ for(const ev of ['pointerdown','focusin','keydown'])document.addEventListener(ev,e=>{if(!mounted&&(e.target as Element|null)?.closest?.(sel))void load()},{passive:true});
+ document.addEventListener('click',async e=>{if(mounted)return;const el=(e.target as Element|null)?.closest?.<HTMLElement>(sel);if(!el)return;e.preventDefault();await load();if(mounted)el.click()});
+ try{if(localStorage.getItem('rose:cart:v1'))(window.requestIdleCallback||((f:()=>void)=>setTimeout(f,800)))(()=>void load())}catch{}
+}
+</script>
